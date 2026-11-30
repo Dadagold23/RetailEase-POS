@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<field-map>
+  <field source='AccountNumber' destination='account' />
+  <field source='ACCOUNTNUMBER' destination='account' />
+  <field source='accountnumber' destination='account' />
+  
+  <field source='Email' destination='email' />
+  <field source='EMAIL' destination='email' />
+  <field source='email' destination='email' />
+  
+  <field source='VoucherStartDate' destination='startdate' />
+  <field source='VOUCHERSTARTDATE' destination='startdate' />
+  <field source='voucherstartdate' destination='startdate' />
+  
+  <field source='VoucherExpirationDate' destination='expirationdate' />
+  <field source='VOUCHEREXPIRATIONDATE' destination='expirationdate' />
+  <field source='voucherexpirationdate' destination='expirationdate' />
+  
+  <field source='VoucherType' destination='vouchertype' />
+  <field source='VOUCHERTYPE' destination='vouchertype' />
+  <field source='vouchertype' destination='vouchertype' />
+  
+  <field source='Value' destination='value' />
+  <field source='VALUE' destination='value' />
+  <field source='value' destination='value' />
+
+  <field source='ReasonCode' destination='reasoncode' />
+  <field source='REASONCODE' destination='reasoncode' />
+  <field source='reasoncode' destination='reasoncode' />
+
+  <field source='ValidFromTime' destination='validfromtime' />
+  <field source='VALIDFROMTIME' destination='validfromtime' />
+  <field source='validfromtime' destination='validfromtime' />
+
+  <field source='ValidToTime' destination='validtotime' />
+  <field source='VALIDTOTIME' destination='validtotime' />
+  <field source='validtotime' destination='validtotime' />
+
+  <field source='Notes' destination='notes' />
+  <field source='NOTES' destination='notes' />
+  <field source='notes' destination='notes' />
+
+</field-map>
