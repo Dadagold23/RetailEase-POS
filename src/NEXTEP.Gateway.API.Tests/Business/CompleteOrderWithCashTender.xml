@@ -1,0 +1,27 @@
+﻿<COMPLETEORDER uniqueorderid="bf56b035-9ce5-4d68-b6e3-c98255156e46" pcid="Web" locationid="WSHNBC01" amountdue="7.65" origin="3" ordertype="1" togo="true" salestax="0.00" salestax2="0.00" discount="0.0" gratuity="0.00" hastip="false" tipamount="0.00" employeeid="" seatcount="0" pos="true" subtotal="7.65" orderdatetime="2017-12-12 11:09:53" fulfillmenttime="2017-12-12 12:45:00" deliveryfee="0.0" roundupcharity="0.0" driverfee="0.00" takeoutfee="0.00" dineinfee="0.00" smsnumber="2482193000" preptime="96" status="0" lastclosedby="Web">
+	<TENDER type="0" tenderdiscount="0" istaxexempt="false" process="true" paid="false" processed="true" ordertenderid="f2a53a80-ff67-4e10-82dd-4e5c35839167">
+		<COUNTER totalamount="7.65" />
+	</TENDER>
+	<CUSTOMER userid="whiotaky@nextepsystems.com" firstname="william" lastname="hiotaky" fullname="william hiotaky" email="whiotaky@nextepsystems.com" password="" phone="2482193000" street1="" street2="" city="" state="MI" zip="" company="" specialinstructions="" customerprofileid="1267" notes="" emailOnComplete="False" name="w. hiotaky" servicetype="pickup" guestaccountid="1267" smsnumber="2482193000" />
+	<SERVICE type="pickup" street1="" street2="" city="" state="" zip="" />
+	<ORDER>
+		<ITEM enabled="TRUE" posid="803" identifier="803" price="7.65" usequantity="0.00" category1="" category2="" itemclassid="" parentitemclassid="" lookuponly="false" IsLookupOnly="false" orderingid="cd64a496-9157-4640-9345-451f317f785e" quantity="1" amountdue="7.65" salestax="0" taxrate="0" autoclose="false" uniqueorderitemid="a12510fc-9d51-42f5-9ae0-c6783ded404b" createdate="2017-12-12 11:09:53">
+			<DETAIL buildgroup="1" unitflag="false" upsellflag="false" image="empty.png" itemtype="Item" daypart="Always" preptime="" alcoholflag="false" employeeonlyflag="false" coupon="" menuboardimage="empty.swf" saleflag="false" newflag="false" samplesliceflag="false" discountflag="false" />
+			<TEXT>
+				<BUTTONTEXT languageid="English" buttontext="Roast Balsamic Vegetable Wrap" />
+				<POSTEXT languageid="English" postext="Roast Balsamic Vegetable Wrap" />
+				<RECEIPTTEXT languageid="English" receipttext="Roast Balsamic Vegetable Wrap" />
+				<KITCHENTEXT languageid="English" kitchentext="Roast Balsamic Vegetable Wrap" />
+				<DESCRIPTION languageid="English" descriptiontext="Roast Balsamic Vegetables, Low Fat Swiss Cheese, Wheat Wrap" />
+				<MENUBOARDDESCRIPTION languageid="English" menuboarddescription="" />
+				<MENUBOARDTEXT languageid="English" menuboardtext="" />
+			</TEXT>
+			<ATTRIBUTE name="Deli" value="Favorites" />
+			<ATTRIBUTE name="New" value="false" />
+			<ATTRIBUTE name="Sale" value="false" />
+		</ITEM>
+	</ORDER>
+	<ORDERITEM itemupsell="false" itemunit="false" itemtaxable="true" itemquantity="1" itempos="803" itemtext="" itemprice="7.65" />
+	<TENDERRESULT ordertenderid="f2a53a80-ff67-4e10-82dd-4e5c35839167" tendertype="cash" posorderid="" posordernumber="0" istaxexempt="False" taxamount="0.0" taxamount2="0.0" cashtendered="7.65" />
+	<ROUTEDTO pcid="WSH-NBC-OMS1" posids="" timestamp="2017-12-12 11:09:53.77" />
+</COMPLETEORDER>

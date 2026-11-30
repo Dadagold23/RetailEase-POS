@@ -1,0 +1,196 @@
+﻿<COMPLETEORDER pcid="KDTCBO01-KIOSK1" finalizecredit="true" partialorder="false" reopenedorder="False" holdorderaction="0" holdorder="false" orderwasonhold="false" discount="0.0" status="0" amountdue="145.430" previousorderid="-1" origin="0" smsnumber="" togo="True" ordertype="1" subtotal="129.50" salestax="15.93" salestax2="0.000" salestax3="0" salestax4="0" deliveryfee="0.0" roundupcharity="0.0" driverfee="0.0" takeoutfee="0" gratuity="0.0" credittips="0" seatcount="0" orderInfo="" locker="" nodrawerassignment="false" locationid="KDTCBO01" lastclosedby="KDTCBO01-KIOSK1">
+	<CUSTOMER guestaccountid="" email="" phone="" firstname="" lastname="" smsnumber="" name="" pagernumber="" />
+	<TENDER type="5" tenderdiscount="0.0" istaxexempt="True" opendrawer="true" taxamount="2.76" taxamount2="0.00" taxamount3="0.00" taxamount4="0.00" tipamount="0.00" isnonpaymenttender="false" manualentry="false" origin="5" posttenderid="1001" paid="true" isresentloyalty="false" processed="true" ordertenderid="97cfce77-a1a3-4ae0-90af-074ba1f825d8">
+		<LOYALTY status="Success" NameOnCard="UGrydV2" CardNum="000093643" Track2="" value="95.34" ischarged="False" usedphone="false" isgiftcard="false" isloyaltycard="false" isoffline="False" istaxexemptoverride="False" resendloyalty="False" addtendertostack="False" requiresactiontovoid="False" resendtransactionid="" isresentloyalty="False" removelasttender="False" chargethisrequest="False" voidlinkedtenders="false" ismastertender="false" reversemaskcardnumber="false" forceissuepoints="false" responseReceived="true" voidlinkedorders="False" Account="000093643" CardType="LOYALTY" totalamount="31.410" multiplevalues="False" tipamount="0.00" message="">
+			<LOYALTYRESPONSE status="Success" name="UGrydV2" number="000093643" track2="" value="95.34" tipamount="0.00" ischarged="False" usedphone="false" isgiftcard="false" isloyaltycard="false" isoffline="False" istaxexemptoverride="False" resendloyalty="False" addtendertostack="False" requiresactiontovoid="False" resendtransactionid="" isresentloyalty="False" removelasttender="False" chargethisrequest="False" voidlinkedtenders="false" ismastertender="false" reversemaskcardnumber="false" forceissuepoints="false" responseReceived="true" voidlinkedorders="False" Account="000093643" CardNum="000093643" CardType="LOYALTY" totalamount="95.34" multiplevalues="False">
+				<AVAILABLETENDERS exclusive="true">
+					<AVAILABLETENDER id="000000052" name="Test Dining Dollars" paymentsystemtype="CS_Gold" accounttype="DecliningBalance" balance="89.86" amount="31.410" mealequivamount="" taxexempt="true" taxrate="0" discountpercent="" discountamount="" posttenderid="1001" />
+				</AVAILABLETENDERS>
+				<SALEINFO authcode="8D30DF60" tenderid="000000052" />
+			</LOYALTYRESPONSE>
+			<AVAILABLETENDER id="000000052" name="Test Dining Dollars" paymentsystemtype="CS_Gold" accounttype="DecliningBalance" balance="89.86" amount="31.410" mealequivamount="" taxexempt="true" taxrate="0" discountpercent="" discountamount="" posttenderid="1001" used="31.410" />
+		</LOYALTY>
+	</TENDER>
+	<TENDER type="5" tenderdiscount="0.0" istaxexempt="True" opendrawer="true" taxamount="0.25" taxamount2="0.00" taxamount3="0.00" taxamount4="0.00" tipamount="0.00" isnonpaymenttender="false" manualentry="false" origin="5" posttenderid="1003" paid="true" isresentloyalty="false" processed="true" ordertenderid="ebe6fda2-f9d6-4b90-bcc8-5274d4f8caab">
+		<LOYALTY status="Success" NameOnCard="UGrydV2" CardNum="000093643" Track2="" value="95.34" ischarged="False" usedphone="false" isgiftcard="false" isloyaltycard="false" isoffline="False" istaxexemptoverride="False" resendloyalty="False" addtendertostack="False" requiresactiontovoid="False" resendtransactionid="" isresentloyalty="False" removelasttender="False" chargethisrequest="False" voidlinkedtenders="false" ismastertender="false" reversemaskcardnumber="false" forceissuepoints="false" responseReceived="true" voidlinkedorders="False" Account="000093643" CardType="LOYALTY" totalamount="2.25" multiplevalues="False" tipamount="0.00" message="">
+			<LOYALTYRESPONSE status="Success" name="UGrydV2" number="000093643" track2="" value="95.34" tipamount="0.00" ischarged="False" usedphone="false" isgiftcard="false" isloyaltycard="false" isoffline="False" istaxexemptoverride="False" resendloyalty="False" addtendertostack="False" requiresactiontovoid="False" resendtransactionid="" isresentloyalty="False" removelasttender="False" chargethisrequest="False" voidlinkedtenders="false" ismastertender="false" reversemaskcardnumber="false" forceissuepoints="false" responseReceived="true" voidlinkedorders="False" Account="000093643" CardNum="000093643" CardType="LOYALTY" totalamount="95.34" multiplevalues="False">
+				<AVAILABLETENDERS exclusive="true">
+					<AVAILABLETENDER id="993" name="Spec Dining test" paymentsystemtype="CS_Gold" accounttype="Meals" balance="999" amount="2.00" mealequivamount="2.00" taxexempt="true" taxrate="0" discountpercent="" discountamount="" posttenderid="1003" />
+				</AVAILABLETENDERS>
+				<SALEINFO authcode="5F4000F2" tenderid="993" mealequiv="1" />
+			</LOYALTYRESPONSE>
+			<AVAILABLETENDER id="993" name="Spec Dining test" paymentsystemtype="CS_Gold" accounttype="Meals" balance="999" amount="2.00" mealequivamount="2.00" taxexempt="true" taxrate="0" discountpercent="" discountamount="" posttenderid="1003" used="2.00" />
+		</LOYALTY>
+	</TENDER>
+	<TENDER type="5" tenderdiscount="0.0" istaxexempt="True" opendrawer="true" taxamount="6.15" taxamount2="0.00" taxamount3="0.00" taxamount4="0.00" tipamount="0.00" isnonpaymenttender="false" manualentry="false" origin="5" posttenderid="1001" paid="true" isresentloyalty="false" processed="true" ordertenderid="04297f13-0bee-4c6d-a6f4-bfec2086453d">
+		<LOYALTY loyaltydiscounts="2.81" status="Success" NameOnCard="UGrydV2" CardNum="000093643" Track2="" value="145.34" ischarged="False" usedphone="false" isgiftcard="false" isloyaltycard="false" isoffline="False" istaxexemptoverride="False" resendloyalty="False" addtendertostack="False" requiresactiontovoid="False" resendtransactionid="" isresentloyalty="False" removelasttender="False" chargethisrequest="False" voidlinkedtenders="false" ismastertender="false" reversemaskcardnumber="false" forceissuepoints="false" responseReceived="true" voidlinkedorders="False" Account="000093643" CardType="LOYALTY" totalamount="56.15" multiplevalues="False" tipamount="0.00" message="">
+			<LOYALTYRESPONSE status="Success" name="UGrydV2" number="000093643" track2="" value="145.34" tipamount="0.00" ischarged="False" usedphone="false" isgiftcard="false" isloyaltycard="false" isoffline="False" istaxexemptoverride="False" resendloyalty="False" addtendertostack="False" requiresactiontovoid="False" resendtransactionid="" isresentloyalty="False" removelasttender="False" chargethisrequest="False" voidlinkedtenders="false" ismastertender="false" reversemaskcardnumber="false" forceissuepoints="false" responseReceived="true" voidlinkedorders="False" Account="000093643" CardNum="000093643" CardType="LOYALTY" totalamount="145.34" multiplevalues="False">
+				<AVAILABLETENDERS exclusive="true">
+					<AVAILABLETENDER id="000000040" name="Test Money Dining Dollars Gold" paymentsystemtype="CS_Gold" accounttype="DecliningBalance" balance="50.00" amount="92.620" mealequivamount="" taxexempt="true" taxrate="0" discountpercent="5" discountamount="" posttenderid="1001">
+						<DISCOUNTS isdiscounted="true">
+							<DISCOUNT name="% Discount" type="percent" value="5" istaxexempt="true" fullorder="false" kioskdiscounttext="cbordpercent">
+								<RECEIPTTEXT languageid="english" text="" />
+							</DISCOUNT>
+						</DISCOUNTS>
+					</AVAILABLETENDER>
+				</AVAILABLETENDERS>
+				<SALEINFO authcode="B652657C" tenderid="000000040" />
+			</LOYALTYRESPONSE>
+			<AVAILABLETENDER id="000000040" name="Test Money Dining Dollars Gold" paymentsystemtype="CS_Gold" accounttype="DecliningBalance" balance="50.00" amount="92.620" mealequivamount="" taxexempt="true" taxrate="0" discountpercent="5" discountamount="" posttenderid="1001" used="50.00">
+				<DISCOUNTS isdiscounted="true">
+					<DISCOUNT name="% Discount" type="percent" value="5" istaxexempt="true" fullorder="false" kioskdiscounttext="cbordpercent">
+						<RECEIPTTEXT languageid="english" text="" />
+					</DISCOUNT>
+				</DISCOUNTS>
+			</AVAILABLETENDER>
+		</LOYALTY>
+	</TENDER>
+	<TENDER type="9" tenderdiscount="0.0" istaxexempt="True" opendrawer="true" taxamount="0.31" taxamount2="0.00" taxamount3="0.00" taxamount4="0.00" isnonpaymenttender="false" manualentry="false" origin="5" isresentloyalty="false" discountinterpretedastender="true" cardnum="000093643" processed="true" ordertenderid="e00c5e37-5d5e-4659-b7dd-89923b73a351">
+		<DISCOUNT name="% Discount" type="percent" value="5" istaxexempt="true" fullorder="false" kioskdiscounttext="cbordpercent" totalamount="2.81">
+			<RECEIPTTEXT languageid="english" text="" />
+		</DISCOUNT>
+	</TENDER>
+	<TENDER type="5" tenderdiscount="0.0" istaxexempt="True" opendrawer="true" taxamount="0.00" taxamount2="0.00" taxamount3="0.00" taxamount4="0.00" tipamount="0.00" isnonpaymenttender="false" manualentry="false" origin="5" posttenderid="1000" paid="true" isresentloyalty="false" processed="true" ordertenderid="d0154c2d-c898-445c-89f3-e8dc116e642c">
+		<LOYALTY loyaltydiscounts="2.81" status="Success" NameOnCard="UGrydV2" CardNum="000093643" Track2="" value="189.86" ischarged="False" usedphone="false" isgiftcard="false" isloyaltycard="false" isoffline="False" istaxexemptoverride="False" resendloyalty="False" addtendertostack="False" requiresactiontovoid="False" resendtransactionid="" isresentloyalty="False" removelasttender="False" chargethisrequest="False" voidlinkedtenders="false" ismastertender="false" reversemaskcardnumber="false" forceissuepoints="false" responseReceived="true" voidlinkedorders="False" Account="000093643" CardType="LOYALTY" totalamount="50.00" multiplevalues="False" tipamount="0.00" message="">
+			<LOYALTYRESPONSE status="Success" name="UGrydV2" number="000093643" track2="" value="189.86" tipamount="0.00" ischarged="False" usedphone="false" isgiftcard="false" isloyaltycard="false" isoffline="False" istaxexemptoverride="False" resendloyalty="False" addtendertostack="False" requiresactiontovoid="False" resendtransactionid="" isresentloyalty="False" removelasttender="False" chargethisrequest="False" voidlinkedtenders="false" ismastertender="false" reversemaskcardnumber="false" forceissuepoints="false" responseReceived="true" voidlinkedorders="False" Account="000093643" CardNum="000093643" CardType="LOYALTY" totalamount="189.86" multiplevalues="False">
+				<AVAILABLETENDERS exclusive="true">
+					<AVAILABLETENDER id="000000030" name="Test Money" paymentsystemtype="CS_Gold" accounttype="DecliningBalance" balance="50.00" amount="145.430" mealequivamount="" taxexempt="false" taxrate="12.300" discountpercent="5" discountamount="" posttenderid="1000">
+						<DISCOUNTS isdiscounted="true">
+							<DISCOUNT name="% Discount" type="percent" value="5" istaxexempt="true" fullorder="false" kioskdiscounttext="cbordpercent">
+								<RECEIPTTEXT languageid="english" text="" />
+							</DISCOUNT>
+						</DISCOUNTS>
+					</AVAILABLETENDER>
+				</AVAILABLETENDERS>
+				<SALEINFO authcode="5905B8EB" tenderid="000000030" />
+			</LOYALTYRESPONSE>
+			<AVAILABLETENDER id="000000030" name="Test Money" paymentsystemtype="CS_Gold" accounttype="DecliningBalance" balance="50.00" amount="145.430" mealequivamount="" taxexempt="false" taxrate="12.300" discountpercent="5" discountamount="" posttenderid="1000" used="50.00">
+				<DISCOUNTS isdiscounted="true">
+					<DISCOUNT name="% Discount" type="percent" value="5" istaxexempt="true" fullorder="false" kioskdiscounttext="cbordpercent">
+						<RECEIPTTEXT languageid="english" text="" />
+					</DISCOUNT>
+				</DISCOUNTS>
+			</AVAILABLETENDER>
+		</LOYALTY>
+	</TENDER>
+	<TENDER type="9" tenderdiscount="0.0" istaxexempt="True" opendrawer="true" taxamount="0.31" taxamount2="0.00" taxamount3="0.00" taxamount4="0.00" isnonpaymenttender="false" manualentry="false" origin="5" isresentloyalty="false" discountinterpretedastender="true" cardnum="000093643" processed="true" ordertenderid="1d784c8a-7558-4644-bd32-cd9c1cd43fc5">
+		<DISCOUNT name="% Discount" type="percent" value="5" istaxexempt="true" fullorder="false" kioskdiscounttext="cbordpercent" totalamount="2.81">
+			<RECEIPTTEXT languageid="english" text="" />
+		</DISCOUNT>
+	</TENDER>
+	<ORDER locationid="" order-datetime="2021-02-05 10:37:58" ordertotal="129.50">
+		<ITEM enabled="TRUE" posid="140012" identifier="140012" price="13.99" usequantity="0.00" category1="" category2="" itemclassid="" parentitemclassid="" lookuponly="false" IsLookupOnly="false" quantity="9" modquantity="1" amountdue="125.91" menuid="42" orderingid="a56f338d-18b5-4db6-bdce-e41786cc54e0" menustackindex="1" menustackreset="false" discountamount="5.04" autoclose="true" isfulfilled="true" fulfillmenttime="2021-02-05 10:37:59" expotime="2021-02-05 10:37:59" existingitem="false" uniqueorderitemid="a27bb4a9-d6c9-4110-b013-e43b4f955f2e" createdate="2021-02-05 10:37:58" fulfillmentclient="">
+			<DETAIL buildgroup="1" unitflag="false" upsellflag="false" image="bonelesswings_1lb.png" itemtype="Item" daypart="Always" preptime="" alcoholflag="false" employeeonlyflag="false" coupon="" menuboardimage="~overlay~dairy.svg" saleflag="false" newflag="false" samplesliceflag="false" discountflag="false" />
+			<TEXT>
+				<BUTTONTEXT languageid="English" buttontext="1 Lb Boneless Wings" />
+				<POSTEXT languageid="English" postext="1 Lb Boneless Wings" />
+				<RECEIPTTEXT languageid="English" receipttext="1 Lb Boneless Wings" />
+				<KITCHENTEXT languageid="English" kitchentext="1 Lb Boneless Wings" />
+				<DESCRIPTION languageid="English" descriptiontext="" />
+				<MENUBOARDDESCRIPTION languageid="English" menuboarddescription="" />
+				<MENUBOARDTEXT languageid="English" menuboardtext="1 Lb Boneless Wings" />
+			</TEXT>
+			<ATTRIBUTE name="3700 Menu Level" value="1" />
+			<ATTRIBUTE name="Fryer" value="Wings" />
+			<ATTRIBUTE name="New" value="false" />
+			<ATTRIBUTE name="Sale" value="false" />
+			<ATTRIBUTE name="SortOrder" value="15" />
+			<BUTTONINFO name="button-0-3" />
+			<ITEM enabled="TRUE" posid="971003" identifier="971003" price="0.00" usequantity="0.00" category1="" category2="" itemclassid="" parentitemclassid="" lookuponly="false" IsLookupOnly="false" quantity="9" modquantity="1" amountdue="0.00" menuid="47" orderingid="6f978d8a-29ff-4d66-b9bb-3a7c9243380f" discountamount="0.00" autoclose="true" isfulfilled="true" fulfillmenttime="2021-02-05 10:37:59" expotime="2021-02-05 10:37:59" existingitem="false" uniqueorderitemid="b4a96b0a-c053-4550-a1f0-a61984bc5f2d" createdate="2021-02-05 10:37:58" fulfillmentclient="">
+				<DETAIL buildgroup="1" unitflag="false" upsellflag="false" image="chicken_wings_6_shakenmedium.png" itemtype="Modifier" daypart="Always" preptime="" alcoholflag="false" employeeonlyflag="false" coupon="" menuboardimage="~overlay~dairy.svg" saleflag="false" newflag="false" samplesliceflag="false" discountflag="false" />
+				<TEXT>
+					<BUTTONTEXT languageid="English" buttontext="Shaken Medium" />
+					<POSTEXT languageid="English" postext="Shaken Medium" />
+					<RECEIPTTEXT languageid="English" receipttext="Shaken Medium" />
+					<KITCHENTEXT languageid="English" kitchentext="Shaken Medium" />
+					<DESCRIPTION languageid="English" descriptiontext="" />
+					<MENUBOARDDESCRIPTION languageid="English" menuboarddescription="" />
+					<MENUBOARDTEXT languageid="English" menuboardtext="Shaken Medium" />
+				</TEXT>
+				<ATTRIBUTE name="3700 Menu Level" value="1" />
+				<ATTRIBUTE name="Fryer" value="Shake Sauce" />
+				<ATTRIBUTE name="New" value="false" />
+				<ATTRIBUTE name="Sale" value="false" />
+				<ATTRIBUTE name="SortOrder" value="20" />
+				<BUTTONINFO name="button-0-2" />
+				<DISCOUNT name="% Discount" id="25574b42-c704-4082-8e8b-b5ec6899e401" originalid="" text="9 % Discount" amount="0.00" display="" />
+				<DISCOUNT name="% Discount" id="1a720366-c844-4dd3-81ab-e8c038b66f51" originalid="" text="9 % Discount" amount="0.00" display="" />
+			</ITEM>
+			<DISCOUNT name="% Discount" id="25574b42-c704-4082-8e8b-b5ec6899e401" originalid="" text="9 % Discount" amount="2.52" display="" />
+			<DISCOUNT name="% Discount" id="1a720366-c844-4dd3-81ab-e8c038b66f51" originalid="" text="9 % Discount" amount="2.52" display="" />
+		</ITEM>
+		<ITEM enabled="TRUE" posid="960043" identifier="960043" price="3.59" usequantity="0.00" category1="" category2="" itemclassid="" parentitemclassid="" lookuponly="false" IsLookupOnly="false" quantity="1" modquantity="1" amountdue="3.59" menuid="51" orderingid="f4d146bb-7a3f-4def-baf7-3bbe026e3e21" menustackindex="4" menustackreset="false" discountamount="-0.04" autoclose="true" isfulfilled="true" fulfillmenttime="2021-02-05 10:37:59" expotime="2021-02-05 10:37:59" existingitem="false" uniqueorderitemid="bbfa1748-7092-4957-82b0-ce86acc9d78d" createdate="2021-02-05 10:37:58" fulfillmentclient="">
+			<DETAIL buildgroup="1" unitflag="false" upsellflag="true" image="up_charge_seasonedfriesanddrink.png" itemtype="Item" daypart="Always" preptime="" alcoholflag="false" employeeonlyflag="false" coupon="" menuboardimage="~overlay~dairy.svg" saleflag="false" newflag="false" samplesliceflag="false" discountflag="false" />
+			<TEXT>
+				<BUTTONTEXT languageid="English" buttontext="Add Season Fries &amp; Fountain Beverage" />
+				<POSTEXT languageid="English" postext="Add Season Fries &amp; Fountain Beverage" />
+				<RECEIPTTEXT languageid="English" receipttext="Add Season Fries &amp; Fountain Beverage" />
+				<KITCHENTEXT languageid="English" kitchentext="Add Season Fries &amp; Fountain Beverage" />
+				<DESCRIPTION languageid="English" descriptiontext="" />
+				<MENUBOARDDESCRIPTION languageid="English" menuboarddescription="" />
+				<MENUBOARDTEXT languageid="English" menuboardtext="Add Season Fries &amp; Fountain Beverage" />
+			</TEXT>
+			<ATTRIBUTE name="3700 Menu Level" value="1" />
+			<ATTRIBUTE name="Combo" value="TRUE" />
+			<ATTRIBUTE name="New" value="false" />
+			<ATTRIBUTE name="Sale" value="false" />
+			<ATTRIBUTE name="SortOrder" value="15" />
+			<BUTTONINFO name="button-0-1" />
+			<DISCOUNT name="% Discount" id="25574b42-c704-4082-8e8b-b5ec6899e401" originalid="" text="% Discount" amount="-0.02" display="" />
+			<DISCOUNT name="% Discount" id="1a720366-c844-4dd3-81ab-e8c038b66f51" originalid="" text="% Discount" amount="-0.02" display="" />
+		</ITEM>
+	</ORDER>
+	<NUTRITIONINFO>
+		<NUTRITIONDATA type="calories" amount="0 cals" isfoundonallitems="False" name="Calories Per Serving" />
+		<NUTRITIONDATA type="totalFat" amount="0 g" isfoundonallitems="False" name="Total Fat" />
+		<NUTRITIONDATA type="satFat" amount="0 g" isfoundonallitems="False" name="Saturated Fat" />
+		<NUTRITIONDATA type="transFat" amount="0 g" isfoundonallitems="False" name="Trans Fat" />
+		<NUTRITIONDATA type="cholesterol" amount="0 mg" isfoundonallitems="False" name="Cholesterol" />
+		<NUTRITIONDATA type="sodium" amount="0 mg" isfoundonallitems="False" name="Sodium" />
+		<NUTRITIONDATA type="totalCarbs" amount="0 g" isfoundonallitems="False" name="Total Carbohydrates" />
+		<NUTRITIONDATA type="fiber" amount="0 g" isfoundonallitems="False" name="Fiber" />
+		<NUTRITIONDATA type="sugars" amount="0 g" isfoundonallitems="False" name="Sugar" />
+		<NUTRITIONDATA type="protein" amount="0 g" isfoundonallitems="False" name="Protein" />
+	</NUTRITIONINFO>
+	<TENDERRESULT ordertenderid="97cfce77-a1a3-4ae0-90af-074ba1f825d8" tendertype="loyalty" posorderid="" posordernumber="0" istaxexempt="True" taxamount="2.76" taxamount2="0.00" taxamount3="0.00" taxamount4="0.00" chargableamount="28.650" tipamount="0.00" cardnumber="*****3643" cardname="" nameoncard="U" account="000093643" totalamount="" loyaltyname="" alwaysissuepoints="" remainingbalance="" voidlinkedtenders="false" linkedtenderid="" availabletendername="Test Dining Dollars" />
+	<TENDERRESULT ordertenderid="ebe6fda2-f9d6-4b90-bcc8-5274d4f8caab" tendertype="loyalty" posorderid="" posordernumber="0" istaxexempt="True" taxamount="0.25" taxamount2="0.00" taxamount3="0.00" taxamount4="0.00" chargableamount="2.00" tipamount="0.00" cardnumber="*****3643" cardname="" nameoncard="U" account="000093643" totalamount="" loyaltyname="" alwaysissuepoints="" remainingbalance="" voidlinkedtenders="false" linkedtenderid="" availabletendername="Spec Dining test" />
+	<TENDERRESULT ordertenderid="04297f13-0bee-4c6d-a6f4-bfec2086453d" tendertype="loyalty" posorderid="" posordernumber="0" istaxexempt="True" taxamount="6.15" taxamount2="0.00" taxamount3="0.00" taxamount4="0.00" chargableamount="50.00" tipamount="0.00" cardnumber="*****3643" cardname="" nameoncard="U" account="000093643" totalamount="" loyaltyname="" alwaysissuepoints="" remainingbalance="" voidlinkedtenders="false" linkedtenderid="" availabletendername="Test Money Dining Dollars Gold" />
+	<TENDERRESULT ordertenderid="e00c5e37-5d5e-4659-b7dd-89923b73a351" tendertype="discount" posorderid="" posordernumber="0" istaxexempt="True" taxamount="0.31" taxamount2="0.00" taxamount3="0.00" taxamount4="0.00" chargableamount="2.50">
+		<DISCOUNT name="AA Discount" type="percent" value="5" istaxexempt="true" fullorder="false" kioskdiscounttext="cbordpercent" totalamount="2.81">
+			<RECEIPTTEXT languageid="english" text="" />
+		</DISCOUNT>
+	</TENDERRESULT>
+	<TENDERRESULT ordertenderid="d0154c2d-c898-445c-89f3-e8dc116e642c" tendertype="loyalty" posorderid="" posordernumber="0" istaxexempt="True" taxamount="0.00" taxamount2="0.00" taxamount3="0.00" taxamount4="0.00" chargableamount="50.00" tipamount="0.00" cardnumber="*****3643" cardname="" nameoncard="U" account="000093643" totalamount="" loyaltyname="" alwaysissuepoints="" remainingbalance="" voidlinkedtenders="false" linkedtenderid="" availabletendername="Test Money" />
+	<TENDERRESULT ordertenderid="1d784c8a-7558-4644-bd32-cd9c1cd43fc5" tendertype="discount" posorderid="" posordernumber="0" istaxexempt="True" taxamount="0.31" taxamount2="0.00" taxamount3="0.00" taxamount4="0.00" chargableamount="2.50">
+		<DISCOUNT name="BB Discount" type="percent" value="5" istaxexempt="true" fullorder="false" kioskdiscounttext="cbordpercent" totalamount="2.81">
+			<RECEIPTTEXT languageid="english" text="" />
+		</DISCOUNT>
+	</TENDERRESULT>
+	<BUTTONUSAGE>
+		<BUTTON id="" text="Returning Guest" phase="splash" menuid="" context="SplashAction" buttontype="4" />
+		<BUTTON id="" text="" phase="splash" menuid="" context="SplashAction" buttontype="4" />
+		<BUTTON id="3" text="Fryer" phase="ordering" menuid="1" context="Main Menu" buttontype="0" />
+		<BUTTON id="100000" text="2" phase="ordering" menuid="1" context="Main Menu" buttontype="0" />
+		<BUTTON id="3" text="1 Lb Boneless Wings" phase="ordering" menuid="42" context="FRYER" buttontype="0" />
+		<BUTTON id="100000" text="1" phase="ordering" menuid="42" context="FRYER" buttontype="0" />
+		<BUTTON id="2" text="Shaken Medium" phase="ordering" menuid="47" context="-- Wings - Shake Sauce - 2" buttontype="0" />
+		<BUTTON id="100000" text="1" phase="ordering" menuid="47" context="-- Wings - Shake Sauce - 2" buttontype="0" />
+		<BUTTON id="10000" text="NO, THANKS" phase="ordering" menuid="49" context="Continue" buttontype="4" />
+		<BUTTON id="100000" text="2" phase="ordering" menuid="49" context="-- Wings - Dipping Sauce 2" buttontype="0" />
+		<BUTTON id="1" text="Add Season Fries &amp;amp;amp; Fountain Beverage" phase="ordering" menuid="51" context="-- Fryer Combo" buttontype="0" />
+		<BUTTON id="100000" text="1" phase="ordering" menuid="51" context="-- Fryer Combo" buttontype="0" />
+		<BUTTON id="" text="+" phase="ordering" menuid="2" context="Review Order" buttontype="4" />
+		<BUTTON id="" text="+" phase="ordering" menuid="2" context="Review Order" buttontype="4" />
+		<BUTTON id="" text="+" phase="ordering" menuid="2" context="Review Order" buttontype="4" />
+		<BUTTON id="" text="+" phase="ordering" menuid="2" context="Review Order" buttontype="4" />
+		<BUTTON id="" text="+" phase="ordering" menuid="2" context="Review Order" buttontype="4" />
+		<BUTTON id="" text="+" phase="ordering" menuid="2" context="Review Order" buttontype="4" />
+		<BUTTON id="" text="+" phase="ordering" menuid="2" context="Review Order" buttontype="4" />
+		<BUTTON id="" text="+" phase="ordering" menuid="2" context="Review Order" buttontype="4" />
+		<BUTTON id="10005" text="DONE" phase="ordering" menuid="2" context="Done" buttontype="4" />
+		<BUTTON id="1" text="LOYALTY" phase="payment" menuid="" context="Loyalty Button" buttontype="1" />
+		<BUTTON id="1" text="LOYALTY" phase="payment" menuid="" context="Loyalty Button" buttontype="1" />
+		<BUTTON id="1" text="LOYALTY" phase="payment" menuid="" context="Loyalty Button" buttontype="1" />
+		<BUTTON id="1" text="LOYALTY" phase="payment" menuid="" context="Loyalty Button" buttontype="1" />
+	</BUTTONUSAGE>
+</COMPLETEORDER>

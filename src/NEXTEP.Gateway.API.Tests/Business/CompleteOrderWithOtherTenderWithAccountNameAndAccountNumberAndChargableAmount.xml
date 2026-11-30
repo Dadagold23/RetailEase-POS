@@ -1,0 +1,54 @@
+﻿<COMPLETEORDER pcid="WSHCLS01-KIOSK1" finalizecredit="true" partialorder="false" reopenedorder="False" holdorderaction="0" holdorder="false" orderwasonhold="false" fulfillmenttime="2/23/2021 12:30:00 PM" discount="0.0" status="0" amountdue="3.9900" previousorderid="-1" origin="0" smsnumber="" togo="True" ordertype="1" subtotal="3.99" salestax="0.0000" salestax2="0.00" salestax3="0.0" salestax4="0.0" deliveryfee="0.0" roundupcharity="0.0" driverfee="0.0" takeoutfee="0" gratuity="0.0" credittips="0" seatcount="0" orderInfo="" locker="" nodrawerassignment="false" locationid="WSHCLS01" futureorderdatetime="2021-02-23 12:30:00" lastclosedby="WSHCLS01-KIOSK1">
+	<CUSTOMER guestaccountid="" email="" phone="" firstname="" lastname="" smsnumber="" name="" pagernumber="" />
+	<TENDER type="1" tenderdiscount="0.0" istaxexempt="False" opendrawer="false" taxamount="0.00" taxamount2="0.00" taxamount3="0.00" taxamount4="0.00" isnonpaymenttender="false" manualentry="false" buttonvalue="" origin="5" isresentloyalty="false" paid="true" processed="true" ordertenderid="9dd45c3e-469d-495e-b226-efd7fb7bb23b">
+		<CREDITCARD totalamount="3.9900" creditcardlogid="a1ae9bf1-7d4e-479c-a991-5bc1c16aeb9c" cardnumber="************1234" cardtype="VISA" nameoncard="J" signatureimage="" approvalcode="1" printdeclinereceipt="False" ispreauth="False" preauthdisabled="" cardhash="" />
+	</TENDER>
+	<ORDER locationid="" order-datetime="2021-02-23 12:07:09" ordertotal="3.99">
+		<ITEM enabled="TRUE" posid="500010" identifier="500010" price="3.99" usequantity="0.00" itemclassid="" parentitemclassid="" lookuponly="false" quantity="1" modquantity="1" amountdue="3.99" menuid="8" orderingid="29edf095-f600-4d1d-b773-433d46086862" menustackindex="1" menustackreset="false" autoclose="false" uniqueorderitemid="a9a75b66-9beb-4251-a0e4-f2be5f0d64ce" createdate="2021-02-23 12:07:09">
+			<DETAIL buildgroup="1" unitflag="false" upsellflag="false" image="empty.png" itemtype="Item" daypart="Always" preptime="" alcoholflag="false" employeeonlyflag="false" menuboardimage="empty.swf" discountflag="false" />
+			<TEXT>
+				<BUTTONTEXT languageid="English" buttontext="GARDEN SALAD" />
+				<RECEIPTTEXT languageid="English" receipttext="GARDEN SALAD" />
+				<KITCHENTEXT languageid="English" kitchentext="GARDEN SALAD" />
+				<DESCRIPTION languageid="English" descriptiontext="Iceberg lettuce with shaved carrots, tomatoes, cumcumbers with buttermilk ranch dressing topped with sunflower seeds" />
+				<MENUBOARDTEXT languageid="English" menuboardtext="GARDEN SALAD" />
+				<MENUBOARDDESCRIPTION languageid="English" menuboarddescription="" />
+				<POSTEXT languageid="English" postext="GARDEN SALAD" />
+			</TEXT>
+			<RECIPE posid="5502" identifier="5502" />
+			<RECIPE posid="5514" identifier="5514" />
+			<RECIPE posid="5520" identifier="5520" />
+			<RECIPE posid="5521" identifier="5521" />
+			<RECIPE posid="5526" identifier="5526" />
+			<ATTRIBUTE name="Salad" value="TRUE" />
+			<BUTTONINFO name="button-0-0" />
+		</ITEM>
+	</ORDER>
+	<NUTRITIONINFO>
+		<NUTRITIONDATA type="calories" amount="0 cals" isfoundonallitems="False" name="Calories Per Serving" />
+		<NUTRITIONDATA type="totalFat" amount="0 g" isfoundonallitems="False" name="Total Fat" />
+		<NUTRITIONDATA type="satFat" amount="0 g" isfoundonallitems="False" name="Saturated Fat" />
+		<NUTRITIONDATA type="transFat" amount="0 g" isfoundonallitems="False" name="Trans Fat" />
+		<NUTRITIONDATA type="cholesterol" amount="0 mg" isfoundonallitems="False" name="Cholesterol" />
+		<NUTRITIONDATA type="sodium" amount="0 mg" isfoundonallitems="False" name="Sodium" />
+		<NUTRITIONDATA type="totalCarbs" amount="0 g" isfoundonallitems="False" name="Total Carbohydrates" />
+		<NUTRITIONDATA type="fiber" amount="0 g" isfoundonallitems="False" name="Fiber" />
+		<NUTRITIONDATA type="sugars" amount="0 g" isfoundonallitems="False" name="Sugar" />
+		<NUTRITIONDATA type="protein" amount="0 g" isfoundonallitems="False" name="Protein" />
+	</NUTRITIONINFO>
+	<TENDERRESULT ordertenderid="9dd45c3e-469d-495e-b226-efd7fb7bb23b" name="Name OtherTender" tendertype="credit" posorderid="" posordernumber="0" istaxexempt="False" taxamount="0.00" taxamount2="0.00" taxamount3="0.00" taxamount4="0.00" chargableamount="3.9900" cardnumber="" nameoncard="" accountname="Account Name" accountnumber="6789" cardtype="VISA" usage="Other Usage" totalamount="3.9900" ispreauth="False" preauthdisabled="" cardhash="" signatureimage="" remaining="10.00" creditcardlogid="a1ae9bf1-7d4e-479c-a991-5bc1c16aeb9c" />
+	<ROUTEDTO pcid="WSHCLS01-OMS1" posids="" timestamp="2021-02-23 12:07:09.48" />
+	<BUTTONUSAGE>
+		<BUTTON id="0" text="LUNCH SALADS" phase="ordering" menuid="1" context="MAIN MENU" buttontype="0" />
+		<BUTTON id="100000" text="4" phase="ordering" menuid="1" context="MAIN MENU" buttontype="0" />
+		<BUTTON id="0" text="GARDEN SALAD" phase="ordering" menuid="8" context="SALADS" buttontype="0" />
+		<BUTTON id="100000" text="1" phase="ordering" menuid="8" context="SALADS" buttontype="0" />
+		<BUTTON id="10000" text="CONTINUE" phase="ordering" menuid="9" context="Continue" buttontype="4" />
+		<BUTTON id="100000" text="2" phase="ordering" menuid="9" context="-- Salads - MODIFY" buttontype="0" />
+		<BUTTON id="1" text="NO, THANKS" phase="ordering" menuid="22" context="ANYTHING ELSE" buttontype="0" />
+		<BUTTON id="100000" text="1" phase="ordering" menuid="22" context="ANYTHING ELSE" buttontype="0" />
+		<BUTTON id="10005" text="DONE" phase="ordering" menuid="2" context="Done" buttontype="4" />
+		<BUTTON id="1" text="CREDIT" phase="payment" menuid="" context="Credit Button" buttontype="1" />
+		<BUTTON id="" text="No Receipt" phase="greenreceipt" menuid="" context="Receipt" buttontype="3" />
+	</BUTTONUSAGE>
+</COMPLETEORDER>
