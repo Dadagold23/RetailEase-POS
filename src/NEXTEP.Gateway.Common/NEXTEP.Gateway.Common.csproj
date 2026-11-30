@@ -1,0 +1,1146 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
+  <Import Project="..\..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props" Condition="Exists('..\..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{FB35F9F4-DCA0-485E-9341-8C16444ADA92}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NEXTEP.Gateway.Common</RootNamespace>
+    <AssemblyName>NEXTEP.Gateway.Common</AssemblyName>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <OldToolsVersion>2.0</OldToolsVersion>
+    <UpgradeBackupLocation />
+    <PublishUrl>http://localhost/NEXTEP.Gateway.Common/</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Web</InstallFrom>
+    <UpdateEnabled>true</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>true</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkProfile />
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Prefer32Bit>false</Prefer32Bit>
+    <UseVSHostingProcess>false</UseVSHostingProcess>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AWSSDK.Core">
+      <HintPath>..\External\Amazon\AWSSDK.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="AWSSDK.SimpleNotificationService">
+      <HintPath>..\External\Amazon\AWSSDK.SimpleNotificationService.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Crypto, Version=1.8.5.0, Culture=neutral, PublicKeyToken=0e99375e54769942">
+      <HintPath>..\..\packages\BouncyCastle.1.8.5\lib\BouncyCastle.Crypto.dll</HintPath>
+    </Reference>
+    <Reference Include="Dapper, Version=1.50.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Dapper.1.50.2\lib\net451\Dapper.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.Common, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.ReportViewer.2015.Runtime.12.0.2.2402\lib\Microsoft.ReportViewer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.DataVisualization, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\packages\Microsoft.ReportViewer.2015.12.0.2.2402\lib\net40\Microsoft.ReportViewer.DataVisualization.DLL</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.ProcessingObjectModel, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.ReportViewer.2015.Runtime.12.0.2.2402\lib\Microsoft.ReportViewer.ProcessingObjectModel.DLL</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ReportViewer.WebForms, Version=12.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.ReportViewer.2015.Runtime.12.0.2.2402\lib\Microsoft.ReportViewer.WebForms.DLL</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Services3, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Web.Services3.3.0.0.0\lib\net20\Microsoft.Web.Services3.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Win32.Primitives, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Win32.Primitives.4.3.0\lib\net46\Microsoft.Win32.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="NEXTEP.Common, Version=8.0.21.507, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\NEXTEP.Common.1.0.2\lib\net452\NEXTEP.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="NEXTEP.Common.Enumerations, Version=9.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\NEXTEP.Common.Enumerations.1.0.0\lib\netstandard1.2\NEXTEP.Common.Enumerations.dll</HintPath>
+    </Reference>
+    <Reference Include="NEXTEP.Common.MFA, Version=1.0.0.1, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\NEXTEP.Common.MFA.1.0.0\lib\net452\NEXTEP.Common.MFA.dll</HintPath>
+    </Reference>
+    <Reference Include="NEXTEP.Common.Ordering, Version=8.0.21.508, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\NEXTEP.Common.Ordering.1.0.1\lib\net452\NEXTEP.Common.Ordering.dll</HintPath>
+    </Reference>
+    <Reference Include="NEXTEP.Common.Services.Parameters, Version=8.0.21.507, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\NEXTEP.Common.Services.Parameters.1.0.0\lib\net452\NEXTEP.Common.Services.Parameters.dll</HintPath>
+    </Reference>
+    <Reference Include="NEXTEP.Common.Transactions, Version=8.0.21.507, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\NEXTEP.Common.Transactions.1.0.0\lib\net452\NEXTEP.Common.Transactions.dll</HintPath>
+    </Reference>
+    <Reference Include="NEXTEP.Configuration, Version=8.0.21.507, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\NEXTEP.Configuration.1.0.0\lib\net452\NEXTEP.Configuration.dll</HintPath>
+    </Reference>
+    <Reference Include="NEXTEP.Import, Version=8.0.21.507, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\NEXTEP.Import.1.0.1\lib\net452\NEXTEP.Import.dll</HintPath>
+    </Reference>
+    <Reference Include="NEXTEP.JsonParser, Version=8.0.21.507, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\NEXTEP.JsonParser.1.0.0\lib\net452\NEXTEP.JsonParser.dll</HintPath>
+    </Reference>
+    <Reference Include="NEXTEP.Log, Version=8.0.21.507, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\NEXTEP.Log.1.0.0\lib\net452\NEXTEP.Log.dll</HintPath>
+    </Reference>
+    <Reference Include="NEXTEP.PriceFormula, Version=8.0.21.507, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\NEXTEP.PriceFormula.1.0.0\lib\net452\NEXTEP.PriceFormula.dll</HintPath>
+    </Reference>
+    <Reference Include="NEXTEP.Utility.Compress">
+      <HintPath>..\External\NEXTEP.Utility.Compress.dll</HintPath>
+    </Reference>
+    <Reference Include="Renci.SshNet">
+      <HintPath>..\External\SSH.NET\2016.1.0\lib\net40\Renci.SshNet.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.AppContext, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.AppContext.4.3.0\lib\net463\System.AppContext.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.ComponentModel.Primitives, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.ComponentModel.Primitives.4.3.0\lib\net45\System.ComponentModel.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Console, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Console.4.3.0\lib\net46\System.Console.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=4.0.1.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Diagnostics.DiagnosticSource.4.3.0\lib\net46\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.Tracing, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Diagnostics.Tracing.4.3.0\lib\net462\System.Diagnostics.Tracing.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Globalization.Calendars, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Globalization.Calendars.4.3.0\lib\net46\System.Globalization.Calendars.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.IO.4.3.0\lib\net462\System.IO.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression, Version=4.1.2.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.IO.Compression.4.3.0\lib\net46\System.IO.Compression.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.IO.Compression.ZipFile, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.IO.Compression.ZipFile.4.3.0\lib\net46\System.IO.Compression.ZipFile.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.FileSystem, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.IO.FileSystem.4.3.0\lib\net46\System.IO.FileSystem.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.FileSystem.Primitives, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.IO.FileSystem.Primitives.4.3.0\lib\net46\System.IO.FileSystem.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Linq, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Linq.4.3.0\lib\net463\System.Linq.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Linq.Expressions, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Linq.Expressions.4.3.0\lib\net463\System.Linq.Expressions.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Net" />
+    <Reference Include="System.Net.Http, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Net.Http.4.3.0\lib\net46\System.Net.Http.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNet.WebApi.Client.4.0.30506.0\lib\net40\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Net.Sockets, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Net.Sockets.4.3.0\lib\net46\System.Net.Sockets.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Reflection, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Reflection.4.3.0\lib\net462\System.Reflection.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Runtime.4.3.0\lib\net462\System.Runtime.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Extensions, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Runtime.Extensions.4.3.0\lib\net462\System.Runtime.Extensions.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Runtime.InteropServices.4.3.0\lib\net463\System.Runtime.InteropServices.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Runtime.InteropServices.RuntimeInformation.4.3.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.Cryptography.Algorithms, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Security.Cryptography.Algorithms.4.3.0\lib\net463\System.Security.Cryptography.Algorithms.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Encoding, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Security.Cryptography.Encoding.4.3.0\lib\net46\System.Security.Cryptography.Encoding.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Primitives, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Security.Cryptography.Primitives.4.3.0\lib\net46\System.Security.Cryptography.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.X509Certificates, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Security.Cryptography.X509Certificates.4.3.0\lib\net461\System.Security.Cryptography.X509Certificates.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Text.RegularExpressions, Version=4.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Text.RegularExpressions.4.3.0\lib\net463\System.Text.RegularExpressions.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Mobile" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Xml.ReaderWriter, Version=4.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Xml.ReaderWriter.4.3.0\lib\net46\System.Xml.ReaderWriter.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Telerik.Web.Design, Version=2015.2.623.45, Culture=neutral, PublicKeyToken=121fae78165ba3d4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\External\Telerik.Web.Design.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Telerik.Web.Device.Detection">
+      <HintPath>..\External\Telerik.Web.Device.Detection.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Telerik.Web.UI, Version=2015.2.623.40, Culture=neutral, PublicKeyToken=121fae78165ba3d4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\External\Telerik.Web.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Telerik.Web.UI.Skins, Version=2015.2.623.40, Culture=neutral, PublicKeyToken=121fae78165ba3d4, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\External\Telerik.Web.UI.Skins.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Access\UrlShorten.cs" />
+    <Compile Include="API\Account.cs" />
+    <Compile Include="API\AccountType.cs" />
+    <Compile Include="API\Combo.cs" />
+    <Compile Include="API\CompanyEmailDomains.cs" />
+    <Compile Include="API\Dash\DeviceTemperature.cs" />
+    <Compile Include="API\DataSharing\DataSharingRequest.cs" />
+    <Compile Include="API\DataSharing\DataSharingSettings.cs" />
+    <Compile Include="API\DataSharing\PostData.cs" />
+    <Compile Include="API\LockingUnlockRequest.cs" />
+    <Compile Include="API\Discount.cs" />
+    <Compile Include="API\DrawerMaintenance.cs" />
+    <Compile Include="API\GuestAccountRegistration.cs" />
+    <Compile Include="API\GuestAccounts\ActivitySourceType.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalReasonCodeImportResult.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeScheduleAttribute.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeScheduleLink.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeScheduleLocation.cs" />
+    <Compile Include="API\GuestAccounts\CustomFileNameTokenizer.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalAutoFunding.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalAutoFundingActivity.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalItemActivity.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalStub.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeImportResult.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalAttribute.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeAutomationType.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeFileRule.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeGroup.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalActivityType.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeLocation.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeScheduleSetting.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeLocationAutomationSetting.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeScheduleJobResult.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeLocationIncliningDailyBalanceOverride.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeLocationJobResult.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeLocationDiscount.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeLocationPriceLevel.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeReasonCode.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalTypeStub.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalUsageType.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountAlternateIdentiferType.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountAlternateIdentifier.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalActivity.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalUsageTypeFilters.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalVoucher.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalVoucherImportResult.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalVoucherStub.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLoginPasswordHistory.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountPreviousOrderItem.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountRewardsRegistration.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountStub.cs" />
+    <Compile Include="API\GuestAccounts\LinkedSecondaryLocalType.cs" />
+    <Compile Include="API\GuestAccounts\LocationPublishedItem.cs" />
+    <Compile Include="API\ILocationLocalType.cs" />
+    <Compile Include="API\ILocationLocalTypeAccount.cs" />
+    <Compile Include="API\LocationDeviceNotesEdit.cs" />
+    <Compile Include="API\LocationDevicesInfo.cs" />
+    <Compile Include="API\LocationDevicesEdit.cs" />
+    <Compile Include="API\LocationDevice.cs" />
+    <Compile Include="API\LocationDeviceNotesInfo.cs" />
+    <Compile Include="API\LocationFutureArchive.cs" />
+    <Compile Include="API\LocationLocalType.cs" />
+    <Compile Include="API\LocationLocalTypeAccount.cs" />
+    <Compile Include="API\SystemPublishLog.cs" />
+    <Compile Include="API\LocationSurvey.cs" />
+    <Compile Include="API\LocationMenuImages.cs" />
+    <Compile Include="API\LocationNotes.cs" />
+    <Compile Include="API\LocationNote.cs" />
+    <Compile Include="API\LocationDeviceNote.cs" />
+    <Compile Include="API\AdminTool.cs" />
+    <Compile Include="API\Approval.cs" />
+    <Compile Include="API\Audit.cs" />
+    <Compile Include="API\CompanyAlias.cs" />
+    <Compile Include="API\Configuration.cs" />
+    <Compile Include="API\DeviceActivityLog.cs" />
+    <Compile Include="API\Diagnostics.cs" />
+    <Compile Include="API\EmployeePosition.cs" />
+    <Compile Include="API\EmployeeTimeEntry.cs" />
+    <Compile Include="API\Collections\DDMD.cs" />
+    <Compile Include="API\Collections\DayParts.cs" />
+    <Compile Include="API\Collections\Items.cs" />
+    <Compile Include="API\Collections\Media.cs" />
+    <Compile Include="API\Collections\MenuBoadTemplates.cs" />
+    <Compile Include="API\Collections\MenuBoards.cs" />
+    <Compile Include="API\Collections\Menus.cs" />
+    <Compile Include="API\Collections\System.cs" />
+    <Compile Include="API\Collections\Templates.cs" />
+    <Compile Include="API\Collections\UDF.cs" />
+    <Compile Include="API\Company.cs" />
+    <Compile Include="API\CompanyNotes.cs" />
+    <Compile Include="API\CompanyReports.cs" />
+    <Compile Include="API\CompanyTrainingMaterials.cs" />
+    <Compile Include="API\GenerateZip.cs" />
+    <Compile Include="API\GuestAccounts\CreditCardType.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountAddress.cs" />
+    <Compile Include="API\GuestAccounts\GenderType.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccount.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountHash.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocal.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLocalType.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountLogin.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountPhone.cs" />
+    <Compile Include="API\GuestAccounts\HashType.cs" />
+    <Compile Include="API\GuestAccounts\IGuestAccountController.cs" />
+    <Compile Include="API\GuestAccounts\MynextepGuestAccountController.cs" />
+    <Compile Include="API\GuestAccounts\PaymentMethod.cs" />
+    <Compile Include="API\GuestAccounts\PaymentMethodCredit.cs" />
+    <Compile Include="API\GuestAccounts\PaymentMethodEmployee.cs" />
+    <Compile Include="API\GuestAccounts\PaymentMethodLoyalty.cs" />
+    <Compile Include="API\GuestAccounts\PaymentMethodTypes.cs" />
+    <Compile Include="API\GuestAccounts\PhoneType.cs" />
+    <Compile Include="API\GuestAccounts\GuestAccountPreviousOrder.cs" />
+    <Compile Include="API\GuestAccounts\Security.cs" />
+    <Compile Include="API\GuestAccounts\SourceType.cs" />
+    <Compile Include="API\GuestAccounts\StatusType.cs" />
+    <Compile Include="API\Impression.cs" />
+    <Compile Include="API\InventoryClassAlternate.cs" />
+    <Compile Include="API\InventoryClassArea.cs" />
+    <Compile Include="API\Dashboard.cs" />
+    <Compile Include="API\Employee.cs" />
+    <Compile Include="API\EmployeeCapability.cs" />
+    <Compile Include="API\EmployeeRole.cs" />
+    <Compile Include="API\EmployeeRoleCapability.cs" />
+    <Compile Include="API\EmployeeSchedule.cs" />
+    <Compile Include="API\Errors.cs" />
+    <Compile Include="API\Global.cs" />
+    <Compile Include="API\InventoryAction.cs" />
+    <Compile Include="API\InventoryClass.cs" />
+    <Compile Include="API\InventoryItemOrder.cs" />
+    <Compile Include="API\InventoryLocation.cs" />
+    <Compile Include="API\InventoryManager.cs" />
+    <Compile Include="API\InventoryReason.cs" />
+    <Compile Include="API\InventoryUnit.cs" />
+    <Compile Include="API\ItemClass.cs" />
+    <Compile Include="API\LaborChangeTracking.cs" />
+    <Compile Include="API\LocationAction.cs" />
+    <Compile Include="API\LocationCash.cs" />
+    <Compile Include="API\LocationEventAlertLevel.cs" />
+    <Compile Include="API\LocationEvents.cs" />
+    <Compile Include="API\LocationMSRStats.cs" />
+    <Compile Include="API\Locations.cs" />
+    <Compile Include="API\LocationSalesTax.cs" />
+    <Compile Include="API\LocationStatementOfWork.cs" />
+    <Compile Include="API\LocationStatus.cs" />
+    <Compile Include="API\LocationXMLs.cs" />
+    <Compile Include="API\Location\LocationProject.cs" />
+    <Compile Include="API\Location\LocationProjectInvoice.cs" />
+    <Compile Include="API\Location\LocationProjectType.cs" />
+    <Compile Include="API\Location\LocationProjectVertical.cs" />
+    <Compile Include="API\Locking.cs" />
+    <Compile Include="API\LogFilePublisher.cs" />
+    <Compile Include="API\Logger.cs" />
+    <Compile Include="API\AdvancedDate.cs" />
+    <Compile Include="API\MapPoint.cs" />
+    <Compile Include="API\GuestAccountLocalVouchers\GuestAccountLocalVoucherRepo.cs" />
+    <Compile Include="API\GuestAccountLocalVouchers\VoucherAccountNumber.cs" />
+    <Compile Include="API\MediaManagement.cs" />
+    <Compile Include="API\MenuManagement.cs" />
+    <Compile Include="API\Messages.cs" />
+    <Compile Include="API\MyMessage.cs" />
+    <Compile Include="API\Notifications.cs" />
+    <Compile Include="API\Obfuscate.cs" />
+    <Compile Include="API\OrderInfo.cs" />
+    <Compile Include="API\OrderManagementOrigin.cs" />
+    <Compile Include="API\OrderReceiptAndSignature.cs" />
+    <Compile Include="API\OrderUsage.cs" />
+    <Compile Include="API\OrderType.cs" />
+    <Compile Include="API\OvertimeRules.cs" />
+    <Compile Include="API\PaymentButtonConfig.cs" />
+    <Compile Include="API\PaymentButtonUtility.cs" />
+    <Compile Include="API\PaymentType.cs" />
+    <Compile Include="API\PaymentTypeByLocation.cs" />
+    <Compile Include="API\Player.cs" />
+    <Compile Include="API\PromotionItem.cs" />
+    <Compile Include="API\PromotionItems.cs" />
+    <Compile Include="API\PromotionManagement.cs" />
+    <Compile Include="API\ReportClasses\CorporateItemOverrides.cs" />
+    <Compile Include="API\ReportClasses\Export\ChargeableAccountCustomRulesExport .cs" />
+    <Compile Include="API\ReportClasses\Export\WesternAssetsPayrollExport.cs" />
+    <Compile Include="API\ReportClasses\Export\COHPayrollExport.cs" />
+    <Compile Include="API\ReportClasses\Export\SparkExport.cs" />
+    <Compile Include="API\ReportClasses\Export\ItemExport.cs" />
+    <Compile Include="API\ReportClasses\RewardsAccrualSummary.cs" />
+    <Compile Include="API\ReportClasses\ZipExport\BaseZipExport.cs" />
+    <Compile Include="API\ReportClasses\ZipExport\LocationFileDetails.cs" />
+    <Compile Include="API\ReportClasses\ZipExport\ZipResults.cs" />
+    <Compile Include="API\DatabaseMaintenance.cs" />
+    <Compile Include="API\Scheduling\Jobs\AutoFundingJob.cs" />
+    <Compile Include="API\Scheduling\Jobs\AutoRefundJob.cs" />
+    <Compile Include="API\Scheduling\Jobs\DataSharingPushJob.cs" />
+    <Compile Include="API\Scheduling\Jobs\ExpireAccountsJob.cs" />
+    <Compile Include="API\Scheduling\Jobs\GuestAccountLocalTypeScheduleJob.cs" />
+    <Compile Include="API\Scheduling\Jobs\GuestAccountLocalMaintenanceJob.cs" />
+    <Compile Include="API\Scheduling\Jobs\MediaPublishJob.cs" />
+    <Compile Include="API\Scheduling\Jobs\SoftwareUpdateJob.cs" />
+    <Compile Include="API\Scheduling\Jobs\ThirdPartyMenuSyncJob.cs" />
+    <Compile Include="API\SoftwareUpdates\AssignThread.cs" />
+    <Compile Include="API\SoftwareUpdates\CancelRelease.cs" />
+    <Compile Include="API\SoftwareUpdates\CopyRelease.cs" />
+    <Compile Include="API\SoftwareUpdates\CustomerTheme.cs" />
+    <Compile Include="API\SoftwareUpdates\FileUpdate.cs" />
+    <Compile Include="API\SoftwareUpdates\LocationReleaseInfo.cs" />
+    <Compile Include="API\SoftwareUpdates\LocationReportExclusion.cs" />
+    <Compile Include="API\SoftwareUpdates\LocationUpdate.cs" />
+    <Compile Include="API\SoftwareUpdates\MediaFile.cs" />
+    <Compile Include="API\SoftwareUpdates\PauseRelease.cs" />
+    <Compile Include="API\SoftwareUpdates\ProductExceptions.cs" />
+    <Compile Include="API\SoftwareUpdates\Release.cs" />
+    <Compile Include="API\SoftwareUpdates\Product.cs" />
+    <Compile Include="API\SoftwareUpdates\ReleaseAction.cs" />
+    <Compile Include="API\SoftwareUpdates\ReleaseOverview.cs" />
+    <Compile Include="API\SoftwareUpdates\ReleaseStatusUpdate.cs" />
+    <Compile Include="API\SoftwareUpdates\ReleaseThread.cs" />
+    <Compile Include="API\SoftwareUpdates\RenameThread.cs" />
+    <Compile Include="API\SoftwareUpdates\ResumeRelease.cs" />
+    <Compile Include="API\SoftwareUpdates\SetAsDefault.cs" />
+    <Compile Include="API\SoftwareUpdates\SetAsPreRelease.cs" />
+    <Compile Include="API\SoftwareUpdates\SetConfigPath.cs" />
+    <Compile Include="API\SoftwareUpdates\UpdateThread.cs" />
+    <Compile Include="API\SoftwareUpdates\SoftwareUpdateManagement.cs" />
+    <Compile Include="API\SoftwareVersionNumber.cs" />
+    <Compile Include="API\ThirdPartyMenuSync\MenuSyncRunResult.cs" />
+    <Compile Include="API\ThirdPartyMenuSync\SynchronizationInput.cs" />
+    <Compile Include="API\ThirdPartyMenuSync\SynchronizationResult.cs" />
+    <Compile Include="API\ThirdPartyMenuSync\SynchronizationSource.cs" />
+    <Compile Include="API\ThirdPartyMenuSync\ThirdPartyMenuSyncRun.cs" />
+    <Compile Include="API\ThirdPartyMenuSync\ThirdPartyMenuSyncSettings.cs" />
+    <Compile Include="API\ThirdPartyMenuSync\SynchronizationType.cs" />
+    <Compile Include="API\TimeSlots\OrderTimeConfig.cs" />
+    <Compile Include="API\TimeSlots\OrderTimesConfig.cs" />
+    <Compile Include="API\TimeSlots\TimeSlot.cs" />
+    <Compile Include="API\TimeSlots\TimeSlots.cs" />
+    <Compile Include="API\VersionNumberBreakdown.cs" />
+    <Compile Include="API\WebHookToken.cs" />
+    <Compile Include="Commands\PushNotification.cs" />
+    <Compile Include="Commands\SystemPublishCompleteResponse.cs" />
+    <Compile Include="Enumerations\FieldType.cs" />
+    <Compile Include="Provider\PasswordProviders\ActiveDirectoryAndOkta.cs" />
+    <Compile Include="Provider\PasswordProviders\FormsAndOkta.cs" />
+    <Compile Include="Commands\RunEndOfDay.cs" />
+    <Compile Include="Refund\GALTransaction.cs" />
+    <Compile Include="Refund\RefundMessagingData.cs" />
+    <Compile Include="Refund\TransactionData.cs" />
+    <Compile Include="Commands\ChargeableAccountLookup.cs" />
+    <Compile Include="Commands\GetOrderTypes.cs" />
+    <Compile Include="Commands\ItemLookup.cs" />
+    <Compile Include="Commands\ProcessOfflineOrder.cs" />
+    <Compile Include="Commands\RefundLoyalty.cs" />
+    <Compile Include="Commands\ResetLocationCache.cs" />
+    <Compile Include="Commands\RoamingOrderStatus.cs" />
+    <Compile Include="Commands\TimeSlotLookup.cs" />
+    <Compile Include="Commands\RewardsLookup.cs" />
+    <Compile Include="Commands\SaveCombos.cs" />
+    <Compile Include="Commands\VoidGenericTender.cs" />
+    <Compile Include="Commands\WebHookTokenCreate.cs" />
+    <Compile Include="Refund\AutoRefund.cs" />
+    <Compile Include="OrderProcess\Item\ItemFriendlyNames.cs" />
+    <Compile Include="Rewards\Programs\BaseConfigurableAccrualRewardsProgram.cs" />
+    <Compile Include="Rewards\Programs\BaseRewardsProgram.cs" />
+    <Compile Include="Rewards\Programs\SuperRewardsData.cs" />
+    <Compile Include="Rewards\Programs\ItemSpecificRewards.cs" />
+    <Compile Include="Rewards\Programs\LocationSpecificRewards.cs" />
+    <Compile Include="Rewards\Programs\MultiPurchaseSettings.cs" />
+    <Compile Include="Rewards\Programs\SuperRewardAccrual.cs" />
+    <Compile Include="Rewards\Programs\SuperRewardRedemption.cs" />
+    <Compile Include="Rewards\Programs\SuperRewardsProgram.cs" />
+    <Compile Include="Rewards\Programs\ConfigurableAccrualWithCashRedemption.cs" />
+    <Compile Include="Rewards\Programs\ConfigurableAccrualWithItemRedemption.cs" />
+    <Compile Include="Rewards\Programs\DemoRewards.cs" />
+    <Compile Include="Rewards\Programs\PointsToCash.cs" />
+    <Compile Include="Rewards\Programs\RewardsProgram.cs" />
+    <Compile Include="Rewards\RewardsProgramManager.cs" />
+    <Compile Include="API\Scheduling\FrequencyDayType.cs" />
+    <Compile Include="API\Scheduling\FrequencyType.cs" />
+    <Compile Include="API\Scheduling\GlobalScheduler.cs" />
+    <Compile Include="API\Scheduling\Jobs\DailyMaintenanceJob.cs" />
+    <Compile Include="API\Scheduling\Jobs\GuestAccountLocalImportExportJob.cs" />
+    <Compile Include="API\Scheduling\Jobs\ScheduledReportJob.cs" />
+    <Compile Include="API\Scheduling\Jobs\ScheduleJob.cs" />
+    <Compile Include="API\Scheduling\JobType.cs" />
+    <Compile Include="API\Scheduling\ResultType.cs" />
+    <Compile Include="API\Scheduling\Schedule.cs" />
+    <Compile Include="API\Scheduling\ScheduleJobResult.cs" />
+    <Compile Include="API\Scheduling\Schedulers\ReportsScheduler.cs" />
+    <Compile Include="API\Scheduling\Schedulers\Scheduler.cs" />
+    <Compile Include="API\Scheduling\Schedulers\SchedulerFactory.cs" />
+    <Compile Include="API\TimeZone.cs" />
+    <Compile Include="API\Universe\UniverseData.cs" />
+    <Compile Include="API\UserPageActivityUsers.cs" />
+    <Compile Include="API\UserSalesQuota.cs" />
+    <Compile Include="API\WhitelistRule.cs" />
+    <Compile Include="API\PrintJobSettings.cs" />
+    <Compile Include="API\PublishItemTracking.cs" />
+    <Compile Include="API\ReportClasses\RegisteredCustomerOrdersReport.cs" />
+    <Compile Include="API\ReportClasses\Transform\TransformReport.cs" />
+    <Compile Include="API\ReportClasses\Transform\TransformResults.cs" />
+    <Compile Include="API\ResourceManagement.cs" />
+    <Compile Include="API\RestartLogging.cs" />
+    <Compile Include="API\State.cs" />
+    <Compile Include="API\SystemManagement.cs" />
+    <Compile Include="API\TrainingVideos.cs" />
+    <Compile Include="API\UserPageActivity.cs" />
+    <Compile Include="API\Users.cs" />
+    <Compile Include="Commands\AccountLookup.cs" />
+    <Compile Include="Commands\ActivateAccount.cs" />
+    <Compile Include="Commands\CalculateTotals.cs" />
+    <Compile Include="Commands\ItemXmlImportParser.cs" />
+    <Compile Include="Commands\ProcessLogbook.cs" />
+    <Compile Include="Commands\ProcessOfflineDevice.cs" />
+    <Compile Include="Commands\RequestGuestOrders.cs" />
+    <Compile Include="Commands\SaveFile.cs" />
+    <Compile Include="Commands\UpdateOrderMaster.cs" />
+    <Compile Include="Commands\ProcessDriverLog.cs" />
+    <Compile Include="Commands\RequestSystemRestore.cs" />
+    <Compile Include="Commands\ButtonTracking.cs" />
+    <Compile Include="Commands\PublishItemResponse.cs" />
+    <Compile Include="Commands\RequestLocationLicense.cs" />
+    <Compile Include="Commands\SaveConfigXmlResponse.cs" />
+    <Compile Include="Commands\SaveTransactionManagerProfile.cs" />
+    <Compile Include="Commands\ItemRemoved.cs" />
+    <Compile Include="Commands\GetItems.cs" />
+    <Compile Include="Commands\ProcessDrawerLog.cs" />
+    <Compile Include="Commands\ProcessLogInOutLog.cs" />
+    <Compile Include="Commands\ProcessMergedFile.cs" />
+    <Compile Include="Commands\RequestLocalReportData.cs" />
+    <Compile Include="Commands\RequestTransactionTypeSummary.cs" />
+    <Compile Include="Commands\MigrateDeliUsers.cs" />
+    <Compile Include="Commands\SystemDiagnostics.cs" />
+    <Compile Include="Commands\SendEmail.cs" />
+    <Compile Include="Commands\SendSMS.cs" />
+    <Compile Include="Commands\ValidateCoupon.cs" />
+    <Compile Include="Commands\WriteLocationAudit.cs" />
+    <Compile Include="Commands\CommandResult.cs" />
+    <Compile Include="Commands\WriteCashUpdate.cs" />
+    <Compile Include="Commands\RequestTrainingVideos.cs" />
+    <Compile Include="Commands\SpecialsInquiry.cs" />
+    <Compile Include="Commands\WriteImpressions.cs" />
+    <Compile Include="Commands\WriteLocationEvents.cs" />
+    <Compile Include="Commands\WriteLocationUsers.cs" />
+    <Compile Include="Commands\WriteMSRStats.cs" />
+    <Compile Include="Commands\WriteOrderTime.cs" />
+    <Compile Include="Enumerations\Enumerations.cs" />
+    <Compile Include="API\LocationMaintenanceInfo.cs" />
+    <Compile Include="OrderProcess\BaseObject.cs" />
+    <Compile Include="OrderProcess\Combos\ComboCollection.cs" />
+    <Compile Include="OrderProcess\ICollection.cs" />
+    <Compile Include="OrderProcess\Item\Attribute.cs" />
+    <Compile Include="OrderProcess\Item\AutoModifier.cs" />
+    <Compile Include="OrderProcess\Item\Item.cs" />
+    <Compile Include="OrderProcess\Item\ItemCollection.cs" />
+    <Compile Include="OrderProcess\Item\ItemParser.cs" />
+    <Compile Include="OrderProcess\Item\Media.cs" />
+    <Compile Include="OrderProcess\Item\Price.cs" />
+    <Compile Include="OrderProcess\Item\Recipe.cs" />
+    <Compile Include="OrderProcess\Item\SuggestedModifier.cs" />
+    <Compile Include="OrderProcess\Item\Text.cs" />
+    <Compile Include="OrderProcess\Item\UDF.cs" />
+    <Compile Include="OrderProcess\Item\UOM.cs" />
+    <Compile Include="OrderProcess\Item\Upsell.cs" />
+    <Compile Include="OrderProcess\OrderProcess.cs" />
+    <Compile Include="OrderProcess\PriceLevels\PriceLevelCollection.cs" />
+    <Compile Include="OrderProcess\SQLUtility.cs" />
+    <Compile Include="OrderProcess\StringBuildingWithEncoding.cs" />
+    <Compile Include="API\ItemRank.cs" />
+    <Compile Include="Provider\ADAuthentication.cs" />
+    <Compile Include="Provider\Duo\DuoApi.cs" />
+    <Compile Include="Provider\Duo\DuoSettings.cs" />
+    <Compile Include="Provider\Duo\DuoWeb.cs" />
+    <Compile Include="Provider\PasswordProviders\ActiveDirectory.cs" />
+    <Compile Include="Provider\PasswordProviders\BasePasswordProvider.cs" />
+    <Compile Include="Provider\PasswordProviders\MynextepDatabase.cs" />
+    <Compile Include="Provider\PasswordProviders\MyNextepDuo.cs" />
+    <Compile Include="Provider\PasswordProviders\ProviderFactory.cs" />
+    <Compile Include="Provider\PasswordProviders\RadiusAndDomain.cs" />
+    <Compile Include="Provider\Radius\RadiusAttribute.cs" />
+    <Compile Include="Provider\Radius\RadiusClient.cs" />
+    <Compile Include="Provider\Radius\RadiusCrypto.cs" />
+    <Compile Include="Provider\Radius\RadiusUtility.cs" />
+    <Compile Include="Provider\UserPasswordDetails.cs" />
+    <Compile Include="Repository\Common\ReceiptRepository.cs" />
+    <Compile Include="Repository\DashboardRepository.cs" />
+    <Compile Include="Repository\DataTransferObjects\DeviceControlDto.cs" />
+    <Compile Include="Repository\DataTransferObjects\DeviceStatusDto.cs" />
+    <Compile Include="Repository\DataTransferObjects\DriveThruAverageQueueTimeDto.cs" />
+    <Compile Include="Repository\DataTransferObjects\LogbookDto.cs" />
+    <Compile Include="Repository\DataTransferObjects\ReceiptDto.cs" />
+    <Compile Include="Repository\DataTransferObjects\SettingsDto.cs" />
+    <Compile Include="Repository\DataTransferObjects\WebDashboardDto.cs" />
+    <Compile Include="Rewards\RewardsProgramType.cs" />
+    <Compile Include="Service References\PaymentService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="SystemManagement\BaseSetting.cs" />
+    <Compile Include="SystemManagement\BoolSetting.cs" />
+    <Compile Include="SystemManagement\TxtSetting.cs" />
+    <Compile Include="SystemManagement\MultiValueSetting.cs" />
+    <Compile Include="SystemManagement\Panel.cs" />
+    <Compile Include="Utilities\AmazonSms.cs" />
+    <Compile Include="Utilities\CustomStringTokenizer.cs" />
+    <Compile Include="Utilities\DateTimeHelper.cs" />
+    <Compile Include="Utilities\EnumExtensions.cs" />
+    <Compile Include="Utilities\ImageUtility.cs" />
+    <Compile Include="Utilities\ISms.cs" />
+    <Compile Include="Utilities\JsonUtility.cs" />
+    <Compile Include="Utilities\Messages.cs" />
+    <Compile Include="API\Modules.cs" />
+    <Compile Include="API\NutritionalInfo.cs" />
+    <Compile Include="API\OrderManagement.cs" />
+    <Compile Include="API\PageSecurity.cs" />
+    <Compile Include="API\PaperSupply.cs" />
+    <Compile Include="API\PurchaseOrder.cs" />
+    <Compile Include="API\PurchaseOrderItem.cs" />
+    <Compile Include="API\ReportClasses\ItemExportReport.cs" />
+    <Compile Include="API\Setting.cs" />
+    <Compile Include="API\Vendor.cs" />
+    <Compile Include="API\VendorTerm.cs" />
+    <Compile Include="Commands\ImportItems.cs" />
+    <Compile Include="Commands\ProcessPOSOrder.cs" />
+    <Compile Include="Commands\MyNextepGetEmployee.cs" />
+    <Compile Include="Commands\RequestItems.cs" />
+    <Compile Include="Commands\RequestOrderStatus.cs" />
+    <Compile Include="Commands\SaveConfiguration.cs" />
+    <Compile Include="Exceptions\BusinessRuleException.cs" />
+    <Compile Include="Provider\PasswordPolicy.cs" />
+    <Compile Include="API\Positions.cs" />
+    <Compile Include="API\PreviewSettings.cs" />
+    <Compile Include="API\ReportClasses\AverageOrderSizeByLocation.cs" />
+    <Compile Include="API\ReportClasses\AverageOrderSizeByOrigin.cs" />
+    <Compile Include="API\ReportClasses\CustomerListByDate.cs" />
+    <Compile Include="API\ReportClasses\DailySalesReportByTender.cs" />
+    <Compile Include="API\ReportClasses\DailySummaryReport.cs" />
+    <Compile Include="API\ReportClasses\DisabledItems.cs" />
+    <Compile Include="API\ReportClasses\DisabledMenus.cs" />
+    <Compile Include="API\ReportClasses\EmployeeReport.cs" />
+    <Compile Include="API\ReportClasses\Export\BaseExport.cs" />
+    <Compile Include="API\ReportClasses\Export\PaychexExport.cs" />
+    <Compile Include="API\ReportClasses\Export\DailySalesByTender.cs" />
+    <Compile Include="API\ReportClasses\Export\ExportResults.cs" />
+    <Compile Include="API\ReportClasses\FulfillmentPerformanceDeli.cs" />
+    <Compile Include="API\ReportClasses\Impressions.cs" />
+    <Compile Include="API\ReportClasses\ItemsByHour.cs" />
+    <Compile Include="API\ReportClasses\KioskTenderDetailReport.cs" />
+    <Compile Include="API\ReportClasses\OrderDeliveryReport.cs" />
+    <Compile Include="API\ReportClasses\PerformanceByLocation.cs" />
+    <Compile Include="API\ReportClasses\PerformanceByLocationByOrigin.cs" />
+    <Compile Include="API\ReportClasses\PerformanceByLocationByTender.cs" />
+    <Compile Include="API\ReportClasses\PerformanceByOrigin.cs" />
+    <Compile Include="API\ReportClasses\PerformanceByOriginByTender.cs" />
+    <Compile Include="API\ReportClasses\PerformanceByOriginRegularvsUpsell.cs" />
+    <Compile Include="API\ReportClasses\ReportClass.cs" />
+    <Compile Include="API\ReportClasses\ReportResults.cs" />
+    <Compile Include="API\ReportClasses\SalesByHour.cs" />
+    <Compile Include="API\ReportClasses\SalesByHourByOrigin.cs" />
+    <Compile Include="API\ReportClasses\SalesByHourByTender.cs" />
+    <Compile Include="API\ReportClasses\SystemSummaryReport.cs" />
+    <Compile Include="API\ReportClasses\TransactionCountByOriginDeli.cs" />
+    <Compile Include="API\ReportClasses\TransactionDetail.cs" />
+    <Compile Include="API\ReportClasses\TransactionTimeByLocation.cs" />
+    <Compile Include="API\ReportClasses\UnitsByHour.cs" />
+    <Compile Include="API\ReportClasses\UpsellPerformance.cs" />
+    <Compile Include="API\Reports.cs" />
+    <Compile Include="API\ReportSettings.cs" />
+    <Compile Include="API\ReportUtility.cs" />
+    <Compile Include="API\RssFeeds.cs" />
+    <Compile Include="API\SalesActivities.cs" />
+    <Compile Include="API\Templates.cs" />
+    <Compile Include="API\Themes.cs" />
+    <Compile Include="API\UserLocations.cs" />
+    <Compile Include="API\ViewManager.cs" />
+    <Compile Include="Commands\BaseCommand.cs" />
+    <Compile Include="Commands\CommandFactory.cs" />
+    <Compile Include="Commands\LocationStatus.cs" />
+    <Compile Include="Commands\MyNextepGetUser.cs" />
+    <Compile Include="Commands\MyNextepUpdateUser.cs" />
+    <Compile Include="Commands\MyNextepValidateUser.cs" />
+    <Compile Include="Commands\ProcessClockInOutLog.cs" />
+    <Compile Include="Commands\ProcessOrder.cs" />
+    <Compile Include="Commands\RequestInventory.cs" />
+    <Compile Include="Commands\RequestLocationInfo.cs" />
+    <Compile Include="Commands\RequestLocationXml.cs" />
+    <Compile Include="Commands\RequestPreviousOrders.cs" />
+    <Compile Include="Commands\SaveAdminResponse.cs" />
+    <Compile Include="Commands\SaveItems.cs" />
+    <Compile Include="Commands\ProcessItemUpdates.cs" />
+    <Compile Include="Process\LocationEventsAlerts.cs" />
+    <Compile Include="Process\LocationsNotReportingEvents.cs" />
+    <Compile Include="Process\ReportSchedule.cs" />
+    <Compile Include="Process\TempFileCleanUp.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Provider\NextepMembershipProvider.cs" />
+    <Compile Include="Provider\NextepRoleProvider.cs" />
+    <Compile Include="Provider\SecurityProfile.cs" />
+    <Compile Include="Utilities\ControlUtilities.cs" />
+    <Compile Include="Utilities\Database.cs" />
+    <Compile Include="Utilities\Email.cs" />
+    <Compile Include="Utilities\EmailTemplateManager.cs" />
+    <Compile Include="Utilities\Grid.cs" />
+    <Compile Include="Utilities\HttpUtility.cs" />
+    <Compile Include="Utilities\LicensingUtility.cs" />
+    <Compile Include="Utilities\Nutrition.cs" />
+    <Compile Include="Utilities\OpenMarketSms.cs" />
+    <Compile Include="Utilities\PGP.cs" />
+    <Compile Include="Utilities\PlivoSms.cs" />
+    <Compile Include="Utilities\SecurityUtility.cs" />
+    <Compile Include="Utilities\SFTPUtility.cs" />
+    <Compile Include="Utilities\Sms.cs" />
+    <Compile Include="Utilities\SmsProvider.cs" />
+    <Compile Include="Utilities\SqlHelper.cs" />
+    <Compile Include="Utilities\SR.cs" />
+    <Compile Include="Utilities\StringUtility.cs" />
+    <Compile Include="Utilities\URLHelper.cs" />
+    <Compile Include="Utilities\WebFilePathUtility.cs" />
+    <Compile Include="Utilities\WebRequestUtility.cs" />
+    <Compile Include="Utilities\XmlUtility.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Web References\CustomerProfiles\Reference.cs" />
+    <Compile Include="Web References\Licensing.Admin.Commands\Reference.cs" />
+    <Compile Include="Web References\Licensing.Commands\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Licensing.PublishSoftwareUpdate\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Licensing.SoftwareLicensing\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\Licensing.SoftwareUpdates\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\net.virtualearth.dev\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+    <Compile Include="Web References\OnlineOrderingManagement\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.map</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NEXTEP.Gateway.Notification\NEXTEP.Gateway.Notification.csproj">
+      <Project>{e1fada78-7cb1-47ce-88e5-2fe77f8011b1}</Project>
+      <Name>NEXTEP.Gateway.Notification</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\NEXTEP.Licensing.Common.WebServiceUtility\NEXTEP.Licensing.Common.WebServiceUtility.csproj">
+      <Project>{eec8e4a7-a0c7-41d6-ba9c-7870e8506405}</Project>
+      <Name>NEXTEP.Licensing.Common.WebServiceUtility</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="http://dev.virtualearth.net/webservices/v1/metadata/geocodeservice/geocodeservice.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\net.virtualearth.dev\</RelPath>
+      <UpdateFromURL>http://dev.virtualearth.net/webservices/v1/metadata/geocodeservice/geocodeservice.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>NEXTEP_Gateway_Common_net_virtualearth_dev_GeocodeService</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="http://iorderfast.localhost/admin/management.svc">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\OnlineOrderingManagement\</RelPath>
+      <UpdateFromURL>http://iorderfast.localhost/admin/management.svc</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>NEXTEP_Gateway_Common_OnlineOrderingManagement_Management</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="https://license.mynextep.net/services/software/licensing.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Licensing.SoftwareLicensing\</RelPath>
+      <UpdateFromURL>https://license.mynextep.net/services/software/licensing.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>NEXTEP_Gateway_Common_Licensing_SoftwareLicensing_SoftwareLicensing</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="license.mynextep.net">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Licensing.SoftwareUpdates\</RelPath>
+      <UpdateFromURL>license.mynextep.net</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>NEXTEP_Gateway_Common_Licensing_SoftwareUpdates_SoftwareUpdates</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="https://license.mynextep.net/webservice/publishsoftwareupdate.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Licensing.PublishSoftwareUpdate\</RelPath>
+      <UpdateFromURL>https://license.mynextep.net/webservice/publishsoftwareupdate.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>NEXTEP_Gateway_Common_Licensing_PublishSoftwareUpdate_PublishSoftwareUpdate</CachedSettingsPropName>
+    </WebReferenceUrl>
+    <WebReferenceUrl Include="https://license.mynextep.net/Services/ProcessCommands.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\Licensing.Commands\</RelPath>
+      <UpdateFromURL>https://license.mynextep.net/Services/ProcessCommands.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>NEXTEP_Gateway_Common_Licensing_Commands_CommandProcessor</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PaymentService\Command.wsdl" />
+    <None Include="Service References\PaymentService\Command.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PaymentService\Command1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\CustomerProfiles\Customer.datasource" />
+    <None Include="Web References\CustomerProfiles\customerprofiles.wsdl" />
+    <None Include="Web References\CustomerProfiles\FaceThumbnail.datasource" />
+    <None Include="Web References\CustomerProfiles\GenericAccountSyncResults.datasource" />
+    <None Include="Web References\CustomerProfiles\GetPreviousOrdersResults.datasource" />
+    <None Include="Web References\CustomerProfiles\PaymentMethod.datasource" />
+    <None Include="Web References\CustomerProfiles\PaymentMethodResults.datasource" />
+    <None Include="Web References\CustomerProfiles\Reference.map" />
+    <None Include="Web References\CustomerProfiles\ResetPasswordResults.datasource" />
+    <None Include="Web References\CustomerProfiles\SaveCustomerResults.datasource" />
+    <None Include="Web References\CustomerProfiles\UpdatePasswordResults.datasource" />
+    <None Include="Web References\Licensing.Admin.Commands\ProcessCommands.wsdl" />
+    <None Include="Web References\Licensing.Admin.Commands\Reference.map" />
+    <None Include="Web References\Licensing.Commands\ProcessCommands.wsdl" />
+    <None Include="Web References\Licensing.Commands\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\Licensing.PublishSoftwareUpdate\publishsoftwareupdate.wsdl" />
+    <None Include="Web References\Licensing.SoftwareLicensing\licensing.wsdl" />
+    <None Include="Web References\net.virtualearth.dev\GeocodeResponse.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\net.virtualearth.dev\GeocodeService.wsdl" />
+    <None Include="Web References\net.virtualearth.dev\GeocodeService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\net.virtualearth.dev\GeocodeService1.wsdl" />
+    <None Include="Web References\net.virtualearth.dev\GeocodeService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\net.virtualearth.dev\GeocodeService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\net.virtualearth.dev\GeocodeService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\net.virtualearth.dev\GeocodeService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\net.virtualearth.dev\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\OnlineOrderingManagement\LocationCreationStatus.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\OnlineOrderingManagement\Management.wsdl" />
+    <None Include="Web References\OnlineOrderingManagement\Management.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\OnlineOrderingManagement\Management0.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\OnlineOrderingManagement\Management1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\OnlineOrderingManagement\Management2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\OnlineOrderingManagement\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\Licensing.PublishSoftwareUpdate\FileTransferStream.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Licensing.PublishSoftwareUpdate\MediaFileInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Licensing.PublishSoftwareUpdate\publishsoftwareupdate.disco" />
+    <None Include="Web References\Licensing.PublishSoftwareUpdate\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\Licensing.SoftwareLicensing\ApplicationType.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Licensing.SoftwareLicensing\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\Licensing.SoftwareLicensing\ThemeApplicationType.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\Licensing.SoftwareUpdates\CustomerThemeInfo.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Licensing.SoftwareUpdates\FileTransferStream.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\Licensing.SoftwareUpdates\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\Licensing.SoftwareUpdates\SoftwareUpdates.disco" />
+    <None Include="Web References\Licensing.SoftwareUpdates\SoftwareUpdates.wsdl" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Memberships\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\Licensing.Commands\ProcessCommands.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\Licensing.SoftwareLicensing\licensing.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="lib\net452\AxInterop.MSCommLib.dll" />
+    <Content Include="lib\net452\EpsonStatusAPI.dll" />
+    <Content Include="lib\net452\IDAutomation.NetAssembly.dll" />
+    <Content Include="lib\net452\Interop.NetFwTypeLib.dll" />
+    <Content Include="lib\net452\Microsoft.PointOfService.dll" />
+    <Content Include="lib\net452\QRCodeFontNet.dll" />
+    <Content Include="Web References\Licensing.Admin.Commands\ProcessCommands.disco" />
+    <None Include="Web References\OnlineOrderingManagement\Management.disco" />
+    <None Include="Service References\PaymentService\Command.disco" />
+    <None Include="Service References\PaymentService\configuration91.svcinfo" />
+    <None Include="Service References\PaymentService\configuration.svcinfo" />
+    <None Include="Service References\PaymentService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Web References\CustomerProfiles\customerprofiles.disco" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\PaymentService\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\Microsoft.Net.Compilers.1.3.2\build\Microsoft.Net.Compilers.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://license.nextepsystems.com/Services/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://license.nextepsystems.com/Services/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://license.nextepsystems.com/Services/">
+      <s:element name="RegisterLicenseKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="licenseKey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="version" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="type" type="tns:LicenseType" />
+            <s:element minOccurs="0" maxOccurs="1" name="code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="macAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="computerName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="LicenseType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Kiosk" />
+          <s:enumeration value="Server" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="RegisterLicenseKeyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RegisterLicenseKeyResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VerifyLicenseKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="licenseKey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="version" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="macAddress" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="computerName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="VerifyLicenseKeyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="VerifyLicenseKeyResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RegisterServer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="licenseKey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationInfo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RegisterServerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RegisterServerResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateServer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="licenseKey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="currentFingerPrint" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationInfo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateServerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateServerResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsUnderMaintenance">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="licenseKey" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="IsUnderMaintenanceResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="IsUnderMaintenanceResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateLicenseKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="licenseKey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="storeId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pcid" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateLicenseKeyResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetApplicationType">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="licenseKey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetApplicationTypeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetApplicationTypeResult" type="tns:ApplicationType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="ApplicationType">
+        <s:restriction base="s:string">
+          <s:enumeration value="None" />
+          <s:enumeration value="Kiosk" />
+          <s:enumeration value="OnlineOrdering" />
+          <s:enumeration value="KioskAndOnlineOrdering" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="CustomerApplicationTypes">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="licenseKey" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CustomerApplicationTypesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CustomerApplicationTypesResult" type="tns:ArrayOfThemeApplicationType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfThemeApplicationType">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ThemeApplicationType" nillable="true" type="tns:ThemeApplicationType" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ThemeApplicationType">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ApplicationType" type="tns:ApplicationType" />
+          <s:element minOccurs="0" maxOccurs="1" name="ThemeId" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TemplateXmlExists" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="MenuBoardTemplateXmlExists" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetCustomers">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetCustomersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomersResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="RegisterLicenseKeySoapIn">
+    <wsdl:part name="parameters" element="tns:RegisterLicenseKey" />
+  </wsdl:message>
+  <wsdl:message name="RegisterLicenseKeySoapOut">
+    <wsdl:part name="parameters" element="tns:RegisterLicenseKeyResponse" />
+  </wsdl:message>
+  <wsdl:message name="VerifyLicenseKeySoapIn">
+    <wsdl:part name="parameters" element="tns:VerifyLicenseKey" />
+  </wsdl:message>
+  <wsdl:message name="VerifyLicenseKeySoapOut">
+    <wsdl:part name="parameters" element="tns:VerifyLicenseKeyResponse" />
+  </wsdl:message>
+  <wsdl:message name="RegisterServerSoapIn">
+    <wsdl:part name="parameters" element="tns:RegisterServer" />
+  </wsdl:message>
+  <wsdl:message name="RegisterServerSoapOut">
+    <wsdl:part name="parameters" element="tns:RegisterServerResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateServerSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateServer" />
+  </wsdl:message>
+  <wsdl:message name="UpdateServerSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateServerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IsUnderMaintenanceSoapIn">
+    <wsdl:part name="parameters" element="tns:IsUnderMaintenance" />
+  </wsdl:message>
+  <wsdl:message name="IsUnderMaintenanceSoapOut">
+    <wsdl:part name="parameters" element="tns:IsUnderMaintenanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateLicenseKeySoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateLicenseKey" />
+  </wsdl:message>
+  <wsdl:message name="UpdateLicenseKeySoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateLicenseKeyResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetApplicationTypeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetApplicationType" />
+  </wsdl:message>
+  <wsdl:message name="GetApplicationTypeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetApplicationTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="CustomerApplicationTypesSoapIn">
+    <wsdl:part name="parameters" element="tns:CustomerApplicationTypes" />
+  </wsdl:message>
+  <wsdl:message name="CustomerApplicationTypesSoapOut">
+    <wsdl:part name="parameters" element="tns:CustomerApplicationTypesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomersSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomers" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomersSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomersResponse" />
+  </wsdl:message>
+  <wsdl:portType name="LicensingSoap">
+    <wsdl:operation name="RegisterLicenseKey">
+      <wsdl:input message="tns:RegisterLicenseKeySoapIn" />
+      <wsdl:output message="tns:RegisterLicenseKeySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="VerifyLicenseKey">
+      <wsdl:input message="tns:VerifyLicenseKeySoapIn" />
+      <wsdl:output message="tns:VerifyLicenseKeySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RegisterServer">
+      <wsdl:input message="tns:RegisterServerSoapIn" />
+      <wsdl:output message="tns:RegisterServerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateServer">
+      <wsdl:input message="tns:UpdateServerSoapIn" />
+      <wsdl:output message="tns:UpdateServerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsUnderMaintenance">
+      <wsdl:input message="tns:IsUnderMaintenanceSoapIn" />
+      <wsdl:output message="tns:IsUnderMaintenanceSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateLicenseKey">
+      <wsdl:input message="tns:UpdateLicenseKeySoapIn" />
+      <wsdl:output message="tns:UpdateLicenseKeySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetApplicationType">
+      <wsdl:input message="tns:GetApplicationTypeSoapIn" />
+      <wsdl:output message="tns:GetApplicationTypeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CustomerApplicationTypes">
+      <wsdl:input message="tns:CustomerApplicationTypesSoapIn" />
+      <wsdl:output message="tns:CustomerApplicationTypesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomers">
+      <wsdl:input message="tns:GetCustomersSoapIn" />
+      <wsdl:output message="tns:GetCustomersSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="LicensingSoap" type="tns:LicensingSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="RegisterLicenseKey">
+      <soap:operation soapAction="http://license.nextepsystems.com/Services/RegisterLicenseKey" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyLicenseKey">
+      <soap:operation soapAction="http://license.nextepsystems.com/Services/VerifyLicenseKey" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterServer">
+      <soap:operation soapAction="http://license.nextepsystems.com/Services/RegisterServer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateServer">
+      <soap:operation soapAction="http://license.nextepsystems.com/Services/UpdateServer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsUnderMaintenance">
+      <soap:operation soapAction="http://license.nextepsystems.com/Services/IsUnderMaintenance" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateLicenseKey">
+      <soap:operation soapAction="http://license.nextepsystems.com/Services/UpdateLicenseKey" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetApplicationType">
+      <soap:operation soapAction="http://license.nextepsystems.com/Services/GetApplicationType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CustomerApplicationTypes">
+      <soap:operation soapAction="http://license.nextepsystems.com/Services/CustomerApplicationTypes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomers">
+      <soap:operation soapAction="http://license.nextepsystems.com/Services/GetCustomers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="LicensingSoap12" type="tns:LicensingSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="RegisterLicenseKey">
+      <soap12:operation soapAction="http://license.nextepsystems.com/Services/RegisterLicenseKey" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyLicenseKey">
+      <soap12:operation soapAction="http://license.nextepsystems.com/Services/VerifyLicenseKey" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterServer">
+      <soap12:operation soapAction="http://license.nextepsystems.com/Services/RegisterServer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateServer">
+      <soap12:operation soapAction="http://license.nextepsystems.com/Services/UpdateServer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsUnderMaintenance">
+      <soap12:operation soapAction="http://license.nextepsystems.com/Services/IsUnderMaintenance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateLicenseKey">
+      <soap12:operation soapAction="http://license.nextepsystems.com/Services/UpdateLicenseKey" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetApplicationType">
+      <soap12:operation soapAction="http://license.nextepsystems.com/Services/GetApplicationType" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CustomerApplicationTypes">
+      <soap12:operation soapAction="http://license.nextepsystems.com/Services/CustomerApplicationTypes" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomers">
+      <soap12:operation soapAction="http://license.nextepsystems.com/Services/GetCustomers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Licensing">
+    <wsdl:port name="LicensingSoap" binding="tns:LicensingSoap">
+      <soap:address location="https://license.mynextep.net/services/software/licensing.asmx" />
+    </wsdl:port>
+    <wsdl:port name="LicensingSoap12" binding="tns:LicensingSoap12">
+      <soap12:address location="https://license.mynextep.net/services/software/licensing.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

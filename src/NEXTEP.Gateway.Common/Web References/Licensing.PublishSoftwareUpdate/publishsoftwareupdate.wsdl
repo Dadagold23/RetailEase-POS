@@ -1,0 +1,982 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://license.nextepsystems.com/WebService/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://license.nextepsystems.com/WebService/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://license.nextepsystems.com/WebService/">
+      <s:element name="PublishItems">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="itemXml" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="effectiveDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PublishItemsResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="PublishMenus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="menuXml" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="itemXml" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="daypartXml" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="effectiveDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PublishMenusResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="PublishMenus2">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="menuXml" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="itemXml" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="daypartXml" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="menuBoardXml" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="effectiveDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PublishMenus2Response">
+        <s:complexType />
+      </s:element>
+      <s:element name="PublishLocationXml">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationXml" type="tns:LocationXml" />
+            <s:element minOccurs="1" maxOccurs="1" name="effectiveDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="LocationXml">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Menus" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Items" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Dayparts" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Templates" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="System" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MenuBoardTemplates" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MenuBoard" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EOSMenus" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EOSTemplates" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DDMD" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="DDMDTemplates" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="PublishLocationXmlResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="PublishUsers">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userXml" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PublishUsersResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="CopyThemeAndMenu">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fromCustomerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fromLocationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="toCustomerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="toLocationId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CopyThemeAndMenuResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetCustomers">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetCustomersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomersResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerThemes">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerThemesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomerThemesResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CustomerThemeExists">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CustomerThemeExistsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CustomerThemeExistsResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PublishFile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="fileType" type="tns:FileType" />
+            <s:element minOccurs="1" maxOccurs="1" name="fileStream" nillable="true" type="tns:FileTransferStream" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="FileType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Software" />
+          <s:enumeration value="Media" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="FileTransferStream">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="fileName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="folderPath" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="fileData" type="s:base64Binary" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="PublishFileResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="DownloadFile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="fileType" type="tns:FileType" />
+            <s:element minOccurs="0" maxOccurs="1" name="folderPath" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fileName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadFileResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="fileStream" nillable="true" type="tns:FileTransferStream" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMediaFileList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mediaType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMediaFileListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMediaFileListResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetSharedMediaFileList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="mediaType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSharedMediaFileListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSharedMediaFileListResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMediaFileInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMediaFileInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMediaFileInfoResult" type="tns:ArrayOfMediaFileInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfMediaFileInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="MediaFileInfo" nillable="true" type="tns:MediaFileInfo" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="MediaFileInfo">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="FileName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Size" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="DateTime" type="s:dateTime" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="DeleteFile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="fileType" type="tns:FileType" />
+            <s:element minOccurs="0" maxOccurs="1" name="folderPath" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fileName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteFileResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="PublishBackup">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="fileStream" nillable="true" type="tns:FileTransferStream" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PublishBackupResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="DownloadBackup">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fileName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadBackupResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="fileStream" nillable="true" type="tns:FileTransferStream" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLocationFileList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLocationFileListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLocationFileListResult" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadLocationFile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fileName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadLocationFileResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="fileStream" nillable="true" type="tns:FileTransferStream" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadConfigFile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="fileType" type="tns:ConfigFileType" />
+            <s:element minOccurs="0" maxOccurs="1" name="fileName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="ConfigFileType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Client" />
+          <s:enumeration value="Server" />
+          <s:enumeration value="Location" />
+          <s:enumeration value="DirectPrint" />
+          <s:enumeration value="Configurator" />
+          <s:enumeration value="SoftwareUpdates" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="DownloadConfigFileResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="fileStream" nillable="true" type="tns:FileTransferStream" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadSharedFile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="fileType" type="tns:FileType" />
+            <s:element minOccurs="0" maxOccurs="1" name="folderPath" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fileName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadSharedFileResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="fileStream" nillable="true" type="tns:FileTransferStream" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="PublishItemsSoapIn">
+    <wsdl:part name="parameters" element="tns:PublishItems" />
+  </wsdl:message>
+  <wsdl:message name="PublishItemsSoapOut">
+    <wsdl:part name="parameters" element="tns:PublishItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="PublishMenusSoapIn">
+    <wsdl:part name="parameters" element="tns:PublishMenus" />
+  </wsdl:message>
+  <wsdl:message name="PublishMenusSoapOut">
+    <wsdl:part name="parameters" element="tns:PublishMenusResponse" />
+  </wsdl:message>
+  <wsdl:message name="PublishMenus2SoapIn">
+    <wsdl:part name="parameters" element="tns:PublishMenus2" />
+  </wsdl:message>
+  <wsdl:message name="PublishMenus2SoapOut">
+    <wsdl:part name="parameters" element="tns:PublishMenus2Response" />
+  </wsdl:message>
+  <wsdl:message name="PublishLocationXmlSoapIn">
+    <wsdl:part name="parameters" element="tns:PublishLocationXml" />
+  </wsdl:message>
+  <wsdl:message name="PublishLocationXmlSoapOut">
+    <wsdl:part name="parameters" element="tns:PublishLocationXmlResponse" />
+  </wsdl:message>
+  <wsdl:message name="PublishUsersSoapIn">
+    <wsdl:part name="parameters" element="tns:PublishUsers" />
+  </wsdl:message>
+  <wsdl:message name="PublishUsersSoapOut">
+    <wsdl:part name="parameters" element="tns:PublishUsersResponse" />
+  </wsdl:message>
+  <wsdl:message name="CopyThemeAndMenuSoapIn">
+    <wsdl:part name="parameters" element="tns:CopyThemeAndMenu" />
+  </wsdl:message>
+  <wsdl:message name="CopyThemeAndMenuSoapOut">
+    <wsdl:part name="parameters" element="tns:CopyThemeAndMenuResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomersSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomers" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomersSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomersResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerThemesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomerThemes" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerThemesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomerThemesResponse" />
+  </wsdl:message>
+  <wsdl:message name="CustomerThemeExistsSoapIn">
+    <wsdl:part name="parameters" element="tns:CustomerThemeExists" />
+  </wsdl:message>
+  <wsdl:message name="CustomerThemeExistsSoapOut">
+    <wsdl:part name="parameters" element="tns:CustomerThemeExistsResponse" />
+  </wsdl:message>
+  <wsdl:message name="PublishFileSoapIn">
+    <wsdl:part name="parameters" element="tns:PublishFile" />
+  </wsdl:message>
+  <wsdl:message name="PublishFileSoapOut">
+    <wsdl:part name="parameters" element="tns:PublishFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="DownloadFileSoapIn">
+    <wsdl:part name="parameters" element="tns:DownloadFile" />
+  </wsdl:message>
+  <wsdl:message name="DownloadFileSoapOut">
+    <wsdl:part name="parameters" element="tns:DownloadFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMediaFileListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMediaFileList" />
+  </wsdl:message>
+  <wsdl:message name="GetMediaFileListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMediaFileListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSharedMediaFileListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSharedMediaFileList" />
+  </wsdl:message>
+  <wsdl:message name="GetSharedMediaFileListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSharedMediaFileListResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMediaFileInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMediaFileInfo" />
+  </wsdl:message>
+  <wsdl:message name="GetMediaFileInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMediaFileInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteFileSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteFile" />
+  </wsdl:message>
+  <wsdl:message name="DeleteFileSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="PublishBackupSoapIn">
+    <wsdl:part name="parameters" element="tns:PublishBackup" />
+  </wsdl:message>
+  <wsdl:message name="PublishBackupSoapOut">
+    <wsdl:part name="parameters" element="tns:PublishBackupResponse" />
+  </wsdl:message>
+  <wsdl:message name="DownloadBackupSoapIn">
+    <wsdl:part name="parameters" element="tns:DownloadBackup" />
+  </wsdl:message>
+  <wsdl:message name="DownloadBackupSoapOut">
+    <wsdl:part name="parameters" element="tns:DownloadBackupResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLocationFileListSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLocationFileList" />
+  </wsdl:message>
+  <wsdl:message name="GetLocationFileListSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLocationFileListResponse" />
+  </wsdl:message>
+  <wsdl:message name="DownloadLocationFileSoapIn">
+    <wsdl:part name="parameters" element="tns:DownloadLocationFile" />
+  </wsdl:message>
+  <wsdl:message name="DownloadLocationFileSoapOut">
+    <wsdl:part name="parameters" element="tns:DownloadLocationFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="DownloadConfigFileSoapIn">
+    <wsdl:part name="parameters" element="tns:DownloadConfigFile" />
+  </wsdl:message>
+  <wsdl:message name="DownloadConfigFileSoapOut">
+    <wsdl:part name="parameters" element="tns:DownloadConfigFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="DownloadSharedFileSoapIn">
+    <wsdl:part name="parameters" element="tns:DownloadSharedFile" />
+  </wsdl:message>
+  <wsdl:message name="DownloadSharedFileSoapOut">
+    <wsdl:part name="parameters" element="tns:DownloadSharedFileResponse" />
+  </wsdl:message>
+  <wsdl:portType name="PublishSoftwareUpdateSoap">
+    <wsdl:operation name="PublishItems">
+      <wsdl:input message="tns:PublishItemsSoapIn" />
+      <wsdl:output message="tns:PublishItemsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PublishMenus">
+      <wsdl:input message="tns:PublishMenusSoapIn" />
+      <wsdl:output message="tns:PublishMenusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PublishMenus2">
+      <wsdl:input message="tns:PublishMenus2SoapIn" />
+      <wsdl:output message="tns:PublishMenus2SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PublishLocationXml">
+      <wsdl:input message="tns:PublishLocationXmlSoapIn" />
+      <wsdl:output message="tns:PublishLocationXmlSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PublishUsers">
+      <wsdl:input message="tns:PublishUsersSoapIn" />
+      <wsdl:output message="tns:PublishUsersSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CopyThemeAndMenu">
+      <wsdl:input message="tns:CopyThemeAndMenuSoapIn" />
+      <wsdl:output message="tns:CopyThemeAndMenuSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomers">
+      <wsdl:input message="tns:GetCustomersSoapIn" />
+      <wsdl:output message="tns:GetCustomersSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerThemes">
+      <wsdl:input message="tns:GetCustomerThemesSoapIn" />
+      <wsdl:output message="tns:GetCustomerThemesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CustomerThemeExists">
+      <wsdl:input message="tns:CustomerThemeExistsSoapIn" />
+      <wsdl:output message="tns:CustomerThemeExistsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PublishFile">
+      <wsdl:input message="tns:PublishFileSoapIn" />
+      <wsdl:output message="tns:PublishFileSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DownloadFile">
+      <wsdl:input message="tns:DownloadFileSoapIn" />
+      <wsdl:output message="tns:DownloadFileSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMediaFileList">
+      <wsdl:input message="tns:GetMediaFileListSoapIn" />
+      <wsdl:output message="tns:GetMediaFileListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSharedMediaFileList">
+      <wsdl:input message="tns:GetSharedMediaFileListSoapIn" />
+      <wsdl:output message="tns:GetSharedMediaFileListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMediaFileInfo">
+      <wsdl:input message="tns:GetMediaFileInfoSoapIn" />
+      <wsdl:output message="tns:GetMediaFileInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteFile">
+      <wsdl:input message="tns:DeleteFileSoapIn" />
+      <wsdl:output message="tns:DeleteFileSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="PublishBackup">
+      <wsdl:input message="tns:PublishBackupSoapIn" />
+      <wsdl:output message="tns:PublishBackupSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DownloadBackup">
+      <wsdl:input message="tns:DownloadBackupSoapIn" />
+      <wsdl:output message="tns:DownloadBackupSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLocationFileList">
+      <wsdl:input message="tns:GetLocationFileListSoapIn" />
+      <wsdl:output message="tns:GetLocationFileListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DownloadLocationFile">
+      <wsdl:input message="tns:DownloadLocationFileSoapIn" />
+      <wsdl:output message="tns:DownloadLocationFileSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DownloadConfigFile">
+      <wsdl:input message="tns:DownloadConfigFileSoapIn" />
+      <wsdl:output message="tns:DownloadConfigFileSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DownloadSharedFile">
+      <wsdl:input message="tns:DownloadSharedFileSoapIn" />
+      <wsdl:output message="tns:DownloadSharedFileSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="PublishSoftwareUpdateSoap" type="tns:PublishSoftwareUpdateSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="PublishItems">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/PublishItems" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishMenus">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/PublishMenus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishMenus2">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/PublishMenus2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishLocationXml">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/PublishLocationXml" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishUsers">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/PublishUsers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CopyThemeAndMenu">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/CopyThemeAndMenu" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomers">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/GetCustomers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerThemes">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/GetCustomerThemes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CustomerThemeExists">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/CustomerThemeExists" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishFile">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/PublishFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadFile">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/DownloadFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMediaFileList">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/GetMediaFileList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSharedMediaFileList">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/GetSharedMediaFileList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMediaFileInfo">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/GetMediaFileInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteFile">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/DeleteFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishBackup">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/PublishBackup" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadBackup">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/DownloadBackup" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLocationFileList">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/GetLocationFileList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadLocationFile">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/DownloadLocationFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadConfigFile">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/DownloadConfigFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadSharedFile">
+      <soap:operation soapAction="http://license.nextepsystems.com/WebService/DownloadSharedFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="PublishSoftwareUpdateSoap12" type="tns:PublishSoftwareUpdateSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="PublishItems">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/PublishItems" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishMenus">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/PublishMenus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishMenus2">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/PublishMenus2" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishLocationXml">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/PublishLocationXml" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishUsers">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/PublishUsers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CopyThemeAndMenu">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/CopyThemeAndMenu" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomers">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/GetCustomers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerThemes">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/GetCustomerThemes" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CustomerThemeExists">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/CustomerThemeExists" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishFile">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/PublishFile" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadFile">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/DownloadFile" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMediaFileList">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/GetMediaFileList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSharedMediaFileList">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/GetSharedMediaFileList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMediaFileInfo">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/GetMediaFileInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteFile">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/DeleteFile" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishBackup">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/PublishBackup" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadBackup">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/DownloadBackup" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLocationFileList">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/GetLocationFileList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadLocationFile">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/DownloadLocationFile" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadConfigFile">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/DownloadConfigFile" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadSharedFile">
+      <soap12:operation soapAction="http://license.nextepsystems.com/WebService/DownloadSharedFile" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PublishSoftwareUpdate">
+    <wsdl:port name="PublishSoftwareUpdateSoap" binding="tns:PublishSoftwareUpdateSoap">
+      <soap:address location="http://license.mynextep.net/webservice/publishsoftwareupdate.asmx" />
+    </wsdl:port>
+    <wsdl:port name="PublishSoftwareUpdateSoap12" binding="tns:PublishSoftwareUpdateSoap12">
+      <soap12:address location="http://license.mynextep.net/webservice/publishsoftwareupdate.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

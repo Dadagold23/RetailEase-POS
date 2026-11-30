@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="Management" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://iorderfast.localhost/admin/Management.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://iorderfast.localhost/admin/Management.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://iorderfast.localhost/admin/Management.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/NEXTEP.Common.Enumerations" />
+      <xsd:import schemaLocation="http://iorderfast.localhost/admin/Management.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/NEXTEP.iOrderFast.Foundation.Admin" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IManagement_PublishConfigXml_InputMessage">
+    <wsdl:part name="parameters" element="tns:PublishConfigXml" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_PublishConfigXml_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PublishConfigXmlResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_CreateCustomer_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateCustomer" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_CreateCustomer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_CreateLocation_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateLocation" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_CreateLocation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateLocationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_LocationExists_InputMessage">
+    <wsdl:part name="parameters" element="tns:LocationExists" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_LocationExists_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LocationExistsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GetExternalIds_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetExternalIds" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GetExternalIds_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetExternalIdsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_ValidateExternalIds_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateExternalIds" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_ValidateExternalIds_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateExternalIdsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_UpdateExternalIds_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateExternalIds" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_UpdateExternalIds_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateExternalIdsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GenerateAccessCode_InputMessage">
+    <wsdl:part name="parameters" element="tns:GenerateAccessCode" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GenerateAccessCode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GenerateAccessCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GetMobileLocations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMobileLocations" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GetMobileLocations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMobileLocationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_UpdateMobileLocation_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateMobileLocation" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_UpdateMobileLocation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateMobileLocationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GetMobileApps_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMobileApps" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GetMobileApps_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMobileAppsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_SaveMobileApp_InputMessage">
+    <wsdl:part name="parameters" element="tns:SaveMobileApp" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_SaveMobileApp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SaveMobileAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_DeleteMobileApp_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteMobileApp" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_DeleteMobileApp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteMobileAppResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GetMobileAppThemeAccessCodes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMobileAppThemeAccessCodes" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GetMobileAppThemeAccessCodes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMobileAppThemeAccessCodesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GetMobileAppThemes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMobileAppThemes" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GetMobileAppThemes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMobileAppThemesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_SaveMobileAppTheme_InputMessage">
+    <wsdl:part name="parameters" element="tns:SaveMobileAppTheme" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_SaveMobileAppTheme_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SaveMobileAppThemeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_DeleteMobileAppTheme_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteMobileAppTheme" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_DeleteMobileAppTheme_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteMobileAppThemeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GetMobileAppLocations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMobileAppLocations" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GetMobileAppLocations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMobileAppLocationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_SaveMobileAppLocation_InputMessage">
+    <wsdl:part name="parameters" element="tns:SaveMobileAppLocation" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_SaveMobileAppLocation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SaveMobileAppLocationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_DeleteMobileAppLocation_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteMobileAppLocation" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_DeleteMobileAppLocation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeleteMobileAppLocationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GetMobileAppRegistrationCodes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMobileAppRegistrationCodes" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_GetMobileAppRegistrationCodes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMobileAppRegistrationCodesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_SaveMobileAppRegistrationCode_InputMessage">
+    <wsdl:part name="parameters" element="tns:SaveMobileAppRegistrationCode" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_SaveMobileAppRegistrationCode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SaveMobileAppRegistrationCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_PublishSystemDiagnostics_InputMessage">
+    <wsdl:part name="parameters" element="tns:PublishSystemDiagnostics" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_PublishSystemDiagnostics_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PublishSystemDiagnosticsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_ProcessAutoFundRequest_InputMessage">
+    <wsdl:part name="parameters" element="tns:ProcessAutoFundRequest" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_ProcessAutoFundRequest_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ProcessAutoFundRequestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_ProcessAutoRefund_InputMessage">
+    <wsdl:part name="parameters" element="tns:ProcessAutoRefund" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_ProcessAutoRefund_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ProcessAutoRefundResponse" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_PublishMedia_InputMessage">
+    <wsdl:part name="parameters" element="tns:PublishMedia" />
+  </wsdl:message>
+  <wsdl:message name="IManagement_PublishMedia_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PublishMediaResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IManagement">
+    <wsdl:operation name="PublishConfigXml">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/PublishConfigXml" message="tns:IManagement_PublishConfigXml_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/PublishConfigXmlResponse" message="tns:IManagement_PublishConfigXml_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateCustomer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/CreateCustomer" message="tns:IManagement_CreateCustomer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/CreateCustomerResponse" message="tns:IManagement_CreateCustomer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateLocation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/CreateLocation" message="tns:IManagement_CreateLocation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/CreateLocationResponse" message="tns:IManagement_CreateLocation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LocationExists">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/LocationExists" message="tns:IManagement_LocationExists_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/LocationExistsResponse" message="tns:IManagement_LocationExists_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetExternalIds">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/GetExternalIds" message="tns:IManagement_GetExternalIds_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/GetExternalIdsResponse" message="tns:IManagement_GetExternalIds_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateExternalIds">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/ValidateExternalIds" message="tns:IManagement_ValidateExternalIds_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/ValidateExternalIdsResponse" message="tns:IManagement_ValidateExternalIds_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateExternalIds">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/UpdateExternalIds" message="tns:IManagement_UpdateExternalIds_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/UpdateExternalIdsResponse" message="tns:IManagement_UpdateExternalIds_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GenerateAccessCode">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/GenerateAccessCode" message="tns:IManagement_GenerateAccessCode_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/GenerateAccessCodeResponse" message="tns:IManagement_GenerateAccessCode_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileLocations">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/GetMobileLocations" message="tns:IManagement_GetMobileLocations_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/GetMobileLocationsResponse" message="tns:IManagement_GetMobileLocations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMobileLocation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/UpdateMobileLocation" message="tns:IManagement_UpdateMobileLocation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/UpdateMobileLocationResponse" message="tns:IManagement_UpdateMobileLocation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileApps">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/GetMobileApps" message="tns:IManagement_GetMobileApps_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/GetMobileAppsResponse" message="tns:IManagement_GetMobileApps_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveMobileApp">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/SaveMobileApp" message="tns:IManagement_SaveMobileApp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/SaveMobileAppResponse" message="tns:IManagement_SaveMobileApp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMobileApp">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/DeleteMobileApp" message="tns:IManagement_DeleteMobileApp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/DeleteMobileAppResponse" message="tns:IManagement_DeleteMobileApp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileAppThemeAccessCodes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/GetMobileAppThemeAccessCodes" message="tns:IManagement_GetMobileAppThemeAccessCodes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/GetMobileAppThemeAccessCodesResponse" message="tns:IManagement_GetMobileAppThemeAccessCodes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileAppThemes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/GetMobileAppThemes" message="tns:IManagement_GetMobileAppThemes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/GetMobileAppThemesResponse" message="tns:IManagement_GetMobileAppThemes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveMobileAppTheme">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/SaveMobileAppTheme" message="tns:IManagement_SaveMobileAppTheme_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/SaveMobileAppThemeResponse" message="tns:IManagement_SaveMobileAppTheme_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMobileAppTheme">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/DeleteMobileAppTheme" message="tns:IManagement_DeleteMobileAppTheme_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/DeleteMobileAppThemeResponse" message="tns:IManagement_DeleteMobileAppTheme_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileAppLocations">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/GetMobileAppLocations" message="tns:IManagement_GetMobileAppLocations_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/GetMobileAppLocationsResponse" message="tns:IManagement_GetMobileAppLocations_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveMobileAppLocation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/SaveMobileAppLocation" message="tns:IManagement_SaveMobileAppLocation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/SaveMobileAppLocationResponse" message="tns:IManagement_SaveMobileAppLocation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMobileAppLocation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/DeleteMobileAppLocation" message="tns:IManagement_DeleteMobileAppLocation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/DeleteMobileAppLocationResponse" message="tns:IManagement_DeleteMobileAppLocation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileAppRegistrationCodes">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/GetMobileAppRegistrationCodes" message="tns:IManagement_GetMobileAppRegistrationCodes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/GetMobileAppRegistrationCodesResponse" message="tns:IManagement_GetMobileAppRegistrationCodes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveMobileAppRegistrationCode">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/SaveMobileAppRegistrationCode" message="tns:IManagement_SaveMobileAppRegistrationCode_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/SaveMobileAppRegistrationCodeResponse" message="tns:IManagement_SaveMobileAppRegistrationCode_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PublishSystemDiagnostics">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/PublishSystemDiagnostics" message="tns:IManagement_PublishSystemDiagnostics_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/PublishSystemDiagnosticsResponse" message="tns:IManagement_PublishSystemDiagnostics_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcessAutoFundRequest">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/ProcessAutoFundRequest" message="tns:IManagement_ProcessAutoFundRequest_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/ProcessAutoFundRequestResponse" message="tns:IManagement_ProcessAutoFundRequest_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcessAutoRefund">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/ProcessAutoRefund" message="tns:IManagement_ProcessAutoRefund_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/ProcessAutoRefundResponse" message="tns:IManagement_ProcessAutoRefund_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PublishMedia">
+      <wsdl:input wsaw:Action="http://tempuri.org/IManagement/PublishMedia" message="tns:IManagement_PublishMedia_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IManagement/PublishMediaResponse" message="tns:IManagement_PublishMedia_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="NEXTEP.iOrderFast.Foundation.Admin.Management" type="tns:IManagement">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="PublishConfigXml">
+      <soap:operation soapAction="http://tempuri.org/IManagement/PublishConfigXml" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateCustomer">
+      <soap:operation soapAction="http://tempuri.org/IManagement/CreateCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateLocation">
+      <soap:operation soapAction="http://tempuri.org/IManagement/CreateLocation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LocationExists">
+      <soap:operation soapAction="http://tempuri.org/IManagement/LocationExists" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetExternalIds">
+      <soap:operation soapAction="http://tempuri.org/IManagement/GetExternalIds" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateExternalIds">
+      <soap:operation soapAction="http://tempuri.org/IManagement/ValidateExternalIds" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateExternalIds">
+      <soap:operation soapAction="http://tempuri.org/IManagement/UpdateExternalIds" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenerateAccessCode">
+      <soap:operation soapAction="http://tempuri.org/IManagement/GenerateAccessCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileLocations">
+      <soap:operation soapAction="http://tempuri.org/IManagement/GetMobileLocations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateMobileLocation">
+      <soap:operation soapAction="http://tempuri.org/IManagement/UpdateMobileLocation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileApps">
+      <soap:operation soapAction="http://tempuri.org/IManagement/GetMobileApps" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveMobileApp">
+      <soap:operation soapAction="http://tempuri.org/IManagement/SaveMobileApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMobileApp">
+      <soap:operation soapAction="http://tempuri.org/IManagement/DeleteMobileApp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileAppThemeAccessCodes">
+      <soap:operation soapAction="http://tempuri.org/IManagement/GetMobileAppThemeAccessCodes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileAppThemes">
+      <soap:operation soapAction="http://tempuri.org/IManagement/GetMobileAppThemes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveMobileAppTheme">
+      <soap:operation soapAction="http://tempuri.org/IManagement/SaveMobileAppTheme" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMobileAppTheme">
+      <soap:operation soapAction="http://tempuri.org/IManagement/DeleteMobileAppTheme" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileAppLocations">
+      <soap:operation soapAction="http://tempuri.org/IManagement/GetMobileAppLocations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveMobileAppLocation">
+      <soap:operation soapAction="http://tempuri.org/IManagement/SaveMobileAppLocation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteMobileAppLocation">
+      <soap:operation soapAction="http://tempuri.org/IManagement/DeleteMobileAppLocation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMobileAppRegistrationCodes">
+      <soap:operation soapAction="http://tempuri.org/IManagement/GetMobileAppRegistrationCodes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveMobileAppRegistrationCode">
+      <soap:operation soapAction="http://tempuri.org/IManagement/SaveMobileAppRegistrationCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishSystemDiagnostics">
+      <soap:operation soapAction="http://tempuri.org/IManagement/PublishSystemDiagnostics" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcessAutoFundRequest">
+      <soap:operation soapAction="http://tempuri.org/IManagement/ProcessAutoFundRequest" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcessAutoRefund">
+      <soap:operation soapAction="http://tempuri.org/IManagement/ProcessAutoRefund" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PublishMedia">
+      <soap:operation soapAction="http://tempuri.org/IManagement/PublishMedia" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Management">
+    <wsdl:port name="NEXTEP.iOrderFast.Foundation.Admin.Management" binding="tns:NEXTEP.iOrderFast.Foundation.Admin.Management">
+      <soap:address location="http://iorderfast.localhost/admin/Management.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

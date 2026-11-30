@@ -1,0 +1,372 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s1="http://license.nextepsystems.com/WebService/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:import namespace="http://license.nextepsystems.com/WebService/" />
+      <s:element name="LogUpdate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="applicationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="computerName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="status" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="info" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LogUpdateResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="CheckForUpdates">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="applicationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="hashFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="folders" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="licenseKeys" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CheckForUpdatesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckForUpdatesResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckForCoreUpdates">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="applicationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="hashFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="folders" type="tns:ArrayOfString" />
+            <s:element minOccurs="0" maxOccurs="1" name="licenseKeys" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckForCoreUpdatesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckForCoreUpdatesResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckForLocationUpdates">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="hashFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="folders" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckForLocationUpdatesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckForLocationUpdatesResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckForThemeUpdates">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="applicationId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="hashFile" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="folders" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckForThemeUpdatesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckForThemeUpdatesResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadFile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="folderPath" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="fileName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadFileResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" ref="s1:fileStream" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerThemeInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="themeId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerThemeInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" ref="s1:CustomerThemeInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://license.nextepsystems.com/WebService/">
+      <s:element name="fileStream" nillable="true" type="s1:FileTransferStream" />
+      <s:complexType name="FileTransferStream">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="fileName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="folderPath" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="fileData" type="s:base64Binary" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CustomerThemeInfo" nillable="true" type="s1:CustomerThemeInfo" />
+      <s:complexType name="CustomerThemeInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ApplicationType" type="s1:ApplicationType" />
+          <s:element minOccurs="0" maxOccurs="1" name="FilePath" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OnlineOrderingUrl" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SoftwareVersion" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SoftwareVersionFilePath" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ConfigFilePath" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsPreviewAvailable" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="SharedMedia" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SharedMediaFilePath" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ApplicationType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Kiosk" />
+          <s:enumeration value="OnlineOrdering" />
+          <s:enumeration value="KioskAndOnlineOrdering" />
+        </s:restriction>
+      </s:simpleType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="LogUpdateSoapIn">
+    <wsdl:part name="parameters" element="tns:LogUpdate" />
+  </wsdl:message>
+  <wsdl:message name="LogUpdateSoapOut">
+    <wsdl:part name="parameters" element="tns:LogUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckForUpdatesSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckForUpdates" />
+  </wsdl:message>
+  <wsdl:message name="CheckForUpdatesSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckForUpdatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckForCoreUpdatesSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckForCoreUpdates" />
+  </wsdl:message>
+  <wsdl:message name="CheckForCoreUpdatesSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckForCoreUpdatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckForLocationUpdatesSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckForLocationUpdates" />
+  </wsdl:message>
+  <wsdl:message name="CheckForLocationUpdatesSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckForLocationUpdatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckForThemeUpdatesSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckForThemeUpdates" />
+  </wsdl:message>
+  <wsdl:message name="CheckForThemeUpdatesSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckForThemeUpdatesResponse" />
+  </wsdl:message>
+  <wsdl:message name="DownloadFileSoapIn">
+    <wsdl:part name="parameters" element="tns:DownloadFile" />
+  </wsdl:message>
+  <wsdl:message name="DownloadFileSoapOut">
+    <wsdl:part name="parameters" element="tns:DownloadFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerThemeInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomerThemeInfo" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerThemeInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomerThemeInfoResponse" />
+  </wsdl:message>
+  <wsdl:portType name="SoftwareUpdatesSoap">
+    <wsdl:operation name="LogUpdate">
+      <wsdl:input message="tns:LogUpdateSoapIn" />
+      <wsdl:output message="tns:LogUpdateSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckForUpdates">
+      <wsdl:input message="tns:CheckForUpdatesSoapIn" />
+      <wsdl:output message="tns:CheckForUpdatesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckForCoreUpdates">
+      <wsdl:input message="tns:CheckForCoreUpdatesSoapIn" />
+      <wsdl:output message="tns:CheckForCoreUpdatesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckForLocationUpdates">
+      <wsdl:input message="tns:CheckForLocationUpdatesSoapIn" />
+      <wsdl:output message="tns:CheckForLocationUpdatesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckForThemeUpdates">
+      <wsdl:input message="tns:CheckForThemeUpdatesSoapIn" />
+      <wsdl:output message="tns:CheckForThemeUpdatesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DownloadFile">
+      <wsdl:input message="tns:DownloadFileSoapIn" />
+      <wsdl:output message="tns:DownloadFileSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerThemeInfo">
+      <wsdl:input message="tns:GetCustomerThemeInfoSoapIn" />
+      <wsdl:output message="tns:GetCustomerThemeInfoSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="SoftwareUpdatesSoap" type="tns:SoftwareUpdatesSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="LogUpdate">
+      <soap:operation soapAction="http://tempuri.org/LogUpdate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckForUpdates">
+      <soap:operation soapAction="http://tempuri.org/CheckForUpdates" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckForCoreUpdates">
+      <soap:operation soapAction="http://tempuri.org/CheckForCoreUpdates" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckForLocationUpdates">
+      <soap:operation soapAction="http://tempuri.org/CheckForLocationUpdates" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckForThemeUpdates">
+      <soap:operation soapAction="http://tempuri.org/CheckForThemeUpdates" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadFile">
+      <soap:operation soapAction="http://tempuri.org/DownloadFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerThemeInfo">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerThemeInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="SoftwareUpdatesSoap12" type="tns:SoftwareUpdatesSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="LogUpdate">
+      <soap12:operation soapAction="http://tempuri.org/LogUpdate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckForUpdates">
+      <soap12:operation soapAction="http://tempuri.org/CheckForUpdates" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckForCoreUpdates">
+      <soap12:operation soapAction="http://tempuri.org/CheckForCoreUpdates" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckForLocationUpdates">
+      <soap12:operation soapAction="http://tempuri.org/CheckForLocationUpdates" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckForThemeUpdates">
+      <soap12:operation soapAction="http://tempuri.org/CheckForThemeUpdates" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadFile">
+      <soap12:operation soapAction="http://tempuri.org/DownloadFile" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerThemeInfo">
+      <soap12:operation soapAction="http://tempuri.org/GetCustomerThemeInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SoftwareUpdates">
+    <wsdl:port name="SoftwareUpdatesSoap" binding="tns:SoftwareUpdatesSoap">
+      <soap:address location="http://license.nextepsystems.com/webservice/SoftwareUpdates.asmx" />
+    </wsdl:port>
+    <wsdl:port name="SoftwareUpdatesSoap12" binding="tns:SoftwareUpdatesSoap12">
+      <soap12:address location="http://license.nextepsystems.com/webservice/SoftwareUpdates.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

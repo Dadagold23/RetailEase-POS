@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DiscoveryClientResultsFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Results>
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.DiscoveryDocumentReference" url="http://iorderfast.localhost/admin/Management.svc?disco" filename="Management.disco" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://iorderfast.localhost/admin/Management.svc?xsd=xsd0" filename="Management.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://iorderfast.localhost/admin/Management.svc?xsd=xsd3" filename="Management0.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://iorderfast.localhost/admin/Management.svc?xsd=xsd2" filename="Management1.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://iorderfast.localhost/admin/Management.svc?xsd=xsd1" filename="Management2.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="http://iorderfast.localhost/admin/Management.svc?wsdl" filename="Management.wsdl" />
+  </Results>
+</DiscoveryClientResultsFile>

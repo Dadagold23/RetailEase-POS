@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="e9f37cd7-e8ce-4344-b1c0-16bf2a6b1ee1" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost/paymentservice/Command.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="Command.xsd" MetadataType="Schema" ID="2481da19-c648-454a-a075-e9c89b014e94" SourceId="1" SourceUrl="http://localhost/paymentservice/Command.svc?xsd=xsd1" />
+    <MetadataFile FileName="Command.wsdl" MetadataType="Wsdl" ID="bbb03097-a486-4266-89fc-e43cf8612b08" SourceId="1" SourceUrl="http://localhost/paymentservice/Command.svc?wsdl" />
+    <MetadataFile FileName="Command.disco" MetadataType="Disco" ID="105a19a6-4c99-484a-b7be-8a3a82395ce6" SourceId="1" SourceUrl="http://localhost/paymentservice/Command.svc?disco" />
+    <MetadataFile FileName="Command1.xsd" MetadataType="Schema" ID="593f22ab-6f13-42c9-8ca1-3c06d08851bb" SourceId="1" SourceUrl="http://localhost/paymentservice/Command.svc?xsd=xsd0" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

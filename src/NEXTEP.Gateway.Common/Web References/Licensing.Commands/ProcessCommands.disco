@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<discovery xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.xmlsoap.org/disco/">
+  <contractRef ref="https://license.mynextep.net/Services/ProcessCommands.asmx?wsdl" docRef="https://license.mynextep.net/Services/ProcessCommands.asmx" xmlns="http://schemas.xmlsoap.org/disco/scl/" />
+  <soap address="https://license.mynextep.net/Services/ProcessCommands.asmx" xmlns:q1="http://license.nextepsystems.com/Services/" binding="q1:ProcessCommandsSoap" xmlns="http://schemas.xmlsoap.org/disco/soap/" />
+  <soap address="https://license.mynextep.net/Services/ProcessCommands.asmx" xmlns:q2="http://license.nextepsystems.com/Services/" binding="q2:ProcessCommandsSoap12" xmlns="http://schemas.xmlsoap.org/disco/soap/" />
+</discovery>

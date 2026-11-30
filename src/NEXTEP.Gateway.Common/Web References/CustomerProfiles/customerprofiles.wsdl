@@ -1,0 +1,1411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s1="http://microsoft.com/wsdl/types/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:import namespace="http://microsoft.com/wsdl/types/" />
+      <s:element name="GetCustomer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="customerId" type="s1:guid" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomerResult" type="tns:Customer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="Customer">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="CustomerId" type="s1:guid" />
+          <s:element minOccurs="0" maxOccurs="1" name="FirstName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="LastName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Address1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Address2" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="City" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="State" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PostalCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Phone" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Company" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SMSNumber" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="DateOfBirth" nillable="true" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Gender" type="tns:Genders" />
+          <s:element minOccurs="1" maxOccurs="1" name="CreateDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsLockedOut" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsApproved" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastLoginDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="LastPasswordChangeDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="FailedPasswordAttemptCount" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="PasswordQuestion" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="FailedPasswordAnswerAttemptCount" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ChangePasswordOnNextLogin" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsDemoMode" nillable="true" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsGuest" nillable="true" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Notes" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="CustIDSrc" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="OriginatingCompany" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="OriginatingLocation" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PasswordAnswer" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="Genders">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="Male" />
+          <s:enumeration value="Female" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetCustomerByUserNameAndPassword">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerByUserNameAndPasswordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomerByUserNameAndPasswordResult" type="tns:Customer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerByUserName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerByUserNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomerByUserNameResult" type="tns:Customer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerByEmail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerByEmailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomerByEmailResult" type="tns:Customer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerByPhone">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="phone" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerByPhoneResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomerByPhoneResult" type="tns:Customer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteCustomer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="customerId" type="s1:guid" />
+            <s:element minOccurs="1" maxOccurs="1" name="deleteAllData" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteCustomerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteCustomerResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveCustomer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customer" type="tns:Customer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SaveCustomerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SaveCustomerResult" type="tns:SaveCustomerResults" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="SaveCustomerResults">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="CustomerId" type="s1:guid" />
+          <s:element minOccurs="1" maxOccurs="1" name="Results" type="tns:SaveResults" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="SaveResults">
+        <s:restriction base="s:string">
+          <s:enumeration value="Success" />
+          <s:enumeration value="OtherFailure" />
+          <s:enumeration value="UserNameAlreadyExists" />
+          <s:enumeration value="EmailAlreadyExists" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetCustomersByLocation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="companyId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomersByLocationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomersByLocationResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRegisteredCustomersByLocation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="companyId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRegisteredCustomersByLocationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRegisteredCustomersByLocationResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerByOrders">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="companyId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="orderXml" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCustomerByOrdersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCustomerByOrdersResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetOrdersByCustomer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="customerId" type="s1:guid" />
+            <s:element minOccurs="0" maxOccurs="1" name="companyId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetOrdersByCustomerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetOrdersByCustomerResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPreviousOrdersByCardHash">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="cardHash" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="count" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="companyId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPreviousOrdersByCardHashResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPreviousOrdersByCardHashResult" type="tns:GetPreviousOrdersResults" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetPreviousOrdersResults">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Customer" type="tns:Customer" />
+          <s:element minOccurs="0" maxOccurs="1" name="PreviousOrders">
+            <s:complexType>
+              <s:sequence>
+                <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetPreviousOrdersByCustId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="custId" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="custIdSrc" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="count" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="companyId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPreviousOrdersByCustIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPreviousOrdersByCustIdResult" type="tns:GetPreviousOrdersResults" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateCustomerPassword">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="customerId" type="s1:guid" />
+            <s:element minOccurs="0" maxOccurs="1" name="oldPassword" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="newPassword" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateCustomerPasswordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateCustomerPasswordResult" type="tns:UpdatePasswordResults" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="UpdatePasswordResults">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AddPreviousOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customer" type="tns:Customer" />
+            <s:element minOccurs="0" maxOccurs="1" name="cardHash" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="orderId" type="s1:guid" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="companyIdentifier" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="orderDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddPreviousOrderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddPreviousOrderResult" type="s1:guid" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddPreviousOrderForHashes">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customer" type="tns:Customer" />
+            <s:element minOccurs="0" maxOccurs="1" name="cardHashes" type="tns:ArrayOfString" />
+            <s:element minOccurs="1" maxOccurs="1" name="orderId" type="s1:guid" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="companyIdentifier" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="orderDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AddPreviousOrderForHashesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddPreviousOrderForHashesResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ResetPassword">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="answer" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ResetPasswordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ResetPasswordResult" type="tns:ResetPasswordResults" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ResetPasswordResults">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Success" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ResetPasswordNumeric">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="answer" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ResetPasswordNumericResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ResetPasswordNumericResult" type="tns:ResetPasswordResults" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SavePreviousOrder">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="customerId" type="s1:guid" />
+            <s:element minOccurs="0" maxOccurs="1" name="companyId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationId" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="OrderId" type="s1:guid" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SavePreviousOrderResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SavePreviousOrderResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RemovePaymentMethod">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="customerId" type="s1:guid" />
+            <s:element minOccurs="1" maxOccurs="1" name="paymentId" type="s1:guid" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="RemovePaymentMethodResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="RemovePaymentMethodResult" type="tns:PaymentMethodResults" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="PaymentMethodResults">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PaymentMethodId" type="s1:guid" />
+          <s:element minOccurs="1" maxOccurs="1" name="Results" type="tns:PaymentMethodSaveResults" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="PaymentMethodSaveResults">
+        <s:restriction base="s:string">
+          <s:enumeration value="Success" />
+          <s:enumeration value="Failure_Other" />
+          <s:enumeration value="Failure_FriendlyNameAlreadyExists" />
+          <s:enumeration value="Failure_CardAlreadyExists" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="SavePaymentMethod">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="customerId" type="s1:guid" />
+            <s:element minOccurs="0" maxOccurs="1" name="paymentMethod" type="tns:PaymentMethod" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="PaymentMethod">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="PaymentMethodId" type="s1:guid" />
+          <s:element minOccurs="1" maxOccurs="1" name="CustomerId" type="s1:guid" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsPrimary" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="FriendlyName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PaymentType" type="tns:PaymentMethodTypes" />
+          <s:element minOccurs="0" maxOccurs="1" name="CreditCard" type="tns:CreditCardPaymentMethod" />
+          <s:element minOccurs="0" maxOccurs="1" name="LoyaltyCard" type="tns:LoyaltyCardPaymentMethod" />
+          <s:element minOccurs="0" maxOccurs="1" name="EmployeeData" type="tns:EmployeePaymentMethod" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="PaymentMethodTypes">
+        <s:restriction base="s:string">
+          <s:enumeration value="CreditCard" />
+          <s:enumeration value="Loyalty" />
+          <s:enumeration value="Employee" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="CreditCardPaymentMethod">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="CardHolderName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CardNumber" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpirationMonth" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ExpirationYear" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CardType" type="tns:CreditCardType" />
+          <s:element minOccurs="0" maxOccurs="1" name="Address1" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="City" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="State" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PostalCode" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="CreditCardType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Unknown" />
+          <s:enumeration value="VISA" />
+          <s:enumeration value="MasterCard" />
+          <s:enumeration value="Discover" />
+          <s:enumeration value="AmericanExpress" />
+          <s:enumeration value="Diners" />
+        </s:restriction>
+      </s:simpleType>
+      <s:complexType name="LoyaltyCardPaymentMethod">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="CardNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Pin" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CardType" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="EmployeePaymentMethod">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Number" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Pin" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Customer" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PaymentType" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SavePaymentMethodResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SavePaymentMethodResult" type="tns:PaymentMethodResults" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAvailablePaymentMethods">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="customerId" type="s1:guid" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAvailablePaymentMethodsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAvailablePaymentMethodsResult" type="tns:ArrayOfPaymentMethod" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfPaymentMethod">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="PaymentMethod" nillable="true" type="tns:PaymentMethod" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="MergeCustomers">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="mergeCustomerValues" type="tns:ArrayOfAnyType" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfAnyType">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="anyType" nillable="true" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="MergeCustomersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="MergeCustomersResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteOrders">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="customerId" type="s1:guid" />
+            <s:element minOccurs="0" maxOccurs="1" name="companyIdentifier" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="locationIdentifier" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteOrdersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteOrdersResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFaceThumbnail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="customerId" type="s1:guid" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="FaceThumbnail">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="FaceId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="CustomerId" type="s1:guid" />
+          <s:element minOccurs="0" maxOccurs="1" name="Thumbnail" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Added" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="Priority" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Source" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetFaceThumbnailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetFaceThumbnailResult" type="tns:FaceThumbnail" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateCustomer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customer" type="tns:Customer" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateCustomerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateCustomerResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GenericAccountSync">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="genericAccountId" nillable="true" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="customerId" type="s1:guid" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GenericAccountSyncResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GenericAccountSyncResult" type="tns:GenericAccountSyncResults" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="GenericAccountSyncResults">
+        <s:restriction base="s:string">
+          <s:enumeration value="Success" />
+          <s:enumeration value="Fail_CustomerAlreadyTied" />
+          <s:enumeration value="Fail_AccountAlreadyInUse" />
+        </s:restriction>
+      </s:simpleType>
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://microsoft.com/wsdl/types/">
+      <s:simpleType name="guid">
+        <s:restriction base="s:string">
+          <s:pattern value="[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}" />
+        </s:restriction>
+      </s:simpleType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetCustomerSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomer" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerByUserNameAndPasswordSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomerByUserNameAndPassword" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerByUserNameAndPasswordSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomerByUserNameAndPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerByUserNameSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomerByUserName" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerByUserNameSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomerByUserNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerByEmailSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomerByEmail" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerByEmailSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomerByEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerByPhoneSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomerByPhone" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerByPhoneSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomerByPhoneResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteCustomerSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteCustomer" />
+  </wsdl:message>
+  <wsdl:message name="DeleteCustomerSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="SaveCustomerSoapIn">
+    <wsdl:part name="parameters" element="tns:SaveCustomer" />
+  </wsdl:message>
+  <wsdl:message name="SaveCustomerSoapOut">
+    <wsdl:part name="parameters" element="tns:SaveCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomersByLocationSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomersByLocation" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomersByLocationSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomersByLocationResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRegisteredCustomersByLocationSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRegisteredCustomersByLocation" />
+  </wsdl:message>
+  <wsdl:message name="GetRegisteredCustomersByLocationSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRegisteredCustomersByLocationResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerByOrdersSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCustomerByOrders" />
+  </wsdl:message>
+  <wsdl:message name="GetCustomerByOrdersSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCustomerByOrdersResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetOrdersByCustomerSoapIn">
+    <wsdl:part name="parameters" element="tns:GetOrdersByCustomer" />
+  </wsdl:message>
+  <wsdl:message name="GetOrdersByCustomerSoapOut">
+    <wsdl:part name="parameters" element="tns:GetOrdersByCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPreviousOrdersByCardHashSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPreviousOrdersByCardHash" />
+  </wsdl:message>
+  <wsdl:message name="GetPreviousOrdersByCardHashSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPreviousOrdersByCardHashResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPreviousOrdersByCustIdSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPreviousOrdersByCustId" />
+  </wsdl:message>
+  <wsdl:message name="GetPreviousOrdersByCustIdSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPreviousOrdersByCustIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateCustomerPasswordSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateCustomerPassword" />
+  </wsdl:message>
+  <wsdl:message name="UpdateCustomerPasswordSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateCustomerPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddPreviousOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:AddPreviousOrder" />
+  </wsdl:message>
+  <wsdl:message name="AddPreviousOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:AddPreviousOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddPreviousOrderForHashesSoapIn">
+    <wsdl:part name="parameters" element="tns:AddPreviousOrderForHashes" />
+  </wsdl:message>
+  <wsdl:message name="AddPreviousOrderForHashesSoapOut">
+    <wsdl:part name="parameters" element="tns:AddPreviousOrderForHashesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ResetPasswordSoapIn">
+    <wsdl:part name="parameters" element="tns:ResetPassword" />
+  </wsdl:message>
+  <wsdl:message name="ResetPasswordSoapOut">
+    <wsdl:part name="parameters" element="tns:ResetPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="ResetPasswordNumericSoapIn">
+    <wsdl:part name="parameters" element="tns:ResetPasswordNumeric" />
+  </wsdl:message>
+  <wsdl:message name="ResetPasswordNumericSoapOut">
+    <wsdl:part name="parameters" element="tns:ResetPasswordNumericResponse" />
+  </wsdl:message>
+  <wsdl:message name="SavePreviousOrderSoapIn">
+    <wsdl:part name="parameters" element="tns:SavePreviousOrder" />
+  </wsdl:message>
+  <wsdl:message name="SavePreviousOrderSoapOut">
+    <wsdl:part name="parameters" element="tns:SavePreviousOrderResponse" />
+  </wsdl:message>
+  <wsdl:message name="RemovePaymentMethodSoapIn">
+    <wsdl:part name="parameters" element="tns:RemovePaymentMethod" />
+  </wsdl:message>
+  <wsdl:message name="RemovePaymentMethodSoapOut">
+    <wsdl:part name="parameters" element="tns:RemovePaymentMethodResponse" />
+  </wsdl:message>
+  <wsdl:message name="SavePaymentMethodSoapIn">
+    <wsdl:part name="parameters" element="tns:SavePaymentMethod" />
+  </wsdl:message>
+  <wsdl:message name="SavePaymentMethodSoapOut">
+    <wsdl:part name="parameters" element="tns:SavePaymentMethodResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAvailablePaymentMethodsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAvailablePaymentMethods" />
+  </wsdl:message>
+  <wsdl:message name="GetAvailablePaymentMethodsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAvailablePaymentMethodsResponse" />
+  </wsdl:message>
+  <wsdl:message name="MergeCustomersSoapIn">
+    <wsdl:part name="parameters" element="tns:MergeCustomers" />
+  </wsdl:message>
+  <wsdl:message name="MergeCustomersSoapOut">
+    <wsdl:part name="parameters" element="tns:MergeCustomersResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteOrdersSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteOrders" />
+  </wsdl:message>
+  <wsdl:message name="DeleteOrdersSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteOrdersResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetFaceThumbnailSoapIn">
+    <wsdl:part name="parameters" element="tns:GetFaceThumbnail" />
+  </wsdl:message>
+  <wsdl:message name="GetFaceThumbnailSoapOut">
+    <wsdl:part name="parameters" element="tns:GetFaceThumbnailResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateCustomerSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateCustomer" />
+  </wsdl:message>
+  <wsdl:message name="UpdateCustomerSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="GenericAccountSyncSoapIn">
+    <wsdl:part name="parameters" element="tns:GenericAccountSync" />
+  </wsdl:message>
+  <wsdl:message name="GenericAccountSyncSoapOut">
+    <wsdl:part name="parameters" element="tns:GenericAccountSyncResponse" />
+  </wsdl:message>
+  <wsdl:portType name="CustomerProfilesSoap">
+    <wsdl:operation name="GetCustomer">
+      <wsdl:input message="tns:GetCustomerSoapIn" />
+      <wsdl:output message="tns:GetCustomerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByUserNameAndPassword">
+      <wsdl:input message="tns:GetCustomerByUserNameAndPasswordSoapIn" />
+      <wsdl:output message="tns:GetCustomerByUserNameAndPasswordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByUserName">
+      <wsdl:input message="tns:GetCustomerByUserNameSoapIn" />
+      <wsdl:output message="tns:GetCustomerByUserNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByEmail">
+      <wsdl:input message="tns:GetCustomerByEmailSoapIn" />
+      <wsdl:output message="tns:GetCustomerByEmailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByPhone">
+      <wsdl:input message="tns:GetCustomerByPhoneSoapIn" />
+      <wsdl:output message="tns:GetCustomerByPhoneSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomer">
+      <wsdl:input message="tns:DeleteCustomerSoapIn" />
+      <wsdl:output message="tns:DeleteCustomerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SaveCustomer">
+      <wsdl:input message="tns:SaveCustomerSoapIn" />
+      <wsdl:output message="tns:SaveCustomerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomersByLocation">
+      <wsdl:input message="tns:GetCustomersByLocationSoapIn" />
+      <wsdl:output message="tns:GetCustomersByLocationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRegisteredCustomersByLocation">
+      <wsdl:input message="tns:GetRegisteredCustomersByLocationSoapIn" />
+      <wsdl:output message="tns:GetRegisteredCustomersByLocationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByOrders">
+      <wsdl:input message="tns:GetCustomerByOrdersSoapIn" />
+      <wsdl:output message="tns:GetCustomerByOrdersSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetOrdersByCustomer">
+      <wsdl:input message="tns:GetOrdersByCustomerSoapIn" />
+      <wsdl:output message="tns:GetOrdersByCustomerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPreviousOrdersByCardHash">
+      <wsdl:input message="tns:GetPreviousOrdersByCardHashSoapIn" />
+      <wsdl:output message="tns:GetPreviousOrdersByCardHashSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPreviousOrdersByCustId">
+      <wsdl:input message="tns:GetPreviousOrdersByCustIdSoapIn" />
+      <wsdl:output message="tns:GetPreviousOrdersByCustIdSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomerPassword">
+      <wsdl:input message="tns:UpdateCustomerPasswordSoapIn" />
+      <wsdl:output message="tns:UpdateCustomerPasswordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddPreviousOrder">
+      <wsdl:input message="tns:AddPreviousOrderSoapIn" />
+      <wsdl:output message="tns:AddPreviousOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddPreviousOrderForHashes">
+      <wsdl:input message="tns:AddPreviousOrderForHashesSoapIn" />
+      <wsdl:output message="tns:AddPreviousOrderForHashesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ResetPassword">
+      <wsdl:input message="tns:ResetPasswordSoapIn" />
+      <wsdl:output message="tns:ResetPasswordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ResetPasswordNumeric">
+      <wsdl:input message="tns:ResetPasswordNumericSoapIn" />
+      <wsdl:output message="tns:ResetPasswordNumericSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SavePreviousOrder">
+      <wsdl:input message="tns:SavePreviousOrderSoapIn" />
+      <wsdl:output message="tns:SavePreviousOrderSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="RemovePaymentMethod">
+      <wsdl:input message="tns:RemovePaymentMethodSoapIn" />
+      <wsdl:output message="tns:RemovePaymentMethodSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SavePaymentMethod">
+      <wsdl:input message="tns:SavePaymentMethodSoapIn" />
+      <wsdl:output message="tns:SavePaymentMethodSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailablePaymentMethods">
+      <wsdl:input message="tns:GetAvailablePaymentMethodsSoapIn" />
+      <wsdl:output message="tns:GetAvailablePaymentMethodsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MergeCustomers">
+      <wsdl:input message="tns:MergeCustomersSoapIn" />
+      <wsdl:output message="tns:MergeCustomersSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteOrders">
+      <wsdl:input message="tns:DeleteOrdersSoapIn" />
+      <wsdl:output message="tns:DeleteOrdersSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFaceThumbnail">
+      <wsdl:input message="tns:GetFaceThumbnailSoapIn" />
+      <wsdl:output message="tns:GetFaceThumbnailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomer">
+      <wsdl:input message="tns:UpdateCustomerSoapIn" />
+      <wsdl:output message="tns:UpdateCustomerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GenericAccountSync">
+      <wsdl:input message="tns:GenericAccountSyncSoapIn" />
+      <wsdl:output message="tns:GenericAccountSyncSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="CustomerProfilesSoap" type="tns:CustomerProfilesSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetCustomer">
+      <soap:operation soapAction="http://tempuri.org/GetCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByUserNameAndPassword">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerByUserNameAndPassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByUserName">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerByUserName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByEmail">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerByEmail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByPhone">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerByPhone" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomer">
+      <soap:operation soapAction="http://tempuri.org/DeleteCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveCustomer">
+      <soap:operation soapAction="http://tempuri.org/SaveCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomersByLocation">
+      <soap:operation soapAction="http://tempuri.org/GetCustomersByLocation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRegisteredCustomersByLocation">
+      <soap:operation soapAction="http://tempuri.org/GetRegisteredCustomersByLocation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByOrders">
+      <soap:operation soapAction="http://tempuri.org/GetCustomerByOrders" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrdersByCustomer">
+      <soap:operation soapAction="http://tempuri.org/GetOrdersByCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPreviousOrdersByCardHash">
+      <soap:operation soapAction="http://tempuri.org/GetPreviousOrdersByCardHash" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPreviousOrdersByCustId">
+      <soap:operation soapAction="http://tempuri.org/GetPreviousOrdersByCustId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomerPassword">
+      <soap:operation soapAction="http://tempuri.org/UpdateCustomerPassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPreviousOrder">
+      <soap:operation soapAction="http://tempuri.org/AddPreviousOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPreviousOrderForHashes">
+      <soap:operation soapAction="http://tempuri.org/AddPreviousOrderForHashes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResetPassword">
+      <soap:operation soapAction="http://tempuri.org/ResetPassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResetPasswordNumeric">
+      <soap:operation soapAction="http://tempuri.org/ResetPasswordNumeric" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SavePreviousOrder">
+      <soap:operation soapAction="http://tempuri.org/SavePreviousOrder" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemovePaymentMethod">
+      <soap:operation soapAction="http://tempuri.org/RemovePaymentMethod" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SavePaymentMethod">
+      <soap:operation soapAction="http://tempuri.org/SavePaymentMethod" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailablePaymentMethods">
+      <soap:operation soapAction="http://tempuri.org/GetAvailablePaymentMethods" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MergeCustomers">
+      <soap:operation soapAction="http://tempuri.org/MergeCustomers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteOrders">
+      <soap:operation soapAction="http://tempuri.org/DeleteOrders" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFaceThumbnail">
+      <soap:operation soapAction="http://tempuri.org/GetFaceThumbnail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomer">
+      <soap:operation soapAction="http://tempuri.org/UpdateCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenericAccountSync">
+      <soap:operation soapAction="http://tempuri.org/GenericAccountSync" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="CustomerProfilesSoap12" type="tns:CustomerProfilesSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetCustomer">
+      <soap12:operation soapAction="http://tempuri.org/GetCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByUserNameAndPassword">
+      <soap12:operation soapAction="http://tempuri.org/GetCustomerByUserNameAndPassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByUserName">
+      <soap12:operation soapAction="http://tempuri.org/GetCustomerByUserName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByEmail">
+      <soap12:operation soapAction="http://tempuri.org/GetCustomerByEmail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByPhone">
+      <soap12:operation soapAction="http://tempuri.org/GetCustomerByPhone" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomer">
+      <soap12:operation soapAction="http://tempuri.org/DeleteCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SaveCustomer">
+      <soap12:operation soapAction="http://tempuri.org/SaveCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomersByLocation">
+      <soap12:operation soapAction="http://tempuri.org/GetCustomersByLocation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRegisteredCustomersByLocation">
+      <soap12:operation soapAction="http://tempuri.org/GetRegisteredCustomersByLocation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerByOrders">
+      <soap12:operation soapAction="http://tempuri.org/GetCustomerByOrders" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetOrdersByCustomer">
+      <soap12:operation soapAction="http://tempuri.org/GetOrdersByCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPreviousOrdersByCardHash">
+      <soap12:operation soapAction="http://tempuri.org/GetPreviousOrdersByCardHash" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPreviousOrdersByCustId">
+      <soap12:operation soapAction="http://tempuri.org/GetPreviousOrdersByCustId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomerPassword">
+      <soap12:operation soapAction="http://tempuri.org/UpdateCustomerPassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPreviousOrder">
+      <soap12:operation soapAction="http://tempuri.org/AddPreviousOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPreviousOrderForHashes">
+      <soap12:operation soapAction="http://tempuri.org/AddPreviousOrderForHashes" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResetPassword">
+      <soap12:operation soapAction="http://tempuri.org/ResetPassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResetPasswordNumeric">
+      <soap12:operation soapAction="http://tempuri.org/ResetPasswordNumeric" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SavePreviousOrder">
+      <soap12:operation soapAction="http://tempuri.org/SavePreviousOrder" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RemovePaymentMethod">
+      <soap12:operation soapAction="http://tempuri.org/RemovePaymentMethod" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SavePaymentMethod">
+      <soap12:operation soapAction="http://tempuri.org/SavePaymentMethod" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAvailablePaymentMethods">
+      <soap12:operation soapAction="http://tempuri.org/GetAvailablePaymentMethods" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MergeCustomers">
+      <soap12:operation soapAction="http://tempuri.org/MergeCustomers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteOrders">
+      <soap12:operation soapAction="http://tempuri.org/DeleteOrders" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFaceThumbnail">
+      <soap12:operation soapAction="http://tempuri.org/GetFaceThumbnail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomer">
+      <soap12:operation soapAction="http://tempuri.org/UpdateCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenericAccountSync">
+      <soap12:operation soapAction="http://tempuri.org/GenericAccountSync" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CustomerProfiles">
+    <wsdl:port name="CustomerProfilesSoap" binding="tns:CustomerProfilesSoap">
+      <soap:address location="http://localhost/CustomerProfiles/CustomerProfiles.asmx" />
+    </wsdl:port>
+    <wsdl:port name="CustomerProfilesSoap12" binding="tns:CustomerProfilesSoap12">
+      <soap12:address location="http://localhost/CustomerProfiles/CustomerProfiles.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

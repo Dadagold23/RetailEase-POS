@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/NEXTEP.Common.Enumerations" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/NEXTEP.Common.Enumerations" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="LocationCreationStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Unknown" />
+      <xs:enumeration value="NoCustomer" />
+      <xs:enumeration value="NoLocation" />
+      <xs:enumeration value="LocationExists" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="LocationCreationStatus" nillable="true" type="tns:LocationCreationStatus" />
+</xs:schema>
