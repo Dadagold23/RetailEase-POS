@@ -1,0 +1,88 @@
+
+pool: QA
+
+variables:
+  solution3: 'Shared\Licensing\LicensingWeb\License.sln'
+  solution4: 'LicensingServices.sln'
+  solution5: 'mynextep.sln'
+  solution6: 'Online.sln'
+  solution7: 'Shared\Licensing\NEXTEP.Licensing.AdminServices\NEXTEP.Licensing.AdminServices.sln'
+  solution8: 'Shared\Licensing\NEXTEP.SoftwareUpdates.Proxy.sln'
+  buildPlatform: 'Any CPU'
+  buildConfiguration: 'Release'
+  #/p:DeployOnBuild=false /p:WebPublishMethod=Package /p:PackageAsSingleFile=false /p:SkipInvalidConfigurations=true /p:TransformConfigFiles=true /m:8
+  args: ' /p:UseCommonOutputDirectory=false /p:WebPublishMethod=Package /p:PackageAsSingleFile=false /p:TransformConfigFiles=true /m /p:PreBuildEvent=;PostBuildEvent='
+
+stages:
+- stage: Main
+  jobs:
+  - job: MainJob
+
+    steps:
+        #mynextep
+      
+    - task: NuGetAuthenticate@1
+      inputs:
+        nuGetServiceConnections: NextepNuGetPackages
+        forceReinstallCredentialProvider: true
+
+    - task: NuGetCommand@2
+      inputs:
+        command: restore
+        restoreSolution: '$(solution5)'
+        feedsToUse: 'config'
+        nugetConfigPath: '$(build.sourcesdirectory)\nuget.config'
+        restoreDirectory: $(build.sourcesdirectory)\packages
+
+    - task: VSBuild@1
+      inputs:
+          solution: '$(solution5)'
+          vsVersion: '16.0'
+          msbuildArgs: '/p:OutDir=$(build.BinariesDirectory)\mynextep $(args)'
+          configuration: '$(BuildConfiguration)'
+          clean: true
+            
+    - task: CopyFiles@2
+      inputs:
+        SourceFolder: '$(build.BinariesDirectory)\mynextep\roslyn'
+        Contents: '**'
+        TargetFolder: '$(build.BinariesDirectory)\mynextep/_PublishedWebsites/NEXTEP.Gateway/bin/roslyn'
+        OverWrite: true
+
+        
+
+
+
+    - task: CmdLine@2
+      inputs:
+        script: |
+          echo Starting...
+          $(Agent.HomeDirectory)\buildScripts\JavascriptVersioning.exe -$(build.BinariesDirectory)/mynextep/_PublishedWebsites
+        workingDirectory: '$(build.BinariesDirectory)\mynextep/_PublishedWebsites/NEXTEP.Gateway/Web/SystemManagement/NSM'
+#shared
+
+
+    - task: DeleteFiles@1
+      inputs:
+        SourceFolder: '$(build.BinariesDirectory)'
+        contents: |
+          **\Web.Config
+          **\*.pdb
+    - task: CopyFiles@2
+      inputs:
+        SourceFolder: '$(build.BinariesDirectory)'
+        Contents: '**\\_PublishedWebsites\\**'
+        TargetFolder: '$(build.artifactstagingdirectory)'
+        OverWrite: true
+
+
+    - task: PublishBuildArtifacts@1
+      inputs:
+        PathtoPublish: '$(build.artifactstagingdirectory)'
+        ArtifactName: 'drop'
+        publishLocation: 'Container'
+
+
+
+
+
