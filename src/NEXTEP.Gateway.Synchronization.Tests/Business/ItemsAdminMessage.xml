@@ -1,0 +1,22 @@
+﻿<SAVEADMIN locationid="NLWHA004" locationmenuid="3887" source="1" sourcetext="Item synchronization">
+	<ITEMS order-process-id="abc9273a-aae4-4888-bf41-a6a17c5943a5" timestamp="2022-08-10 01:47:01.1477">
+		<ITEM enabled="FALSE" posid="130000" identifier="130000" price="1.25" usequantity="0.00" itemclassid="" parentitemclassid="" lookuponly="false">
+			<DETAIL buildgroup="1" unitflag="false" upsellflag="false" image="LargeBeefPatty.png" itemtype="Modifier" daypart="Always" preptime="" alcoholflag="false" employeeonlyflag="false" menuboardimage="~overlay~celery.svg" discountflag="false"/>
+			<TEXT>
+				<BUTTONTEXT languageid="English" buttontext="Beef Patty"/>
+				<RECEIPTTEXT languageid="English" receipttext="Small Beef Patty"/>
+				<KITCHENTEXT languageid="English" kitchentext="Small Beef Patty"/>
+				<DESCRIPTION languageid="English" descriptiontext=""/>
+				<MENUBOARDTEXT languageid="English" menuboardtext=""/>
+				<MENUBOARDDESCRIPTION languageid="English" menuboarddescription=""/>
+				<POSTEXT languageid="English" postext="Small Beef Patty"/>
+			</TEXT>
+			<ATTRIBUTE name="Chicken" value="Extra Chicken"/>
+			<ATTRIBUTE name="highlight" value="false"/>
+			<ATTRIBUTE name="SortOrder" value="10"/>
+			<ATTRIBUTE name="Whata Mod" value="Extra Patty"/>
+			<ATTRIBUTE name="XOOBundleItemMod" value="TRUE"/>
+		</ITEM>
+	</ITEMS>
+	<ITEMCLASSES/>
+</SAVEADMIN>
