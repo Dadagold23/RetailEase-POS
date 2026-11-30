@@ -1,0 +1,40 @@
+﻿<DISPLAYS>
+	<DISPLAY name="c8040c91-2146-4584-a554-8ffd048d4c16" layout="Splash Portrait 1080 x 1920" splashid="default" daypart="Always">
+		<SECTION id="1" type="PlayList">
+			<PLAYLIST imageduration="" transition="none" filename="Burgers_BG_TX_temp.png" trackimpressions="false">
+				<AD filename="AvocadoBaconBurger.png" />
+				<AD filename="Bev_Cherry_Coke.png" />
+			</PLAYLIST>
+		</SECTION>
+	</DISPLAY>
+	<DISPLAY name="c8040c91-2146-4584-a554-8ffd048d4c17" layout="Splash Portrait 1080 x 1920" splashid="default" daypart="Always">
+		<SECTION id="2" type="PlayList">
+			<PLAYLIST imageduration="" transition="none" filename="Burgers_BG_TX_temp.png" trackimpressions="false">
+				<AD filename="AvocadoBaconBurger.png" />
+				<AD filename="Bev_Cherry_Coke.png" />
+			</PLAYLIST>
+		</SECTION>
+		<SECTION id="3" type="PlayList">
+			<PLAYLIST imageduration="" transition="none" filename="Burgers_BG_TX_temp.png" trackimpressions="false">
+				<AD filename="AvocadoBaconBurger.png" />
+				<AD filename="Bev_Cherry_Coke.png" />
+			</PLAYLIST>
+		</SECTION>
+	</DISPLAY>
+	<!--This is what the xml looks like after the initial add of a splash layout, before playlist has been saved-->
+	<DISPLAY name="7ee4b126-83d8-41d9-8267-da9fb0c4a4350" layout="Splash Portrait 1080 x 1920" splashid="default" daypart="Always">
+		<SECTION id="1" type="" />
+	</DISPLAY>
+	<!--This is what the xml looks like after the initial add of a non splash layout, before playlist has been saved (no splashid column)-->
+	<DISPLAY name="7ee4b126-83d8-41d9-8267-da9fb0c4a4351" layout="Landscape-Ad-Right" daypart="Always">
+		<SECTION id="1" type="" />
+	</DISPLAY>
+	<DISPLAY name="c8040c91-2146-4584-a554-8ffd048d4c19" layout="Landscape-Ad-Right" daypart="Always">
+		<SECTION id="1" type="PlayList">
+			<PLAYLIST imageduration="" transition="none" filename="Burgers_BG_TX_temp.png" trackimpressions="false">
+				<AD filename="AvocadoBaconBurger.png" />
+				<AD filename="Bev_Cherry_Coke.png" />
+			</PLAYLIST>
+		</SECTION>
+	</DISPLAY>
+</DISPLAYS>
