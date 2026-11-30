@@ -1,0 +1,63 @@
+﻿<SYSTEM extralargeordernumber="true" barcodeordernumber="false"
+barcodeprice="false" salestax="0" salestax2="0" salestax3="0" salestax4="0" 
+surcharge="0.00" cursor="On" storeid="00000000" customerid="NDE"
+applicationid="Menu Preview" signatureline="0" alcohollimit="9"
+quantitylimit="9" splashmotionradius="5" paymentdevice="false"
+ordertimeout="90000" largekitchenreceipt="false"
+kitchenreceipt="English" futureordertimelimit="3600" name=""
+price="Code39" ordernumber="Code39" priceamount="subtotal">
+	<RECEIPTHEADER languageid="English">WELCOME</RECEIPTHEADER>
+	<RECEIPTFOOTER languageid="English">Thank You</RECEIPTFOOTER>
+	<LANGUAGE name="English" active="true" />
+	<CREDITCARD name="Visa" code="VISA" accept="true" />
+	<CREDITCARD name="MasterCard" code="MASTERCARD" accept="true" />
+	<CREDITCARD name="American Express" code="AMEX" accept="true" />
+	<CREDITCARD name="Discover" code="DISCOVER" accept="false" />
+	<CREDITCARD name="Diners Club" code="DINERS" accept="false" />
+	<CREDITCARD name="JCB" code="JCB" accept="false" />
+	<PRINTERWIDTH screen="32" kitchen="42" receipt="25" report="32"
+	void="32" coupon="32" />
+	<ORDERGOVERNOR mopm="0" />
+	<CURRENCY symbol="$" format="currency-us" />
+	<SURVEY template="survey.swf" surveyid="1" timeout="10"
+	enabled="false" />
+	<BARCODE price="Code39" priceamount="subtotal"
+	ordernumber="Code39" />
+	<DASHBOARD enabled="false" frequency="60" />
+	<PREVIOUSORDERS enabled="false" count="3" />
+	<PREPTIMEMESSAGE basetime="10" enabled="true" timeperorder="1"
+	minutesperorder="2" poundsperorder="2.4" productioncapacity="20"
+	productiontimeframe="60" maxwaittime="60" />
+	<MENUCACHE enabled="false" />
+	<USERINTERFACE unitprice="true" >
+		<SOUNDS>
+			<SOUND id="removeitem" filename="Remove-Item.mp3"></SOUND>
+			<SOUND id="cancelorder" filename="Cancel-Order.mp3"></SOUND>
+			<SOUND id="needmoretime" filename="Need-More-Time.mp3"></SOUND>
+			<SOUND id="buttonsound" filename="button-hit.mp3"></SOUND>
+			<SOUND id="nudge" filename="Continue-Nudge.mp3"></SOUND>
+		</SOUNDS>
+		<SPLASH id="default" animation="0">
+			<ACTION actionid="adminswipe" enabled="false" />
+			<ACTION actionid="posorderscan" enabled="false" />
+			<ACTION actionid="cardswipe" enabled="false" />
+			<ACTION actionid="startorder" enabled="true"  buttonid="button0" />
+			<ACTION actionid="futureorder" enabled="false"  buttonid="button2" />
+			<ACTION actionid="playanimation" enabled="false" buttonid="button0" animationid="logoAnim" />
+      <SPLASHTEXT header='Touch the Screen to Begin' copyright='Copyright 2005-2022 NEXTEP SYSTEMS.'>
+        <INSTRUCTION sequence="1" message="TOUCH THE SCREEN TO ORDER!" />
+        <INSTRUCTION sequence="2" message="CONTINUE SHOPPING" />
+        <INSTRUCTION sequence="2" message="PICK UP YOUR ORDER AT THE COUNTER" />
+      </SPLASHTEXT>
+		</SPLASH>
+	</USERINTERFACE>
+	<ORDERREVIEW rowcount="8" />
+	<EMPLOYEE discount="" />
+	<GRATUITY auto="0" />
+	<ONLINEORDERING enabled="false" />
+	<RECEIPT headerimage="" footerimage="" prefix="" showunitofmeasure="true" />
+	<WEIGHT min="0.25" max="10" />
+	<STATUS numberofcolumns="2" numberofrowspercolumn="10" maxrows="10" />
+	<LICENSING subscription="false" />
+	<ODS ordercount='5' />
+</SYSTEM>

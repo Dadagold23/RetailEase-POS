@@ -1,0 +1,215 @@
+﻿#mysystempanelarea {
+
+	a.normalButton {
+		display: inline-block;
+		padding: 1px 6px;
+		text-decoration: none;
+	}
+
+	.control-group {
+		padding: 5px;
+		margin: 5px 0;
+	}
+
+	.control-group > label {
+		margin-right: 3px;
+		display: inline-block;
+		vertical-align: middle;
+		padding-bottom: 5px;
+		font-size: 14px;
+		width: 175px;
+		text-align: right;
+		overflow-wrap: break-word;
+	}
+
+	.control-group > i.fa {
+		margin-left: 5px;
+		padding: 10px;
+		height: 20px;
+		display: inline-block;
+		vertical-align: middle;
+		font-size: 14px;
+		margin-bottom: 5px;
+	}
+
+	.control-group input,
+	.control-group select,
+	.control-group div.checkbox {
+		display: inline-block;
+		margin-left: 3px;
+	}
+
+	.control-group ul {
+		display: inline-block;
+		margin: 0 0 0 3px;
+	}
+
+	.page-header {
+		border-bottom: 1px #333 solid;
+		margin-bottom: 15px;
+	}
+
+	.page-header h1 {
+		margin: 0;
+	}
+
+	.checkbox input[type="checkbox"] {
+		display: none;
+		visibility: hidden;
+	}
+
+	.checkbox {
+		width: 80px;
+		height: 20px;
+		background: #333;
+		position: relative;
+	}
+
+	.checkbox:after {
+		content: 'OFF';
+		color: #f5f5f5;
+		position: absolute;
+		right: 10px;
+		z-index: 0;
+	}
+
+	.checkbox:before {
+		content: 'ON';
+		color: #f5f5f5;
+		position: absolute;
+		left: 10px;
+		z-index: 0;
+	}
+
+	.checkbox label {
+		display: block;
+		width: 38px;
+		height: 20px;
+		margin-bottom: 0;
+		-webkit-transition: all .4s ease;
+		-moz-transition: all .4s ease;
+		-o-transition: all .4s ease;
+		-ms-transition: all .4s ease;
+		transition: all .4s ease;
+		cursor: pointer;
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: 1;
+		background: #ce3c3c;
+	}
+
+
+
+	.checkbox input[type=checkbox]:checked + label {
+		left: 42px;
+		background: #49c057;
+	}
+
+
+
+	input[type="checkbox"] {
+		width: auto;
+	}
+
+	label,
+	input,
+	button,
+	select,
+	textarea {
+		font-size: 12px;
+		font-weight: normal;
+		line-height: 18px;
+	}
+
+	input,
+	button,
+	select,
+	textarea {
+		font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+	}
+
+	label {
+		margin-bottom: 5px;
+	}
+
+	select,
+	textarea,
+	input[type="text"],
+	input[type="password"],
+	input[type="datetime"],
+	input[type="datetime-local"],
+	input[type="date"],
+	input[type="month"],
+	input[type="time"],
+	input[type="week"],
+	input[type="number"],
+	input[type="email"],
+	input[type="url"],
+	input[type="search"],
+	input[type="tel"],
+	input[type="color"],
+	.uneditable-input {
+		display: inline-block;
+		height: 20px;
+		padding: 4px 6px;
+		margin-bottom: 10px;
+		font-size: 12px;
+		line-height: 18px;
+		color: #555555;
+		vertical-align: middle;
+	}
+
+	input,
+	textarea,
+	.uneditable-input {
+		width: 206px;
+	}
+
+	textarea {
+		height: auto;
+	}
+
+	table {
+
+		.checkbox {
+			height: 25px;
+		}
+
+		.checkbox label {
+			height: 25px;
+		}
+
+		input[type="text"] {
+			margin: 0;
+		}
+	}
+
+	td, th{
+		padding-left: 20px;
+	}
+
+	.meridian {
+		height: 30px;
+		margin-bottom: 0;
+	}
+
+	.hoursinput {
+		width: 60px;
+	}
+
+	input.error {
+		border: 1px solid #ce3c3c;
+		box-shadow: 0 0 1em #ce3c3c;
+	}
+
+	.alert {
+		padding: 5px;
+		border-radius: 5px;
+		margin: 5px 0;
+	}
+
+	.alert p {
+		margin:0;
+	}
+}

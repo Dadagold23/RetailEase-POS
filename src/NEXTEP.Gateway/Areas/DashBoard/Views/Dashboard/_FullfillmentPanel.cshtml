@@ -1,0 +1,10 @@
+﻿@model NEXTEP.Gateway.Areas.DashBoard.Models.FullfillmentViewModel
+
+<div class="media">
+    <div class="media-body">
+        <div class="performancemetrics text-center">
+            <div class="beastieHeading">@Html.DisplayFor(m => m.AverageFullfillmentTime) (m:ss)</div>
+            <div class="beastieSubHeading">(@Model.TransactionCount Orders)</div>
+        </div>
+    </div>
+</div>

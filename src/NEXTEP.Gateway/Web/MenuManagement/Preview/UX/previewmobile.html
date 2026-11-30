@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>NEXTEP UI Client</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+    <meta name="description" content="NEXTEP SYSTEMS - UX Previewer">
+    <meta name="author" content="NEXTEP SYSTEMS">
+    <link href="css/main-bs.css" rel="stylesheet" />
+    <link href="css/iof.css" rel="stylesheet" />
+
+    <style type="text/css">
+        ::-webkit-scrollbar {
+            display: none;
+        }
+
+        #wrap {
+            display: none; /* will be shown once everything is loaded */
+        }
+
+        #loader {
+            position: fixed;
+            left: 0px;
+            top: 0px;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            background: url('page-loader.gif') 50% 50% no-repeat rgba(0, 0, 0, 0.75);
+        }
+
+        body[data-language='KVI'] :focus {
+            color: yellow !important;
+        }
+    </style>
+
+</head>
+<body bgcolor="#000" id="previewer" oncontextmenu="return false" onkeypress="bodyOnKeyPress(event);">
+    <div id="loader"></div>
+    <div id="targets">
+        <div class="form-wrapper">
+            <div class="form container">
+                <div class="form box">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery and Knockout -->
+    <script type='text/javascript' src='js/lib/jquery-3.4.1.min.js'></script>
+    <script type='text/javascript' src='js/lib/jquery-migrate-3.1.0.min.js'></script>
+    <script type='text/javascript' src='js/lib/knockout-min.js'></script>
+    <script type='text/javascript' src='js/lib/knockout.mapping.min.js'></script>
+    <script type='text/javascript' src='js/lib/knockout.cleanup.js'></script>
+    <script type='text/javascript' src='js/lib/bootstrap-3.4.1-min.js'></script>
+
+    <script>
+
+        var _globalDeviceType = "MobileApp";
+        var _isPreviewer = true;
+        var isReactNativeApp = true;
+
+        function SendJson(url, commandName, jsonCommand, success, failure, async) {
+            console.debug("SendJson", commandName, jsonCommand);
+
+            var request = $.ajax({
+                type: "POST",
+                url: url,
+                dataType: "text",
+                // The key needs to match your method's input parameter (case-sensitive).
+                data: { "commandName": commandName, "jsonCommand": jsonCommand }
+            });
+
+            request.done(function (msg) {
+                console.debug("Done");
+                success(msg);
+            });
+
+            request.fail(function (jqXHR, textStatus) {
+                console.debug("Fail");
+                failure(textStatus);
+            });
+        }
+    </script>
+
+    <script type="text/javascript">
+        document.write('<script src="js/nextep-mobile.js"><\/script>');
+        document.write('<script src="js/nextep.common.js"><\/script>');
+        console.log("loaded nextep-mobile.js/nextep.common.js");
+
+
+        function maxWindow() {
+            window.moveTo(0, 0);
+
+
+            if (document.all) {
+                top.window.resizeTo(screen.availWidth, screen.availHeight);
+            }
+
+            else if (document.layers || document.getElementById) {
+                if (top.window.outerHeight < screen.availHeight || top.window.outerWidth < screen.availWidth) {
+                    top.window.outerHeight = screen.availHeight;
+                    top.window.outerWidth = screen.availWidth;
+                }
+            }
+        }
+
+        window.onload = maxWindow;
+
+    </script>
+
+</body>
+
+</html>

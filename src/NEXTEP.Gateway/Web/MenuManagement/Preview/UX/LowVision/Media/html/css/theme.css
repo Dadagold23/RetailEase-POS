@@ -1,0 +1,17 @@
+﻿@font-face {
+    font-family: 'Brandon';
+    src: url('../fonts/Brandon_reg.otf') format('opentype');
+    font-weight: normal;
+}
+
+@font-face {
+    font-family: 'Brandon';
+    src: url('../fonts/Brandon_bld.otf') format('opentype');
+    font-weight: bold;
+}
+
+@font-face {
+    font-family: 'Brandon Printed One Shadow';
+    src: url('../fonts/Brandon Printed One Shadow (1).otf') format('opentype');
+    font-weight: bold;
+}

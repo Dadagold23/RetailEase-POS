@@ -1,0 +1,60 @@
+﻿<PAYMENTPROFILES>
+  <PAYMENTPROFILE name="pos" autoadvanceontimeout="1000"
+                paymentmode=""
+                skipgreenreceipt="false"
+                skippreptime="false"
+                promptforrewardscard=""
+                allowloyaltyredemptionusingphonenumber="false"
+                promptforphoneonloyaltyactivation="false"
+                loyaltyrewardsthreshold="1"
+                allowswipeonselectpayment="false"
+                posacceptingtips="false"
+                pospromptfortipseverytime="false"
+                posskipswipeprompt="false">
+    <ORDERTYPE takeoutflag="true" dineinflag="true" deliveryflag="false" />
+    <TENDER debitflag="false"
+            cashflag="true"
+            couponflag="false"
+            loyaltyflag="true"
+            loyalty2flag="false"
+            roomchargeflag="false"
+            counterflag="false"
+            creditflag="true"
+            employeeflag="false"
+            compflag="false"
+            discountflag="false"
+            taxexemptflag="false"
+            driverflag="false">
+    </TENDER>
+    <PAGER enabled="true" maxlength="20" minvalue="0" maxvalue="0" alwaysshowpopup="true" pullnamefromcredittender="true" />
+  </PAYMENTPROFILE>
+  <PAYMENTPROFILE name="kiosk" autoadvanceontimeout="1000"
+              paymentmode=""
+              skipgreenreceipt="false"
+              skippreptime="false"
+              promptforrewardscard=""
+              allowloyaltyredemptionusingphonenumber="false"
+              promptforphoneonloyaltyactivation="false"
+              loyaltyrewardsthreshold="1"
+              allowswipeonselectpayment="false"
+              posacceptingtips="false"
+              pospromptfortipseverytime="false"
+              posskipswipeprompt="false">
+    <ORDERTYPE takeoutflag="true" dineinflag="true" deliveryflag="true" />
+    <TENDER debitflag="false"
+            cashflag="false"
+            couponflag="false"
+            loyaltyflag="false"
+            loyalty2flag="false"
+            roomchargeflag="false"
+            counterflag="true"
+            creditflag="true"
+            employeeflag="false"
+            compflag="false"
+            discountflag="false"
+            taxexemptflag="false"
+            driverflag="false">
+    </TENDER>
+    <PAGER enabled="false" maxlength="20" minvalue="0" maxvalue="0" alwaysshowpopup="true" pullnamefromcredittender="true" />
+  </PAYMENTPROFILE>
+</PAYMENTPROFILES>

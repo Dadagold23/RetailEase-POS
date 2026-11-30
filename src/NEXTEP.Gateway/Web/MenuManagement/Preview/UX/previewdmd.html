@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>NEXTEP UX DMD Client</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+    <meta name="description" content="NEXTEP SYSTEMS - UX DMD">
+    <meta name="author" content="NEXTEP SYSTEMS">
+    <link href="css/main-bs.css" rel="stylesheet" id="bootstrapcss" />
+    <link href="css/client.css" rel="stylesheet" />
+
+    <link href="css/keyboard1.css" rel="stylesheet" />
+    <link href="css/keyboard2.css" rel="stylesheet" />
+    <link href="css/numpad1.css" rel="stylesheet" />
+    <link href="css/numpad2.css" rel="stylesheet" />
+
+    <link href="css/dmd.css" rel="stylesheet" />
+
+    <link href="" rel="stylesheet" id="themecommoncss" />
+    <link href="" rel="stylesheet" id="themecss" />
+    <link href="" rel="stylesheet" id="themecssDMD" />
+    <link href="" rel="stylesheet" id="customerthemecss">
+
+</head>
+<body bgcolor="#000" id="previewer" oncontextmenu="return false" onkeypress="bodyOnKeyPress(event);">
+    <div id="wrap">
+        <div class="phaseMover" id="moveUp" style="display: none !important;">&nbsp;</div>
+        <div class="phaseMover" id="moveDown" style="display: none !important;">&nbsp;</div>
+        <div id="appSwitcher" class="appSwitcherArea"></div>
+        <div id="appUnlocker" class="appUnlockerArea"></div>
+        <button style="display: none !important;" type="button" id="languageSwitcher"
+                class="btn btn-secondary"
+                data-container="body"
+                data-toggle="popover"
+                data-placement="bottom"
+                data-content=""></button>
+
+        <div class="page-header-bg">
+        </div>
+        <div class="container kiosk-content">
+            <div id="content">
+            </div>
+        </div>
+        <div class="container">
+            <div id="errorNav">
+            </div>
+        </div>
+        <div id="footer">
+            <!-- #footer -->
+            <div class="navbar-fixed-bottom">
+                <div class="navbar-inner">
+                    <div class="container">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /#wrap -->
+    <!-- jQuery and Knockout -->
+    <script type='text/javascript' src='js/lib/jquery-3.4.1.min.js'></script>
+    <script type='text/javascript' src='js/lib/jquery-migrate-3.1.0.min.js'></script>
+    <script type='text/javascript' src='js/lib/knockout-min.js'></script>
+    <script type='text/javascript' src='js/lib/knockout.mapping.min.js'></script>
+    <script type='text/javascript' src='js/lib/knockout.cleanup.js'></script>
+    
+    <!-- Create JS -->
+    <!--<script src="js/lib/createjs/createjs.js"></script>-->
+    <script>
+
+        var _globalDeviceType = "DMD";
+        var _isPreviewer = true;
+
+        function SendJson(url, commandName, jsonCommand, success, failure, async) {
+            console.debug("SendJson", commandName, jsonCommand);
+
+            var request = $.ajax({
+                type: "POST",
+                url: url,
+                dataType: "text",
+                // The key needs to match your method's input parameter (case-sensitive).
+                data: { "commandName": commandName, "jsonCommand": jsonCommand }
+            });
+
+            request.done(function (msg) {
+                console.debug("Done");
+                success(msg);
+            });
+
+            request.fail(function (jqXHR, textStatus) {
+                console.debug("Fail");
+                failure(textStatus);
+            });
+        }
+        function Browser() {
+
+        }
+        function Connection(browser) {
+            var self = this;
+            var BUFFERSIZE = 8192;
+            var _browser;
+            var _enc;
+            var _tcp;
+            var _http;
+            var _buffer;
+            var _dataReceived;
+            var _isConnected = true; // for the previewer, we are always connected
+
+            _browser = browser;
+
+            self._debugEnabled = true;
+            self._debug = function () {
+                if (self._debugEnabled) {
+                    console.debug("Connection", arguments);
+                }
+            }
+
+            self.close = function () {
+                self._debug('.close');
+            };
+
+            self.connect = function (commandName, jsonCommand) {
+                self._debug('.connect');
+                var data = '{ "name": "SERVERSTATUS", "SERVERSTATUS": { "connected": "True", "runninginofflinemode": "false", "localcomputer": "NXT-2MWOZNIAK" } }';
+                _nex.communication.receive(data);
+            };
+
+            self.isConnected = function () {
+                return _isConnected;
+            };
+
+            // Overwrite the send but not receive.
+            self.send = function (commandName, jsonCommand) {
+                function success(result) {
+                    _nex.communication.receive(result);
+                }
+                function failure(result) {
+                    console.error(result);
+                }
+                self._debug('.send ' + commandName, jsonCommand);
+
+                // Normally UX will use a C# side sender to convert the JSON to XML... Null delimit it... and then send it over TCP.
+                // Do an AJAX request to our service instead and it will do the work of conversion.
+                SendJson("../../MenuManagement.asmx/ExecuteCommandUX", commandName, jsonCommand, success, failure, true);
+            };
+
+            self.receive = function () {
+                _nex.communication.receive()
+            };
+        };
+
+        function Device() {
+            var self = this;
+            self.computerName = function () {
+                var result = "demo";
+                var deviceDropDown = window.parent.document.getElementById('ddlPreview');
+
+                if (deviceDropDown !== undefined && deviceDropDown !== null) {
+                    result = deviceDropDown.options[deviceDropDown.selectedIndex].value;
+
+                    if (result.startsWith('DMD_')) {
+                        result = result.substring(4);
+                    }
+                    else if (result.startsWith('DD_')) {
+                        result = result.substring(3);
+                    }
+
+                    //For unassigned content, the PCID will be ''. This needs to stay that way to get the content properly later on in dmdPhase
+                }
+
+                return result;
+            };
+            self.defaultTheme = function () {
+                return 'BonAppetit';
+            };
+            self.deviceType = function () {
+                return "DMD";
+            };
+            self.themeMediaPath = function () {
+                return "Themes/";
+            };
+        }
+
+        function SoundManager() {
+            var self = this;
+            self.initialize = function () {
+
+            };
+            self.playSound = function (url) {
+                //new Audio(url).play();
+            };
+        }
+
+        // These objects were being setup on the C# side.
+        // For the previewer, set them up client side.
+        //_browser.RegisterJsObject("_connection", new JSInterop.Connection(_browser));
+        //_browser.RegisterJsObject("_device", new JSInterop.Device(JSInterop.DeviceType.Kiosk));
+        //_browser.RegisterJsObject("_soundManager", new JSInterop.SoundManager(_defaultPath));
+        //_browser.RegisterJsObject("_cssListener", new JSInterop.CssRefresh(_browser, _defaultPath, Properties.Settings.Default.ThemeMediaPath));
+
+        window._browser = new Browser();
+        window._connection = new Connection(window._browser);
+        window._device = new Device();
+        window._soundManager = new SoundManager();
+        window._cssListener = {
+            watch: function () { }
+        };
+
+
+    </script>
+
+    <!-- Generated by grunt -->
+    <!--<script type='text/javascript' src='js/ui-previewer.js'></script>
+    <script type='text/javascript' src="js/nextep.common.js"></script>-->
+
+    <script type="text/javascript">
+
+        console.log("Browser detection occuring for ui javascript selection");
+        var ua = window.navigator.userAgent;
+        console.log("user agent: " + ua);
+        var msie = ua.indexOf("MSIE ");
+
+        if (msie > 0 || !!navigator.userAgent.match(/Trident.*rv\:11\./)) {  // If Internet Explorer, return version number
+            document.write('<script src="js/ui-previewer-ie.js"><\/script>');
+            console.log("IE Detected, loading js/ui-previewer-ie.js");
+        } else {  // If another browser, return 0
+            document.write('<script src="js/ui-previewer.min.js"><\/script>');
+            console.log("IE Not Detected, loading js/ui-previewer.min.js");
+        }
+        document.write('<script src="js/nextep.common.js"><\/script>');
+        console.log("loaded js/nextep.common.js");
+
+
+        function maxWindow() {
+            window.moveTo(0, 0);
+
+
+            if (document.all) {
+                top.window.resizeTo(screen.availWidth, screen.availHeight);
+            }
+
+            else if (document.layers || document.getElementById) {
+                if (top.window.outerHeight < screen.availHeight || top.window.outerWidth < screen.availWidth) {
+                    top.window.outerHeight = screen.availHeight;
+                    top.window.outerWidth = screen.availWidth;
+                }
+            }
+        }
+
+        window.onload = maxWindow;
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,14 @@
+﻿@using NEXTEP.Gateway.Areas.DashBoard.Models
+@model TotalSalesViewModel
+
+<div class="media">
+    <div class="media-body">
+        <div class="col-xs-12 text-center">
+            <div class="beastieHeading">
+                @Html.DisplayFor(m => m.TotalSales)
+            </div>
+            <div class="beastieSubHeading">(@Html.DisplayFor(m => m.TransactionCount)&nbsp;Orders)</div>
+        </div>
+    </div>
+</div>
+

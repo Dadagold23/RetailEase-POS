@@ -1,0 +1,152 @@
+{
+	"customersite" : "",
+	"HEADER" : 
+	{	
+		"src" : "header.html",
+		"script" : "{IORDERFAST_URI}js/page/header.js"
+	},
+	"FOOTER" :
+	{
+		"src" : "footer.html",
+		"script" : "{IORDERFAST_URI}js/page/footer.js"
+	},
+    "PAGE" : 
+	[
+		{
+			"id" : "login",
+			"src" : "login.html",
+			"script" : "{IORDERFAST_URI}js/page/login.js",
+			"public" : "true",
+			"showheader" : "true",
+			"showfooter" : "true"
+		},
+		{
+			"id" : "createaccount",
+			"src" : "accountcreate.html",
+			"script" : "{IORDERFAST_URI}js/page/accountcreate.js",
+			"public" : "true",
+			"showheader" : "true",
+			"showfooter" : "true"
+		},
+		{
+			"id" : "accountregistration",
+			"src" : "accountregistration.html",
+			"script" : "{IORDERFAST_URI}js/page/accountregistration.js",
+			"public" : "true",
+			"showheader" : "true",
+			"showfooter" : "true"
+		},
+		{
+			"id" : "activated",
+			"src" : "accountalreadyregistered.html",
+			"script" : "{IORDERFAST_URI}js/page/accountregistration.js",
+			"public" : "true",
+			"showheader" : "true",
+			"showfooter" : "true"
+		},
+		{
+			"id" : "changeaccount",
+			"src" : "accountchange.html",
+			"script" : "{IORDERFAST_URI}js/page/accountchange.js",
+			"public" : "false",
+			"showheader" : "true",
+			"showfooter" : "true"
+		},
+		{
+			"id" : "accountrewards",
+			"src" : "accountrewards.html",
+			"script" : "{IORDERFAST_URI}js/page/accountrewards.js",
+			"public" : "false",
+			"showheader" : "true",
+			"showfooter" : "true"
+		},
+		{
+			"id" : "accountclose",
+			"src" : "accountclose.html",
+			"script" : "{IORDERFAST_URI}js/page/accountclose.js",
+			"public" : "false",
+			"showheader" : "true",
+			"showfooter" : "true"
+		},
+		{
+			"id" : "nexrewards",
+			"src" : "accountrewards.html",
+			"script" : "{IORDERFAST_URI}js/page/accountchange.js",
+			"public" : "false",
+			"showheader" : "true",
+			"showfooter" : "true"
+		},
+		{
+			"id" : "changepassword",
+			"src" : "pwdchange.html",
+			"script" : "{IORDERFAST_URI}js/page/pwdchange.js",
+			"public" : "false",
+			"showheader" : "true",
+			"showfooter" : "true"
+		},
+		{
+			"id" : "resetpassword",
+			"src" : "pwdreset.html",
+			"script" : "{IORDERFAST_URI}js/page/pwdreset.js",
+			"public" : "true",
+			"showheader" : "true",
+			"showfooter" : "true"
+		},
+		{
+			"id" : "resetpasswordresponse",
+			"src" : "pwdresetresponse.html",
+			"script" : "{IORDERFAST_URI}js/page/pwdresetresponse.js",
+			"public" : "true",
+			"showheader" : "true",
+			"showfooter" : "true"
+		},
+		{
+			"id" : "splash",
+			"src" : "splash.html",
+			"script" : "{IORDERFAST_URI}js/page/splash.js",
+			"public" : "false",
+			"showheader" : "true",
+			"showfooter" : "true"
+		},
+		{
+			"id" : "ordering",
+			"src" : "ordering.html",
+			"script" : "{IORDERFAST_URI}js/page/ordering.js",
+			"public" : "false",
+			"showheader" : "true",
+			"showfooter" : "false"
+		},
+		{
+			"id" : "accountactivity",
+			"src" : "accountactivity.html",
+			"script" : "{IORDERFAST_URI}js/page/accountactivity.js",
+			"public" : "false",
+			"showheader" : "true",
+			"showfooter" : "true"
+		},
+		{
+			"id" : "accountfunding",
+			"src" : "accountfunding.html",
+			"script" : "{IORDERFAST_URI}js/page/accountfunding.js",
+			"public" : "false",
+			"showheader" : "true",
+			"showfooter" : "true"
+		},
+		{
+			"id" : "error",
+			"src" : "error.html",
+			"script" : "",
+			"public" : "true",
+			"showheader" : "true",
+			"showfooter" : "true"
+		},
+		{
+			"id" : "autofunding",
+			"src" : "autofunding.html",
+			"script" : "{IORDERFAST_URI}js/page/autofunding.js",
+			"public" : "false",
+			"showheader" : "true",
+			"showfooter" : "true"
+		}
+	]
+}

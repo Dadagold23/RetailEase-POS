@@ -1,0 +1,200 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="author" content="Brett Duncan | Marketing | NEXTEP SYSTEMS" />
+    <meta name="viewport" content="width=device-width initial-scale=1.0 maximum-scale=1.0 user-scalable=yes" />
+
+    <title>Menus: Day Parts User Guide</title>
+
+    <link type="text/css" rel="stylesheet" href="css/mynextep-user-manual.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/jquery.mmenu.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/addons/jquery.mmenu.dragopen.css" />
+
+    <script type="text/javascript" src="src/js/hammer.min.js"></script>
+
+    <script type="text/javascript" src="src/js/jquery.1.11.min.js"></script>
+    <script type="text/javascript" src="src/js/jquery.mmenu.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.dragopen.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.fixedelements.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            var $menu = $('nav#menu'),
+                $html = $('html, body');
+
+            $menu.mmenu({
+                dragOpen: true
+            });
+
+            $menu.find('li > a').on(
+                'click',
+                function (e) {
+                    var href = $(this).attr('href');
+
+                    //	if the clicked link is linked to an anchor, scroll the page to that anchor
+                    if (href.slice(0, 1) == '#') {
+                        $menu.one(
+                            'closed.mm',
+                            function () {
+                                setTimeout(
+                                    function () {
+                                        $html.animate({
+                                            scrollTop: $(href).offset().top
+                                        });
+                                    }, 10
+                                );
+                            }
+                        );
+                    }
+                }
+            );
+        });
+    </script>
+    <!-- This kills copy text features on the web page -->
+    <script type="text/JavaScript">
+        function killCopy(e) {
+            return false
+        }
+        function reEnable() {
+            return true
+        }
+        document.onselectstart = new Function("return false")
+        if (window.sidebar) {
+            document.onmousedown = killCopy
+            document.onclick = reEnable
+        }
+    </script>
+
+    <!-- This disables right-clicking to access select-all and copy features -->
+    <script type="text/JavaScript">
+        var message = "NoRightClicking";
+        function defeatIE() { if (document.all) { (message); return false; } }
+        function defeatNS(e) {
+            if
+                (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers) { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = defeatNS; }
+        else { document.onmouseup = defeatNS; document.oncontextmenu = defeatIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+</head>
+    <body>
+        <div id="page">
+            <div class="header FixedTop">
+                <a href="#menu"></a>
+                Menus: Day Parts
+            </div>
+
+
+            <div class="mainTextWrapper">
+                <h1>Menus: Day Parts</h1>
+
+                <p>From the Menus main screen, click on Day Parts, towards the bottom.</p>
+                
+                <p>Using Day Parts gives you a couple of very useful abilities. One function is the ability to have the kiosks only be usable during certain times of day. The other function of Day Parts is the ability to only be able to order certain items at certain times of the day.</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menuboards-dayparts-1.jpg" /><span  id="first"><img class="big" src="images/menuboards-dayparts-1.jpg"  /></span></li>
+                </ul>
+
+                <p>There are several Day Parts that are always preloaded into the system. One is the Always Day Part, which is active 24-7. Other preloaded Day Parts include one for each day of the week, one for Weekends, and one for Weekdays.</p>
+                
+                <p>To create a Day Part, Click on Add Day Part.</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/dmd-forDayparts-2.jpg" /><span  id="first"><img class="big" src="images/dmd-forDayparts-2.jpg"  /></span></li>
+                </ul>
+                
+                <p>Enter a name for the Day Part in the Day Part field. Then enter the hours of day that you want that Day Part to be active.</p>
+                
+                <p><b>Special Times:</b></p>
+                
+                <p>All Day = 12:00 AM to 11:59 PM</p>
+                
+                <p>Never = 12:00 AM to 12:00 AM</p>
+                
+                <p>A breakfast Day Part might look like this, 7:00AM to 10:00AM Mon-Fri and closed on weekends.</p>
+                
+                <p>There are two ways to use Day Parts. Items can be Day Parted at the item level, by selecting the day part for an item when you create the item:</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/dmd-forDayparts-item.jpg" /><span  id="first"><img class="big" src="images/dmd-forDayparts-item.jpg"  /></span></li>
+                </ul>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/daypart-lunch-1.JPG" /><span  id="first"><img class="big" src="images/daypart-lunch-1.JPG"  /></span></li>
+                </ul>
+                
+                <p>Menus can also be Day Parted. This is the recommended way of using Day Parts, as it is much more efficient to Day Part an entire menu, than to Day Part each individual item on a menu. If you have a breakfast menu that you only want to be available on the Kiosk during breakfast, you would create a menu button on the main menu under Kiosk menus, and set its Day Part to Breakfast:</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/dmd-forDayparts-Breakfast-Last.jpg" /><span  id="first"><img class="big" src="images/dmd-forDayparts-Breakfast-Last.jpg"  /></span></li>
+                </ul>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/dmd-forDayparts-7-10.jpg" /><span  id="first"><img class="big" src="images/dmd-forDayparts-7-10.jpg"  /></span></li>
+                </ul>
+                
+                <p>More will be covered on this in Kiosk menus section. </p>
+
+            </div>
+
+            <div class="footer FixedBottom">
+                Copyright &copy; 2014-2022 <span style="color: #f3a147;">NEXTEP SYSTEMS</span> | Need Support? Call <a href="tel:+1800229933" style="color: #f3a147; text-decoration: none;">866.654.4646</a>
+            </div>
+            <nav id="menu">
+                <ul>
+                    <li><a href="introduction.html">Introduction</a></li>
+                    <li><a href="myDashboard.html">Dashboard</a></li>
+                    <li><a href="myEmployees.html">Employees</a></li>
+                    <li><a href="myInventory.html">Inventory</a></li>
+                    <li><a href="myLocations.html">RevenueCenters</a></li>
+                    <li><a href="myMedia.html">Media</a></li>
+                    <li><a href="myMenus_Items.html">Menus: Items</a></li>
+                    <li><a href="myMenus_POS-Menus.html">Menus: POS Menus</a></li>
+                    <li><a href="myMenus_Kiosks-Online.html">Menus: Kiosk &amp; Online Ordering Menus</a></li>
+                    <li><a href="myMenus_Menu-Boards.html">Menus: Menu Boards</a></li>
+                    <li><a href="myMenus_DMDs.html">Menus: DMDs</a></li>
+                    <li><a href="myMenus_Day-Parts.html">Menus: Day Parts</a></li>
+                    <li><a href="myMenus_Save-Publish.html">Menus: Save &amp; Publish</a></li>
+                    <li><a href="myMenus_Previewing.html">Menus: Previewing</a></li>
+                    <li><a href="myOrderHistory.html">OrderHistory</a></li>
+                    <li><a href="myReports.html">Reports</a></li>
+                    <li><a href="mySupplies.html">Supplies</a></li>
+                    <li><a href="myResources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

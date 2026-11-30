@@ -1,0 +1,216 @@
+﻿@using NEXTEP.Common.Enumerations
+@using NEXTEP.Gateway.Areas.SoftwareUpdates.Models;
+@using NEXTEP.Gateway.Common.API.SoftwareUpdates
+@using NEXTEP.Gateway.Common.Enumerations;
+@model DeploymentModel
+
+@if (Model.ProductId != -1)
+{
+    <div class="" >
+        <label id="txtErrorMessage" class="alert alert-danger" role="alert"></label>
+    </div>
+    <div class="RadGrid RadGrid_NEXTEP table-responsive">
+        <!-- header -->
+        <div class="rgHeaderWrapper" style="padding-right: 18px;">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th class="rgHeader su-col-header" style="width:10%">Release</th>
+                        <th class="rgHeader su-col-header" style="width:15%;text-align:center">Status</th>
+                        <th class="rgHeader su-col-header" style="width:15%;text-align:center">@if(Model.AccessRights == PermissionRights.Full) { <span>Action</span> }</th>
+                        <th class="rgHeader su-col-header hidden-xs" style="width:30%">Last Deployment</th>
+                        <th class="rgHeader su-col-header hidden-xs" style="width:30%">Next Deployment</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+
+        <div class="su-scrollable-table table-responsive">
+            <table style="width: 100%" class="table" >
+                @if (Model.Releases.Count > 0)
+                {
+
+                    DateTime today = DateTime.Parse(DateTime.Now.ToShortDateString()); 
+                    if (DateTime.Now.Hour >= 23) // allow until 11pm EST
+                    {
+                        today.AddDays(1);
+                    }
+                    // only allow one release to be processed at time to have the status of QA or PassedQA
+                    IEnumerable<ReleaseOverview> inQA = Model.Releases.Where(rt => ((rt.Status == ReleaseStatus.QA) || (rt.Status == ReleaseStatus.PassedQA)));
+                    bool allowStartQA = (inQA.Count() == 0);
+
+                    foreach (ReleaseOverview release in Model.Releases)
+                    {
+                        <tr class="rgRow su-grid-row su-release-status-@(release.Status.ToString().ToLower())">
+                            <td style="width:10%">
+                                @if (Model.ManagementRights == PermissionRights.Full) // ((release.StartDate >= today) && (Model.ManagementRights == PermissionRights.Full))
+                                {
+                                    <a href="#" onclick="_softwareUpdates.release.loadRelease(@release.ReleaseId);">@release.Version</a>
+                                }
+                                else
+                                {
+                                    <span>@release.Version</span>
+                                }
+                            </td>
+                            <td style="width:15%;text-align:center">
+                                @if (release.Status == ReleaseStatus.PassedQA)
+                                {
+                                    <span>Passed QA</span>
+                                }
+                                else
+                                {
+                                    <span>@release.Status</span>
+                                }
+                            </td>
+                            <td style="width:15%;text-align:center">
+                                @switch (release.Status) // only allow one release to started at a time
+                                {
+                                    case ReleaseStatus.New:
+                                        {
+                                            if ((allowStartQA) && (Model.AccessRights == PermissionRights.Full))
+                                            {
+                                                <input type="button" class="normalButton su-btn-release-action" value="Start QA" onclick="_softwareUpdates.release.updateStatus(@release.ReleaseId, @((int)ReleaseStatus.QA));return false;" />
+                                            }
+                                            break;
+                                        }
+                                    case ReleaseStatus.QA:
+                                        {
+                                            if (Model.AccessRights == PermissionRights.Full)
+                                            {
+                                                <input type="button" class="normalButton su-btn-release-action" value="Approved" onclick="_softwareUpdates.release.updateStatus(@release.ReleaseId, @((int)ReleaseStatus.PassedQA));return false;" />
+                                            }
+                                            break;
+                                        }
+                                    case ReleaseStatus.PassedQA:
+                                        {
+                                            if ((release.StartDate >= today) && (Model.ManagementRights == PermissionRights.Full))
+                                            {
+                                                <input type="button" class="normalButton su-btn-release-action" value="Deploy" onclick="_softwareUpdates.release.updateStatus(@release.ReleaseId, @((int)ReleaseStatus.Deploying));return false;" />
+                                            }
+                                            break;
+                                        }
+                                }
+                            </td>
+                            <td style="width:30%" class="hidden-xs">
+                                @switch (release.Status)
+                                {
+                                    case ReleaseStatus.New:
+                                    case ReleaseStatus.QA:
+                                    case ReleaseStatus.PassedQA:
+                                        {
+                                            if (release.StartDate < today)
+                                            {
+                                                <span class="alert alert-danger"><b>Invalid Start Date</b> - Update the start date to enable</span>
+                                            }
+                                            else
+                                            {
+                                                <span>Not scheduled</span>
+                                            }
+                                            break;
+                                        }
+                                    default:
+                                        {
+                                            if (release.LastDeploymentThreadName.Length > 0)
+                                            {
+                                                <b><span>@release.LastDeploymentThreadName</span></b><br/>
+                                                <span>@release.LastDeploymentDate.ToLongDateString()</span>
+                                            }
+                                        break;
+                                        }
+                                }
+                            </td>
+
+                            <td style="width:30%" class="hidden-xs">
+                                @if ((release.Status == ReleaseStatus.Deploying) && (release.NextDeploymentThreadName.Length > 0))
+                                {
+                                    <b><span>@release.NextDeploymentThreadName</span></b><br/>
+                                    <span>@release.NextDeploymentDate.ToLongDateString()</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr class="rgRow"><td colspan="5" style="text-align:center">No releases found for this product.</td></tr>
+                }
+            </table>
+        </div>
+    </div>
+    <div>
+        @if (Model.ManagementRights == PermissionRights.Full)
+        {
+            <input type="button" class="normalButton" value="Create Release" onclick="_softwareUpdates.release.createRelease(@Model.ProductId);" />
+            if (Model.Releases.Count > 0)
+            {
+                <input type="button" class="normalButton" value="Copy Release" onclick="_softwareUpdates.release.showCopyRelease();return false;" />
+            }
+        }
+    </div>
+
+}
+else
+{
+    <div class="RadGrid RadGrid_NEXTEP"><table style="width:100%; height:100%"><tr class="rgRow su-grid-row"><td style="text-align:center;vertical-align:top">Please select a product to see the available releases</td></tr></table></div>
+}
+
+<!-- copy release popup -->
+<input type="hidden" id="nextWednesday" value="@Model.NextWednesday.ToString("yyyy-MM-dd")" />
+<div id="popupCopyRelease" class="modal" tabindex="-1" data-backdrop="static" role="dialog">
+    <div id="copy-release-container" class="modal-dialog model" role="document">
+        <div class="modal-content">
+            <form id="frmCopyRelease" class="editorContainer">
+                <div class="modal-header">
+                    <div class="editorTitle">
+                        <span class="editorTitleText">Copy Release</span>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="row su-form-row" data-bind="visible: errorMessage().length > 0">
+                        <div class="alert alert-danger" role="alert"><span data-bind="text: errorMessage"></span></div>
+                    </div>
+                    <div class="row su-form-row">
+                        <label class="labelText">Release Version</label>
+                    </div>
+                    <div class="row su-form-row">
+                        <input type="text" id="txtVersion" name="txtVersion" required class="form-control" data-bind="value: version" />
+                    </div>
+                    <div class="row su-form-row">
+                        <label for="txtVersion" class="labelText Red"></label>
+                    </div>
+                    <div class="row su-form-row">
+                        <label class="labelText">Start Date</label>
+                    </div>
+                    <div class="row su-form-row">
+                        @Html.TextBoxFor(model => model.NextWednesday, "{0:yyyy-MM-dd}",
+                              new { @class = "form-control dataText", type = "date", data_bind = "value: startDate" })
+                    </div>
+                    <div class="row su-form-row">
+                        <label class="labelText Red" data-bind="text: invalidDateMessage"></label>
+                    </div>  
+                    <div class="row su-form-row">
+                        <label class="labelText">Previous Release</label>
+                    </div>
+                    <div class="row su-form-row">
+                        <select id="ddRelease" name="ddRelease" class="selectpicker form-control" required>
+                            @foreach (Release release in Model.Releases)
+                            {
+                                <option value="@release.ReleaseId">@release.Version</option>
+                            }
+                        </select>
+                    </div>                  
+                </div>
+                <div class="modal-footer">
+                    <button id="btnSave" type="button" class="normalButton" onclick="_softwareUpdates.release.saveCopy();">Save</button>
+                    <button id="btnCancel" type="button" class="normalButton" onclick="_softwareUpdates.release.cancelCopy();">Cancel</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<script>
+    $(document).ready(function () {
+        _softwareUpdates.release.loadCopyPopup();
+    });
+</script>

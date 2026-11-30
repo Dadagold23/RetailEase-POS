@@ -1,0 +1,20 @@
+﻿@using System.Web.UI.WebControls
+@using NEXTEP.Gateway.Areas.DashBoard.Models
+@model DeviceControlViewModel
+
+
+<!-- Modal -->
+<div id="deviceControlModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <div class="modal-content" style="width: 600px">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                <h4 class="modal-title"><strong>@Model.GetTitle()</strong></h4>
+            </div>
+            <div class="modal-body">
+                <div class="iframespinner">@Html.Raw(@Model.IframeUrl)</div>
+                <div class="iframespinner"></div>
+            </div>
+         </div>
+     </div>
+</div>

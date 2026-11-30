@@ -1,0 +1,92 @@
+ <%@ Register TagPrefix="telerik" Namespace="Telerik.Web.UI" Assembly="Telerik.Web.UI" %>
+ <%--
+Default skin template. The following skins are provided as examples only.
+
+1. Named control skin. The SkinId should be uniquely defined because
+   duplicate SkinId's per control type are not allowed in the same theme.
+
+<asp:GridView runat="server" SkinId="gridviewSkin" BackColor="White" >
+   <AlternatingRowStyle BackColor="Blue" />
+</asp:GridView>
+
+2. Default skin. The SkinId is not defined. Only one default 
+   control skin per control type is allowed in the same theme.
+
+<asp:Image runat="server" ImageUrl="~/images/image1.jpg" />
+--%>
+
+ 
+
+ <%-- controls on the master page --%>
+
+<asp:LinkButton SkinId="header" runat="server" CssClass="headerText headerTextColor " />
+<asp:TextBox SkinId="header" runat="server" CssClass="headerText headerTextColor " />
+<asp:HyperLink SkinId="header" runat="server" CssClass="headerText headerTextColor " />
+<asp:Label SkinId="header" runat="server" CssClass="headerText headerTextColor " />
+
+<asp:HyperLink SkinId="menu" runat="server" CssClass="headerText " />
+
+<telerik:RadSliderItem runat="server" ForeColor="#2E486D" />
+<telerik:RadSlider runat="server" ForeColor="#2E486D" />
+
+<asp:LinkButton runat="server" CssClass="linkButton " />
+ 
+
+<asp:Button runat="server" CssClass="normalButton " />
+
+
+<asp:FileUpload runat="server"  Font-Size="8pt" ForeColor="#284775" BorderColor="#CCCCCC" BorderStyle="Solid" BorderWidth="1px"  
+            BackColor="#FFFBFF" />
+
+<asp:DropDownList runat="Server"  Font-Size="9pt" Font-Color="#000000" Font-Names="'Roboto', Arial, Sans-Serif" /> 
+
+<asp:Button SkinId="tabButtonSkin" runat="server"  Font-Size="8pt" ForeColor="#404040" 
+            BorderColor="#000000" BorderStyle="Solid" BorderWidth="1px"  BackColor="#EDEDED" />
+<asp:LinkButton SkinId="tabButtonSkinLink" runat="server"  Font-Size="8pt" ForeColor="#404040" 
+            BorderColor="#000000" BorderStyle="Solid" BorderWidth="1px"  BackColor="#EDEDED" />
+    
+    <asp:Button SkinId="tabButtonSkinDark" runat="server"  Font-Size="8pt" ForeColor="#FFFFFF" 
+            BorderColor="#000000" BorderStyle="Solid" BorderWidth="1px"  BackColor="DarkGray"    />
+  
+<asp:GridView runat="server" AllowPaging="True" AutoGenerateColumns="False" CellPadding="2" 
+ Font-Overline="False" Font-Size="9pt" CssClass="gridStyle"
+ BorderStyle="Solid" BorderColor="#d7d7d7" BorderWidth="3px" 
+ GridLines="Horizontal" >
+    <FooterStyle CssClass="gridHeader" Height="18px" />
+    <RowStyle CssClass="gridRowStyle"  />
+    <HeaderStyle CssClass="gridHeader"/>
+    <AlternatingRowStyle CssClass="gridRowStyleAlt"  />
+    <PagerStyle  CssClass="gridHeader" />
+    <SortedAscendingHeaderStyle CssClass="gridHeader" />
+    <SortedDescendingHeaderStyle CssClass="gridHeader" />
+    <EmptyDataRowStyle CssClass="gridHeader" ForeColor="White" HorizontalAlign="Center" Height="18px" />  
+</asp:GridView>
+
+<asp:GridView SkinId="gridHeaderOnly" runat="server" AllowPaging="True" AutoGenerateColumns="False" 
+             Font-Overline="False" Font-Size="9pt" ForeColor="#333333" 
+              BorderStyle="None" >
+</asp:GridView>
+
+ <asp:Menu runat="server" CssClass="masterMenu"  DynamicHorizontalOffset="2"
+        StaticSubMenuIndent="10px" 
+        MaximumDynamicDisplayLevels="0"  >
+    <StaticMenuStyle CssClass="masterMenuStyle" />
+    <StaticMenuItemStyle CssClass="masterMenuItemStyle"  />
+    <StaticSelectedStyle CssClass="masterMenuSelectedStyle"/>
+    <StaticHoverStyle CssClass="masterMenuHoverStyle" />
+</asp:Menu>
+
+ <telerik:RadGrid runat="server" AutoGenerateColumns="false" GridLines="Horizontal" Skin="NEXTEP" EnableEmbeddedSkins="false" 
+  BorderStyle="Solid" BorderColor="#d7d7d7" BorderWidth="3px" 
+   PagerStyle-FirstPageImageUrl="~/Images/doublebackarrow.png"
+                                    PagerStyle-LastPageImageUrl="~/Images/doublenextarrow.png"
+                                    PagerStyle-NextPageImageUrl="~/Images/nextarrow.png"
+                                    PagerStyle-PrevPageImageUrl="~/Images/backarrow.png"
+                                    >
+</telerik:RadGrid>
+
+<telerik:RadWindowManager runat="server" EnableShadow="true" IconUrl="~/favicon.ico"
+            Font-Names="'Roboto', Arial, Sans-Serif" BackColor="#E9E9E9" >
+    </telerik:RadWindowManager>
+
+

@@ -1,0 +1,178 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="author" content="Brett Duncan | Marketing | NEXTEP SYSTEMS" />
+    <meta name="viewport" content="width=device-width initial-scale=1.0 maximum-scale=1.0 user-scalable=yes" />
+
+    <title>Media User Guide</title>
+
+    <link type="text/css" rel="stylesheet" href="css/mynextep-user-manual.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/jquery.mmenu.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/addons/jquery.mmenu.dragopen.css" />
+
+    <script type="text/javascript" src="src/js/hammer.min.js"></script>
+
+    <script type="text/javascript" src="src/js/jquery.1.11.min.js"></script>
+    <script type="text/javascript" src="src/js/jquery.mmenu.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.dragopen.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.fixedelements.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            var $menu = $('nav#menu'),
+                $html = $('html, body');
+
+            $menu.mmenu({
+                dragOpen: true
+            });
+
+            $menu.find('li > a').on(
+                'click',
+                function (e) {
+                    var href = $(this).attr('href');
+
+                    //	if the clicked link is linked to an anchor, scroll the page to that anchor
+                    if (href.slice(0, 1) == '#') {
+                        $menu.one(
+                            'closed.mm',
+                            function () {
+                                setTimeout(
+                                    function () {
+                                        $html.animate({
+                                            scrollTop: $(href).offset().top
+                                        });
+                                    }, 10
+                                );
+                            }
+                        );
+                    }
+                }
+            );
+        });
+    </script>
+    <!-- This kills copy text features on the web page -->
+    <script type="text/JavaScript">
+        function killCopy(e) {
+            return false
+        }
+        function reEnable() {
+            return true
+        }
+        document.onselectstart = new Function("return false")
+        if (window.sidebar) {
+            document.onmousedown = killCopy
+            document.onclick = reEnable
+        }
+    </script>
+
+    <!-- This disables right-clicking to access select-all and copy features -->
+    <script type="text/JavaScript">
+        var message = "NoRightClicking";
+        function defeatIE() { if (document.all) { (message); return false; } }
+        function defeatNS(e) {
+            if
+                (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers) { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = defeatNS; }
+        else { document.onmouseup = defeatNS; document.oncontextmenu = defeatIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+</head>
+    <body>
+        <div id="page">
+            <div class="header FixedTop">
+                <a href="#menu"></a>
+                Media
+            </div>
+
+
+            <div class="mainTextWrapper">
+                <h1>Media</h1>
+
+                <p>Media is where all artwork is located for menu boards, kiosk menus, POS menus, and item images. From here, artwork can be uploaded, deleted, and filed for use in the system.</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myMedia-1.jpg" /><span  id="first"><img class="big" src="images/myMedia-1.jpg"  /></span></li>
+                </ul>
+                
+                <p>When accessing your artwork, the Theme drop-down should be defaulted to the theme for your revenue center. If your revenue center uses multiple themes, there may be more than one option in this drop-down. Additionally, the Type drop-down is used to further sort your media by categorizing it as a sound, video, image, ad, etc.</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myMedia-2.jpg" /><span  id="first"><img class="big" src="images/myMedia-2.jpg"  /></span></li>
+                </ul>
+
+                <p>To upload media, set the Theme and Type drop-down to the desired settings and click Add Media at the bottom left. You will see the following:</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myMedia-3.jpg" /><span  id="first"><img class="big" src="images/myMedia-3.jpg"  /></span></li>
+                </ul>
+                
+                <p>To select the file you wish to upload, simply click anywhere in text box to the left of the Select button. This will bring up the Windows’ file selection box, allowing you to browse to the file you wish to upload. Browse to the file you wish to upload and click “Open”. You may select more than one file. Once you have selected the file(s) and clicked “Open”, you will see the files being uploaded.</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myMedia-4.jpg" /><span  id="first"><img class="big" src="images/myMedia-4.jpg"  /></span></li>
+                </ul>
+                
+                <p>If you have more media to upload, click the test box again and repeat the process. Once you are done uploading images, click “OK”. The upload will complete and you will be taken back to the Media page.</p>
+
+            </div>
+
+            <div class="footer FixedBottom">
+                Copyright &copy; 2014-2022 <span style="color: #f3a147;">NEXTEP SYSTEMS</span> | Need Support? Call <a href="tel:+1800229933" style="color: #f3a147; text-decoration: none;">866.654.4646</a>
+            </div>
+            <nav id="menu">
+                <ul>
+                    <li><a href="introduction.html">Introduction</a></li>
+                    <li><a href="myDashboard.html">Dashboard</a></li>
+                    <li><a href="myEmployees.html">Employees</a></li>
+                    <li><a href="myInventory.html">Inventory</a></li>
+                    <li><a href="myLocations.html">RevenueCenters</a></li>
+                    <li><a href="myMedia.html">Media</a></li>
+                    <li><a href="myMenus_Items.html">Menus: Items</a></li>
+                    <li><a href="myMenus_POS-Menus.html">Menus: POS Menus</a></li>
+                    <li><a href="myMenus_Kiosks-Online.html">Menus: Kiosk &amp; Online Ordering Menus</a></li>
+                    <li><a href="myMenus_Menu-Boards.html">Menus: Menu Boards</a></li>
+                    <li><a href="myMenus_DMDs.html">Menus: DMDs</a></li>
+                    <li><a href="myMenus_Day-Parts.html">Menus: Day Parts</a></li>
+                    <li><a href="myMenus_Save-Publish.html">Menus: Save &amp; Publish</a></li>
+                    <li><a href="myMenus_Previewing.html">Menus: Previewing</a></li>
+                    <li><a href="myOrderHistory.html">OrderHistory</a></li>
+                    <li><a href="myReports.html">Reports</a></li>
+                    <li><a href="mySupplies.html">Supplies</a></li>
+                    <li><a href="myResources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

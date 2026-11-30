@@ -1,0 +1,334 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="author" content="Brett Duncan | Marketing | NEXTEP SYSTEMS" />
+    <meta name="viewport" content="width=device-width initial-scale=1.0 maximum-scale=1.0 user-scalable=yes" />
+
+    <title>Inventory User Guide</title>
+
+    <link type="text/css" rel="stylesheet" href="css/mynextep-user-manual.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/jquery.mmenu.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/addons/jquery.mmenu.dragopen.css" />
+
+    <script type="text/javascript" src="src/js/hammer.min.js"></script>
+
+    <script type="text/javascript" src="src/js/jquery.1.11.min.js"></script>
+    <script type="text/javascript" src="src/js/jquery.mmenu.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.dragopen.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.fixedelements.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            var $menu = $('nav#menu'),
+                $html = $('html, body');
+
+            $menu.mmenu({
+                dragOpen: true
+            });
+
+            $menu.find('li > a').on(
+                'click',
+                function (e) {
+                    var href = $(this).attr('href');
+
+                    //	if the clicked link is linked to an anchor, scroll the page to that anchor
+                    if (href.slice(0, 1) == '#') {
+                        $menu.one(
+                            'closed.mm',
+                            function () {
+                                setTimeout(
+                                    function () {
+                                        $html.animate({
+                                            scrollTop: $(href).offset().top
+                                        });
+                                    }, 10
+                                );
+                            }
+                        );
+                    }
+                }
+            );
+        });
+    </script>
+    <!-- This kills copy text features on the web page -->
+    <script type="text/JavaScript">
+        function killCopy(e) {
+            return false
+        }
+        function reEnable() {
+            return true
+        }
+        document.onselectstart = new Function("return false")
+        if (window.sidebar) {
+            document.onmousedown = killCopy
+            document.onclick = reEnable
+        }
+    </script>
+
+    <!-- This disables right-clicking to access select-all and copy features -->
+    <script type="text/JavaScript">
+        var message = "NoRightClicking";
+        function defeatIE() { if (document.all) { (message); return false; } }
+        function defeatNS(e) {
+            if
+                (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers) { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = defeatNS; }
+        else { document.onmouseup = defeatNS; document.oncontextmenu = defeatIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+</head>
+    <body>
+        <div id="page">
+            <div class="header FixedTop">
+                <a href="#menu"></a>
+                Inventory
+            </div>
+            <div class="subNav_wrapper">
+                <div class="subNav_menu">
+                    <ul>
+                        <li><a href="#section1">Inventory Classes</a></li>
+                        <li><a href="#section2">Receive Inventory</a></li>
+                        <li><a href="#section3">Reconcile Inventory</a></li>
+                        <li><a href="#section4">Edit Inventory</a></li>
+                        <li><a href="#section5">Inventory Exception</a></li>
+                        <li><a href="#section6">Order Inventory</a></li>
+                        <li><a href="#section7">Purchase Orders</a></li>
+                        <li><a href="#section8">COGS - Cost of Goods Sold</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mainTextWrapper">
+                <!-- Anchor Link -->
+                <h1>Inventory</h1>
+
+                <p>The initial setup for inventory can be somewhat involved, however maintenance after the fact is relatively simple and straightforward. </p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myInventory-1.jpg" /><span><img class="big" src="images/myInventory-1.jpg"  /></span></li>
+                </ul>
+
+                <h2><a class="anchor" name="section1">Inventory Classes</a></h2>
+
+                <p>An inventory class is anything that is being purchased to sell. To create an Inventory Class, click on Inventory Class, and then Add Inventory Class.</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myInventory-2.jpg" /><span><img class="big" src="images/myInventory-2.jpg"  /></span></li>
+                </ul>
+
+                <p><b>ID/Barcode</b> – This can be an arbitrary value, best practice would be to use identifying information that may be supplied by the vendor that the item is ordered from.</p>
+
+                <p><b>Name</b> – The name of the item, or group of items for which the inventory is being tracked. For instance, if an item is being sold in different sizes, you may create one Inventory Class and have multiple items assigned to it that may use different quantities of the item when sold. You may also use this to track items that are components of a larger item that use the same unit of usage. For instance, a group of salad ingredients could all be assigned to the same inventory class, provided they are all sold by the ounce.</p>
+
+                <p><b>Receive Unit</b> – The unit of measurement that the item is received in. For example, to go cups may be received as a “box” of cups.</p>
+
+                <p><b>Sub Unit</b> – Sub Units may not necessarily be used. However, our “box” of to go cups may have four packs of 50 cups. A “pack” would be a Sub Unit of “box”. </p>
+
+                <p><b>Use Unit</b> – The actual unit in which the item is sold. The Use Unit in our cup example would be “cup”.</p>
+
+                <p>Another example of units would be a unit that may be purchased by the ounce. For instance, ice cream may be sold by the case, which may contain four, one-gallon size containers of ice cream which may be sold by the ounce. In that instance, the Receive Unit would be “case”, the Sub Unit would be “gallon” and the Use Unit would be “ounce”.</p>
+
+                <p><b>Shrinkage Factor</b> – Many items have shrinkage when they are sold, for instance fruits and vegetables are often purchased by the pound, but parts may be discarded (apple cores, carrot tops, corn husks, etc.). These discarded parts represent a percentage of the whole which is lost when the item is used. The shrinkage factor is that percentage, which helps to sharpen the figures to arrive at the total cost of goods sold.</p>
+
+                <p><b>Active</b> – The Inventory Class is actively being used, this box is almost always checked, but may be unchecked if there are seasonal items that are not currently in stock or actively being ordered. </p>
+
+                <p><b>Revenue Center Inventory Settings</b> – The bottom half of the Inventory Class properties is used when there are multiple physical revenue centers that may use or purchase goods using a different unit of measurement. For instance one store may order a box of 50 packs of cups at a time, whereas another revenue center might order a smaller box of 25 packs of cups at a time. These settings are for the revenue center selected and are specific to that revenue center only.</p>
+
+                <p><b>Override Units</b> – An indicator to show that this revenue center uses a different unit of measurement for this item. When checked, boxes will appear to enter the different units of measurement.</p>
+
+                <p><b>Order Threshold</b> – The reorder level for this item. There is a report that can be run to let you know what items are past the order threshold.</p>
+
+                <p><b>Area</b> – The area of the restaurant where this item is stored. It is possible for the same item to be stored in multiple areas of a restaurant. The system will automatically add quantities stored in multiple revenue centers together when reconciling inventory.</p>
+
+                <p>Once an inventory Class is created, it can then be associated to any item or modifier through the inventory tab, in the item or modifier’s properties (found in Menus > items). This will be handled differently on an item vs. a modifier. An item may use a few different modifiers in its creation. For instance, a salad might include lettuce, cheese, dressing, etc. This will have to be input to the item properties using the Recipe tab. That way when the item is sold, it will pull the appropriate ingredients out of inventory and correctly calculate the Cost of Goods Sold. Example below:</p>
+
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myInventory-3.jpg" /><span><img class="big" src="images/myInventory-3.jpg"  /></span></li>
+                </ul>
+
+                <p>A modifier may be handled differently, a modifier may include other ingredients as well (as in the example above), or it may just need to have a use quantity input if it is not composed of other items. Example:</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myInventory-4.jpg" /><span><img class="big" src="images/myInventory-4.jpg"  /></span></li>
+                </ul>
+
+                <p><b>Inventory Class</b> – Select the Inventory Class previously created for the item.</p>
+
+                <p><b>Use Quantity</b> – The lowest amount of the product that is used in the creation of a given item. For instance, tomatoes may have a Use Unit of one slice, but then may use three units (slices) in the creation of a sandwich when listed in the recipe for that sandwich.</p>
+
+<!-- END SECTION ONE: Inventory Classes =======================--------------------- -->    
+
+<!-- BEGIN SECTION TWO: Receive Inventory =======================--------------------- -->                 
+                <h2><a class="anchor" name="section2">Receive Inventory</a></h2>
+                
+                <p>To receive inventory into the system, click on Inventory > Receive Inventory. You will see a screen similar to the one below:</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myInventory-5.jpg" /><span><img class="big" src="images/myInventory-5.jpg"  /></span></li>
+                </ul>
+
+                <p>On this screen, you can enter the invoice number (provided by the vendor), and the amount of sales tax that you were charged for that invoice. You then have the option to link what you are receiving to a Purchase Order. If you previously created a Purchase Order using the system, you may check the box labeled “Link to Purchase Order”. You will then have access to a drop-down where you can select the Purchase Order that you previously created. Once you select that Purchase Order, it will populate the receive window with all of the items that were in that purchase order, labeled with the quantities ordered. You can then edit the quantities and items (if you didn’t receive everything you ordered) as per the example below:</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myInventory-6.jpg" /><span><img class="big" src="images/myInventory-6.jpg"  /></span></li>
+                </ul>
+
+                <p>If you are not linking to a Purchase Order, you must then select the items you are receiving from the Inventory Class drop-down at the bottom, setting the quantity and price for each item you are receiving.</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myInventory-7.jpg" /><span><img class="big" src="images/myInventory-7.jpg"  /></span></li>
+                </ul>
+
+                <p>Once you have entered all of the items you are receiving, Click OK.</p>
+
+<!-- END SECTION TWO: Receive Inventory =======================--------------------- -->    
+
+<!-- BEGIN SECTION THREE: Reconcile Inventory =================--------------------- -->                 
+                <h2><a class="anchor" name="section3">Reconcile Inventory</a></h2>
+                
+                <p>Inventory reconciliation is typically done on high value and/or high use items on a nightly basis, and then a full inventory may be done weekly (best practice). However, you may set your own schedule for taking inventory. To reconcile inventory, click on Inventory > Reconcile Inventory. </p>                
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myInventory-8.jpg" /><span><img class="big" src="images/myInventory-8.jpg"  /></span></li>
+                </ul>
+
+                <p>Note that for certain items there may be three different numbers to enter for reconciling inventory. This is a result of having a Receive Unit, a Sub Unit, and a Use Unit set for that Inventory Class. This is a way to get a more accurate picture of what you actually have in stock. Once you have entered the values that you are reconciling, click on “Next”. You will be taken to a confirmation screen where you may save the values into inventory. When the reconciliation is saved, you will be able to view any variances in Reports.</p>
+
+<!-- END SECTION THREE: Reconcile Inventory =============--------------------- -->    
+
+<!-- BEGIN SECTION FOUR: Edit Inventory =================--------------------- -->                 
+                <h2><a class="anchor" name="section4">Edit Inventory</a></h2>
+                
+                <p>If a mistake is made while receiving inventory, you can edit the entry. For instance, an invoice may be entered in twice, or an invoice may be entered for the wrong revenue center (when you have control over multiple revenue centers). You may edit the numbers entered, or zero them out within 24 hours. When you click on Inventory > Edit Inventory, you are taken to the following screen:</p>                
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myInventory-9.jpg" /><span><img class="big" src="images/myInventory-9.jpg"  /></span></li>
+                </ul>
+
+                <p>On this screen, you are presented with a list of invoices for inventory recently received. Mostly this is for informational purposes only, however any invoices received in the last 24 hours may be edited.</p>
+
+<!-- END SECTION FOUR: Edit Inventory ===================--------------------- -->    
+
+<!-- BEGIN SECTION FIVE: Inventory Exception ============--------------------- -->                 
+                <h2><a class="anchor" name="section5">Inventory Exception</a></h2>
+                
+                <p>An inventory exception is a way to deduct product from inventory that was not used. It may have been spilled, spoiled, or has become otherwise unusable.</p>                
+                <p>To enter an inventory exception, click on Inventory > Inventory Exception. You will see the screen above. Select the inventory class, reason and amount, and click “OK”. The inventory will be updated accordingly.</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myInventory-10.jpg" /><span><img class="big" src="images/myInventory-10.jpg"  /></span></li>
+                </ul>
+                
+<!-- END SECTION FIVE: Inventory Exception ==============--------------------- -->    
+
+<!-- BEGIN SECTION SIX: Order Inventory =================--------------------- -->                 
+                <h2><a class="anchor" name="section6">Order Inventory</a></h2>
+                
+                <p>The NEXTEP system has the ability to generate purchase orders for vendors that have been input through Vendors. To accomplish this, click on Inventory > Order Inventory. You will be presented with a blank form:</p>  
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myInventory-11.jpg" /><span><img class="big" src="images/myInventory-11.jpg"  /></span></li>
+                </ul> 
+                
+                <p>From here you would select the inventory class, vendor, quantity and unit cost of the item you are ordering, and click “Add”. You may order as many different items as needed, even from different vendors. When you have entered in all of the items that are needed, click on “Generate Purchase Orders”. A purchase order will be generated for each vendor containing all of the items for that vendor that you are ordering. These purchase orders can be printed from the Purchase Orders section.</p>
+                
+<!-- END SECTION SIX: Order Inventory ==================--------------------- -->    
+
+<!-- BEGIN SECTION SEVEN: Purchase Orders ==============--------------------- -->                 
+                <h2><a class="anchor" name="section7">Purchase Orders</a></h2>
+                
+                <p>The NEXTEP system has the ability to generate purchase orders for vendors that have been input through Vendors. To accomplish this, click on Inventory > Order Inventory. You will be presented with a blank form:</p>  
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myInventory-12.jpg" /><span><img class="big" src="images/myInventory-12.jpg"  /></span></li>
+                </ul>     
+                
+<!-- END SECTION SEVEN: Purchase Orders ================--------------------- -->    
+
+<!-- BEGIN SECTION EIGHT: COGS - Cost of Goods Sold ====--------------------- -->                 
+                <h2><a class="anchor" name="section8">COGS - Cost of Goods Sold</a></h2>
+                
+                <p>The NEXTEP system calculates your COGS using the First In – First Out methodology, meaning that The oldest product purchased (at the price it was purchased) will first be used to calculate COGS as items are purchased. These figures will also be used to calculate margins.</p>  
+                
+                <p>The following is an example of how COGS is calculated:</p>   
+                
+                <p>Let’s say that bacon was ordered on 12/1 for $16/Case, and then again on 12/8, but at that time the price had gone up to $20/Case. Assuming there are 4 packs to a case, and 16 slices to a pack, then the cost per slice would have been $0.25 on 12/1, and $0.32 on 12/8.</p>
+                
+                <p>Then we’ll say that Order 1 was using up just about the last of the bacon from the 12/1 order – 3 slices at $0.25 per slice. The cost of goods sold for the bacon on that order would be $0.75.</p>
+                
+                <p>On order 2, let’s say we only had one slice of bacon left from the 12/1 order. We need 3 for each sandwich, so we’re going to use the last slice from the 12/1 order, and 2 slices from the 12/8 order for the BLT. So for the BLT on order 2, the cost would be 1 slice at $0.25 and 2 slices at $0.32, for a total COGS for the bacon of $0.89.</p>
+                
+                <p>The Club on order 2 would use bacon from the 12/8 order, 3 slices at $0.32 per slice. This would give the club a COGS for the bacon of $0.96. </p>
+                
+                <p>So what we end up with is 3 sandwiches, each using the same amount of bacon with 3 different COGS. This example is nothing you will have to calculate on your own, it is merely an illustration of the work that the NEXTEP system is doing behind the scenes to calculate your COGS.</p>
+                
+                <!-- Might need to modify this image so that it is static (large) -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/cogs-table.jpg" /><span><img class="big" src="images/cogs-table.jpg"  /></span></li>
+                </ul> 
+                
+                
+<!-- END CONTENT AREA ===================================---------------------- -->               
+            </div>
+
+            <div class="footer FixedBottom">
+                Copyright &copy; 2014-2022 <span style="color: #f3a147;">NEXTEP SYSTEMS</span> | Need Support? Call <a href="tel:+1800229933" style="color: #f3a147; text-decoration: none;">866.654.4646</a>
+            </div>
+            <nav id="menu">
+                <ul>
+                    <li><a href="introduction.html">Introduction</a></li>
+                    <li><a href="myDashboard.html">Dashboard</a></li>
+                    <li><a href="myEmployees.html">Employees</a></li>
+                    <li><a href="myInventory.html">Inventory</a></li>
+                    <li><a href="myLocations.html">RevenueCenters</a></li>
+                    <li><a href="myMedia.html">Media</a></li>
+                    <li><a href="myMenus_Items.html">Menus: Items</a></li>
+                    <li><a href="myMenus_POS-Menus.html">Menus: POS Menus</a></li>
+                    <li><a href="myMenus_Kiosks-Online.html">Menus: Kiosk &amp; Online Ordering Menus</a></li>
+                    <li><a href="myMenus_Menu-Boards.html">Menus: Menu Boards</a></li>
+                    <li><a href="myMenus_DMDs.html">Menus: DMDs</a></li>
+                    <li><a href="myMenus_Day-Parts.html">Menus: Day Parts</a></li>
+                    <li><a href="myMenus_Save-Publish.html">Menus: Save &amp; Publish</a></li>
+                    <li><a href="myMenus_Previewing.html">Menus: Previewing</a></li>
+                    <li><a href="myOrderHistory.html">OrderHistory</a></li>
+                    <li><a href="myReports.html">Reports</a></li>
+                    <li><a href="mySupplies.html">Supplies</a></li>
+                    <li><a href="myResources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

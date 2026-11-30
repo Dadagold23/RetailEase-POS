@@ -1,0 +1,9 @@
+﻿<flash_project name="ElementITFlashMultipleFilesUploader1.7" version="1">
+    <project_file path="./UploadQueue.as" filetype="as" />
+    <project_file path="./uploadDownload.as" filetype="as" />
+    <project_file path="./uploadDownload.fla" filetype="fla" profile="" def_file="true" />
+    <project_file path="./ElementITButtonSkin.as" filetype="as" />
+    <project_file path="./ExpressInstall.as" filetype="as" />
+    <project_file path="./com/oinam/controls/PhotoPane.as" filetype="as" />
+    <project_file path="./DateTimeFormatter.as" filetype="as" />
+</flash_project>

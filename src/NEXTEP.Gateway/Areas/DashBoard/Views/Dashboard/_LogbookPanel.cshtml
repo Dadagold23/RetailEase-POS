@@ -1,0 +1,40 @@
+﻿@using NEXTEP.Gateway.Areas.DashBoard.Models
+@model LogbookViewModels
+
+<div id="panelSettingIds">
+    @foreach (string settingId in Model.SettingsIds)
+    {
+        @Html.HiddenFor(m => settingId)
+    }
+</div>
+    <div class="media" id="logbookContainer">
+        <div class="media-body">
+            <div class="col-md-5">
+                <div class="beastieSubHeading beastieSubHeadingBold">Message</div>
+            </div>
+            <div class="col-md-3">
+                <div class="beastieSubHeading beastieSubHeadingBold">Name</div>
+                </div>
+            <div class="col-md-4">
+                <div class="beastieSubHeading beastieSubHeadingBold">Date/Time</div>
+            </div>
+
+            @foreach (LogbookViewModel logbook in Model.Logbooks)
+            {
+                <div class="col-md-5">
+                    <div id="logbookNotes" class="overflowText" data-toggle="popover"  data-content="@logbook.LogbookEntryNote">
+                        @Html.DisplayFor(m => logbook.LogbookEntryNote)
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    @Html.DisplayFor(m => logbook.LastName), @Html.DisplayFor(m => logbook.FirstName)
+                </div>
+                <div class="col-md-4">
+                    <p>
+                        <small>@Html.DisplayFor(m => logbook.CreatedDate)</small>
+                    </p>
+                </div>
+
+                }
+        </div>
+    </div>

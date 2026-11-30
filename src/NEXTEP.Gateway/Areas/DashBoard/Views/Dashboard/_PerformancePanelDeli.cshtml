@@ -1,0 +1,79 @@
+﻿@model NEXTEP.Gateway.Areas.DashBoard.Models.PerformancePanelDeliViewModel
+<div class="media">
+    <div class="media-body">
+        <div id="pnlMetrics" class="beastieText">
+            <table id="tblPerformanceMetrics">
+                @if (Model.CounterOrders > 0)
+                {
+                    <tr>
+                        <td class="left">
+                            @Html.LabelFor(model => model.CounterOrders)
+                        </td>
+                        <td class="right">
+                            @Html.DisplayFor(model => model.CounterOrders)
+                        </td>
+                    </tr>
+                }
+                @if (Model.KioskOrders > 0)
+                {
+                    <tr>
+                        <td class="left">
+                            @Html.LabelFor(model => model.KioskOrders)
+                        </td>
+                        <td class="right">
+                            @Html.DisplayFor(model => model.KioskOrders)
+                        </td>
+                    </tr>
+                }
+                @if (Model.OnlineOrders > 0)
+                {
+                    <tr>
+                        <td>
+                            @Html.LabelFor(model => model.OnlineOrders)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => model.OnlineOrders)
+                        </td>
+                    </tr>
+                }
+                <tr>
+                    <td>
+                        @Html.LabelFor(model => model.Transactions)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => model.Transactions)
+                    </td>
+                </tr>
+                <!-- spacer -->
+                <tr>
+                    <td>&nbsp;</td>
+                    <td>&nbsp;</td>
+                </tr>
+                <tr>
+                    <td>
+                        @Html.LabelFor(model => model.KioskOnlineSales)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => model.KioskOnlineSales)
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        @Html.LabelFor(model => model.Upsell)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => model.Upsell)
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        @Html.LabelFor(model => model.OnTimePercentage)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => model.OnTimePercentage)
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</div>

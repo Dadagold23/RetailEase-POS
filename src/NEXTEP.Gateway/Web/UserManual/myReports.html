@@ -1,0 +1,195 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="author" content="Brett Duncan | Marketing | NEXTEP SYSTEMS" />
+    <meta name="viewport" content="width=device-width initial-scale=1.0 maximum-scale=1.0 user-scalable=yes" />
+
+    <title>Reports User Guide</title>
+
+    <link type="text/css" rel="stylesheet" href="css/mynextep-user-manual.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/jquery.mmenu.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/addons/jquery.mmenu.dragopen.css" />
+
+    <script type="text/javascript" src="src/js/hammer.min.js"></script>
+
+    <script type="text/javascript" src="src/js/jquery.1.11.min.js"></script>
+    <script type="text/javascript" src="src/js/jquery.mmenu.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.dragopen.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.fixedelements.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            var $menu = $('nav#menu'),
+                $html = $('html, body');
+
+            $menu.mmenu({
+                dragOpen: true
+            });
+
+            $menu.find('li > a').on(
+                'click',
+                function (e) {
+                    var href = $(this).attr('href');
+
+                    //	if the clicked link is linked to an anchor, scroll the page to that anchor
+                    if (href.slice(0, 1) == '#') {
+                        $menu.one(
+                            'closed.mm',
+                            function () {
+                                setTimeout(
+                                    function () {
+                                        $html.animate({
+                                            scrollTop: $(href).offset().top
+                                        });
+                                    }, 10
+                                );
+                            }
+                        );
+                    }
+                }
+            );
+        });
+    </script>
+    <!-- This kills copy text features on the web page -->
+    <script type="text/JavaScript">
+        function killCopy(e) {
+            return false
+        }
+        function reEnable() {
+            return true
+        }
+        document.onselectstart = new Function("return false")
+        if (window.sidebar) {
+            document.onmousedown = killCopy
+            document.onclick = reEnable
+        }
+    </script>
+
+    <!-- This disables right-clicking to access select-all and copy features -->
+    <script type="text/JavaScript">
+        var message = "NoRightClicking";
+        function defeatIE() { if (document.all) { (message); return false; } }
+        function defeatNS(e) {
+            if
+                (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers) { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = defeatNS; }
+        else { document.onmouseup = defeatNS; document.oncontextmenu = defeatIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+</head>
+    <body>
+        <div id="page">
+            <div class="header FixedTop">
+                <a href="#menu"></a>
+                Reports
+            </div>
+
+            <div class="mainTextWrapper">
+                <h1>Reports</h1>
+
+                <p>The Reports section contains a variety of reports that pull from various pieces data stored in the system. These reports are generic reports that are useful to a wide range of businesses. Reports are grouped by categories, and all reports can be run at-once, or emailed on a schedule. </p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myreports.jpg" /><span  id="first"><img class="big" src="images/myreports.jpg"  /></span></li>
+                </ul>
+
+                <p>It is generally recommended to browse through the reports after a couple of days of live data, and decide which reports you wish to monitor. NEXTEP personnel can also assist in pointing out a report that may contain information you wish to track.</p>
+
+                <p>To run a report, choose a report out of the list and click on it. You may then select a date range of today, yesterday, this week, etc., or you can enter dates manually.</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myreports-2.jpg" /><span  id="first"><img class="big" src="images/myreports-2.jpg"  /></span></li>
+                </ul>
+
+                <p>The next step would be to select the revenue center you wish to run it against, reports can all be run against a single revenue center’s data, or run across multiple revenue centers. Not all reports can be run across multiple revenue centers, due to the nature of the data reported on.</p>
+
+                <p>For at-once reporting, select run once. The report will generally display almost immediately, however if you’re running a report against a month’s worth of data, or across multiple revenue centers, it may take a bit of time for the system to compile the data and display the report.</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myreports-3.jpg" /><span  id="first"><img class="big" src="images/myreports-3.jpg"  /></span></li>
+                </ul>
+                
+                <p>Once a report has been run, you then have the option to save it as a Word document, a PDF file, or an Excel Spreadsheet. Simply click the disc icon at the top of the report and select which file format you wish to save it as.</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myreports-4.jpg" /><span  id="first"><img class="big" src="images/myreports-4.jpg"  /></span></li>
+                </ul>
+
+                <p>You will then get a prompt to open or save the file.</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myreports-5.jpg" /><span  id="first"><img class="big" src="images/myreports-5.jpg"  /></span></li>
+                </ul>
+                
+                <p>To schedule reports to be emailed periodically, browse to the report, select your revenue center and click “Schedule.” This will bring up a window where you can select the Date range and revenue center the report will be run on each time the system runs it and emails it to you.</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myreports-6.jpg" /><span  id="first"><img class="big" src="images/myreports-6.jpg"  /></span></li>
+                </ul>
+
+                <p>Next, give the report a name, such as Weekly Sales Report, etc. You can set the email frequency to daily, weekly, or monthly. Reports can be emailed to multiple recipients simultaneously. Simply enter the email address of all intended recipients into the email field, with the email addresses separated by commas. Then click Schedule Report. Emailed reports are sent as PDF files only.</p>
+
+                <!-- END SECTION ONE: Overview ===========------------- -->    
+
+            </div>
+
+            <div class="footer FixedBottom">
+                Copyright &copy; 2014-2022 <span style="color: #f3a147;">NEXTEP SYSTEMS</span> | Need Support? Call <a href="tel:+1800229933" style="color: #f3a147; text-decoration: none;">866.654.4646</a>
+            </div>
+            <nav id="menu">
+                <ul>
+                    <li><a href="introduction.html">Introduction</a></li>
+                    <li><a href="myDashboard.html">Dashboard</a></li>
+                    <li><a href="myEmployees.html">Employees</a></li>
+                    <li><a href="myInventory.html">Inventory</a></li>
+                    <li><a href="myLocations.html">RevenueCenters</a></li>
+                    <li><a href="myMedia.html">Media</a></li>
+                    <li><a href="myMenus_Items.html">Menus: Items</a></li>
+                    <li><a href="myMenus_POS-Menus.html">Menus: POS Menus</a></li>
+                    <li><a href="myMenus_Kiosks-Online.html">Menus: Kiosk &amp; Online Ordering Menus</a></li>
+                    <li><a href="myMenus_Menu-Boards.html">Menus: Menu Boards</a></li>
+                    <li><a href="myMenus_DMDs.html">Menus: DMDs</a></li>
+                    <li><a href="myMenus_Day-Parts.html">Menus: Day Parts</a></li>
+                    <li><a href="myMenus_Save-Publish.html">Menus: Save &amp; Publish</a></li>
+                    <li><a href="myMenus_Previewing.html">Menus: Previewing</a></li>
+                    <li><a href="myOrderHistory.html">OrderHistory</a></li>
+                    <li><a href="myReports.html">Reports</a></li>
+                    <li><a href="mySupplies.html">Supplies</a></li>
+                    <li><a href="myResources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

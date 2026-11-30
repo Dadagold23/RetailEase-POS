@@ -1,0 +1,94 @@
+﻿@using NEXTEP.Gateway.Areas.DashBoard.Enums
+@using NEXTEP.Gateway.Areas.DashBoard.Models
+@model DashboardViewModel
+<div id="settingsModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 id="modal-settings-title" class="modal-title"></h4>
+            </div>
+            <div class="modal-body">
+                <div class="settings">
+                    <div class="row">
+                        <div class="col-md-3 form-group">
+                            <label for="revenueCenter">Revenue Center</label>
+                        </div>
+                        <div class="col-md-8">
+                            <input type="hidden" name="locationidselected" id="locationidselected"/>
+                            <input type="hidden" name="locationlabelselected" id="locationlabelselected"/>
+                            <input id="search" autocomplete="off"/>
+                            <input class="form-control" type="hidden" id="locationdropdownjson" value="@Model.LocationDropdownJson"/>
+                        </div>
+                    </div>
+                    <form id="settingsForm">
+                        @Html.AntiForgeryToken()
+                        @for (int i = 0; i < Model.CustomSettingsViewModels.SettingsViewModels.Count; i++)
+                        {
+                            if (Model.CustomSettingsViewModels.SettingsViewModels[i].PanelType == PanelTypes.LogbookPanel)
+                            {
+                                <div class="row customSetting @Model.CustomSettingsViewModels.SettingsViewModels[i].PanelType" id="setting-@Model.CustomSettingsViewModels.SettingsViewModels[i].PanelId" style="display: none;">
+                                    <div class="col-md-3 form-group">
+                                        <label>#Messages to select</label>
+                                    </div>
+                                    <div class="form-group col-xs-2">
+                                        @Html.HiddenFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].PanelId)
+                                        @Html.HiddenFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].PanelType)
+                                        @Html.HiddenFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].SettingName)
+                                        @Html.HiddenFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].SettingValue)
+                                        @{ Model.CustomSettingsViewModels.SettingsViewModels[i].LogbookMessagesToDisplay = Model.CustomSettingsViewModels.SettingsViewModels[i].SettingValue; }
+                                        @Html.TextBoxFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].LogbookMessagesToDisplay, new { @class = "col-xs-5", @name = "LogbookMessagesToDisplay" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].LogbookMessagesToDisplay, string.Empty, new { @class = "alert-danger" })
+                                </div>
+                            }
+                            else if (Model.CustomSettingsViewModels.SettingsViewModels[i].PanelType == PanelTypes.TopSellersPanel)
+                            {
+                                <div class="row customSetting @Model.CustomSettingsViewModels.SettingsViewModels[i].PanelType" id="setting-@Model.CustomSettingsViewModels.SettingsViewModels[i].PanelId" style="display: none;">
+                                    <div class="col-md-3 form-group">
+                                        <label>Maximum to list</label>
+                                    </div>
+                                    <div class="form-group col-xs-2">
+                                        @Html.HiddenFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].PanelId)
+                                        @Html.HiddenFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].PanelType)
+                                        @Html.HiddenFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].SettingName)
+                                        @Html.HiddenFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].SettingValue)
+                                        @{ Model.CustomSettingsViewModels.SettingsViewModels[i].TopSellersRowsToDisplay = Model.CustomSettingsViewModels.SettingsViewModels[i].SettingValue; }
+                                        @Html.TextBoxFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].TopSellersRowsToDisplay, new { @class = "col-xs-5", @name = "TopSellersRowsToDisplay" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].TopSellersRowsToDisplay, string.Empty, new { @class = "alert-danger" })
+                                </div>
+                           }
+                           else if (Model.CustomSettingsViewModels.SettingsViewModels[i].PanelType == PanelTypes.SalesByHourPanel)
+                           {
+                                <div class="row customSetting @Model.CustomSettingsViewModels.SettingsViewModels[i].PanelType" id="setting-@Model.CustomSettingsViewModels.SettingsViewModels[i].PanelId" style="display: none;">
+                                    <div class="col-md-3 form-group">
+                                        <label>#Hours to list</label>
+                                </div>
+                                <div class="form-group col-xs-2">
+                                    @Html.HiddenFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].PanelId)
+                                    @Html.HiddenFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].PanelType)
+                                    @Html.HiddenFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].SettingName)
+                                    @Html.HiddenFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].SettingValue)
+                                    @{ Model.CustomSettingsViewModels.SettingsViewModels[i].SalesByHourRowsToDisplay = Model.CustomSettingsViewModels.SettingsViewModels[i].SettingValue; }
+                                    @Html.TextBoxFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].SalesByHourRowsToDisplay, new { @class = "col-xs-5", @name = "SalesByHourRowsToDisplay" })
+                                </div>
+                                @Html.ValidationMessageFor(m => Model.CustomSettingsViewModels.SettingsViewModels[i].SalesByHourRowsToDisplay, string.Empty, new { @class = "alert-danger" })
+                            </div>
+                         }
+                       }
+
+                        <div class="modal-footer">
+                            <button id="SavePanelSettingsButton" class="btn btn-default">Save</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                            <button type="button" id="SetDefaultLocation" class="btn btn-default pull-left" data-dismiss="modal">Default Revenue Center</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

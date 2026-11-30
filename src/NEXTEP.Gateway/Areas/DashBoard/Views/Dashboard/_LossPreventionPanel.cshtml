@@ -1,0 +1,98 @@
+﻿@model NEXTEP.Gateway.Areas.DashBoard.Models.LossPreventionViewModel
+        
+<div class="media">
+    <div class="media-body">
+        <div id="pnlMetrics" class="beastieText">
+            <table id="tblLossPrevention">
+                <tr>
+                    <td class="left">
+                    </td>
+                    <td class="top">
+                        AMOUNT
+                    </td>
+                    <td class="top">
+                        <span>PERCENT<br />OF SALES</span>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="left">
+                        <span>DRAWER SURPLUSES/(SHORTAGES)</span>
+                    </td>
+                    <td class="middle">
+                        @Html.DisplayFor(model => model.DrawerShortAmount)
+                    </td>
+                    <td class="right">
+                        @Html.DisplayFor(model => model.DrawerShortPercent)
+                    </td>
+                </tr>
+                <tr>
+                    <td class="left">
+                        <span>CANCELED ORDERS</span>
+                    </td>
+                    <td class="middle">
+                        @Html.DisplayFor(model => model.CancelledOrdersAmount)
+                    </td>
+                    <td class="right">
+                        @Html.DisplayFor(model => model.CancelledOrdersPercent)
+                    </td>
+                </tr>
+                <tr>
+                    <td class="left">
+                        <span>VOIDED / REFUNDED ORDERS</span>
+                    </td>
+                    <td class="middle">
+                        @Html.DisplayFor(model => model.VoidedOrdersAmount)
+                    </td>
+                    <td class="right">
+                        @Html.DisplayFor(model => model.VoidedOrdersPercent)
+                    </td>
+                </tr>
+                <tr>
+                    <td class="left">
+                        <span>DISCOUNTS</span>
+                    </td>
+                    <td class="middle">
+                        @Html.DisplayFor(model => model.DiscountedOrdersAmount)
+                    </td>
+                    <td class="right">
+                        @Html.DisplayFor(model => model.DiscountedOrdersPercent)
+                    </td>
+                </tr>
+                <tr>
+                    <td class="left">
+                        <span>ABANDONED ORDERS</span>
+                    </td>
+                    <td class="middle">
+                        @Html.DisplayFor(model => model.AbandonedOrderAmount)
+                    </td>
+                    <td class="right">
+                        @Html.DisplayFor(model => model.AbandonedOrderPercent)
+                    </td>
+                </tr>
+                <tr>
+                    <td class="left">
+                        <span>NO SALE COUNT</span>
+                    </td>
+                    <td class="middle">
+                        @Html.DisplayFor(model => model.NoSaleCount)
+                    </td>
+                    <td class="right">
+                        -                        
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="LPDiv">
+            <strong>Information For: </strong>Today, @DateTime.Now.ToShortDateString()
+        </div>
+        <div class="LPDiv">
+            <a class="LossPreventionLink" data-locationid="@Model.LocationId">Run Report</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+    })
+</script>

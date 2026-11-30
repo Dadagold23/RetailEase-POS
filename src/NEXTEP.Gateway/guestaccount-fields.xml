@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<field-map>
+
+  <!-- Optional. valid values: active, locked, archived -->
+  <field source='Status' destination='status' />
+  <field source='STATUS' destination='status' />
+  <field source='status' destination='status' />
+
+  <!-- Optional always -->
+  <field source='Company' destination='company' />
+  <field source='COMPANY' destination='company' />
+  <field source='company' destination='company' />
+
+  <!-- Optional always -->
+  <field source='CompanyEmployeeId' destination='companyemployeeid' />
+  <field source='COMPANYEMPLOYEEID' destination='companyemployeeid' />
+  <field source='companyemployeeid' destination='companyemployeeid' />
+  
+  <!-- Recommended for registered guests, otherwise optional -->
+  <field source='FirstName' destination='firstname' />
+  <field source='FIRSTNAME' destination='firstname' />
+  <field source='firstname' destination='firstname' />
+
+  <!-- Recommended for registered guests, otherwise optional -->
+  <field source='LastName' destination='lastname' />
+  <field source='LASTNAME' destination='lastname' />
+  <field source='lastname' destination='lastname' />
+
+  <!-- Required for Registered Guest imports-->
+  <field source='Email' destination='email' />
+  <field source='EMAIL' destination='email' />
+  <field source='email' destination='email' />
+
+  <!-- Optional always -->
+  <field source='Address' destination='address1' />
+  <field source='ADDRESS' destination='address1' />
+  <field source='address' destination='address1' />
+  
+  <field source='Address1' destination='address1' />
+  <field source='ADDRESS1' destination='address1' />
+  <field source='address1' destination='address1' />
+
+  <!-- Optional always -->
+  <field source='Address2' destination='address2' />
+  <field source='ADDRESS2' destination='address2' />
+  <field source='address2' destination='address2' />
+
+  <!-- Optional always -->
+  <field source='City' destination='city' />
+  <field source='CITY' destination='city' />
+  <field source='city' destination='city' />
+
+  <!-- Optional always -->
+  <field source='State' destination='state' />
+  <field source='STATE' destination='state' />
+  <field source='state' destination='state' />
+
+  <!-- Optional always -->
+  <field source='postalcode' destination='postalcode' />
+  <field source='POSTALCODE' destination='postalcode' />
+  <field source='PostalCode' destination='postalcode' />
+  <field source='zip' destination='postalcode' />
+  <field source='ZIP' destination='postalcode' />
+  <field source='Zip' destination='postalcode' />
+
+  <!-- Optional always. these notes will show on the POS during an account lookup -->
+  <field source='Notes' destination='notes' />
+  <field source='NOTES' destination='notes' />
+  <field source='notes' destination='notes' />
+
+  <!-- Optional always -->
+  <field source='phone' destination='phone' />
+  <field source='PHONE' destination='phone' />
+  <field source='Phone' destination='phone' />
+
+  <!-- Optional for Registered Guests,  if not supplied the email will be the username. not recommended to use-->
+  <field source='UserName' destination='username' />
+  <field source='USERNAME' destination='username' />
+  <field source='username' destination='username' />
+
+  <!-- Optional for Registered Guests, initial password if importing as registered guests-->
+  <field source='Password' destination='password' />
+  <field source='PASSWORD' destination='password' />
+  <field source='password' destination='password' />
+
+  <!-- Optional always -->
+  <field source='Gender' destination='gender' />
+  <field source='GENDER' destination='gender' />
+  <field source='gender' destination='gender' />
+  
+  <!-- Optional always -->
+  <field source='DateOfBirth' destination='dateofbirth' />
+  <field source='DATEOFBIRTH' destination='dateofbirth' />
+  <field source='dateofbirth' destination='dateofbirth' />
+
+  <!-- Required for Chargeable account imports -->
+  <field source='AccountNumber' destination='accountnumber' />
+  <field source='ACCOUNTNUMBER' destination='accountnumber' />
+  <field source='accountnumber' destination='accountnumber' />
+
+  <!-- Optional with Chargeable Accounts, the pin to during pin validation on the POS/Kiosk -->
+  <field source='Pin' destination='pin' />
+  <field source='PIN' destination='pin' />
+  <field source='pin' destination='pin' />
+
+  <!-- Optional with Chargeable Accounts, the expiration date for automatically archiving the account -->
+  <field source='ExpirationDate' destination='expirationdate' />
+  <field source='EXPIRATIONDATE' destination='expirationdate' />
+  <field source='expirationdate' destination='expirationdate' />
+
+  <!-- Optional with Chargeable Accounts, Inclining Only, the override inclining limit for this chargeable account-->
+  <field source='IncliningLimit' destination='usageamount' />
+  <field source='inclininglimit' destination='usageamount' />
+  <field source='INCLININGLIMIT' destination='usageamount' />
+
+  <!-- Optional with Chargeable Accounts, Declining Only - the override max funding amount for this chargeable account-->
+  <field source='DecliningMax' destination='usageamount' />
+  <field source='decliningmax' destination='usageamount' />
+  <field source='DECLININGMAX' destination='usageamount' />
+
+
+  <!-- Optional with Chargeable Accounts, Inclining Only, will credit an inclining balance account the given amount-->
+  <field source='IncliningCredit' destination='incliningcredit' />
+  <field source='incliningcredit' destination='incliningcredit' />
+  <field source='INCLININGCREDIT' destination='incliningcredit' />
+
+  <!-- Optional with Chargeable Accounts, Declining Only - will reset the balance for a declining balance account to the given amount-->
+  <field source='DecliningReset' destination='decliningreset' />
+  <field source='decliningreset' destination='decliningreset' />
+  <field source='DECLININGRESET' destination='decliningreset' />
+
+  <!--Optional with Chargeable Accounts to set Attributes-->
+  <field source='attr1' destination='attr1' />
+  <field source='attrvalue1' destination='attrvalue1' />
+  
+  <field source='attr2' destination='attr2' />
+  <field source='attrvalue2' destination='attrvalue2' />
+  
+  <field source='attr3' destination='attr3' />
+  <field source='attrvalue3' destination='attrvalue3' />
+  
+  <field source='attr4' destination='attr4' />
+  <field source='attrvalue4' destination='attrvalue4' />
+
+  <field source='attr5' destination='attr5' />
+  <field source='attrvalue5' destination='attrvalue5' />
+  
+  <field source='attr6' destination='attr6' />
+  <field source='attrvalue6' destination='attrvalue6' />
+
+  <field source='attr7' destination='attr7' />
+  <field source='attrvalue7' destination='attrvalue7' />
+  
+  <field source='attr8' destination='attr8' />
+  <field source='attrvalue8' destination='attrvalue8' />
+  
+  <field source='attr9' destination='attr9' />
+  <field source='attrvalue9' destination='attrvalue9' />
+  
+  <field source='attr10' destination='attr10' />
+  <field source='attrvalue10' destination='attrvalue10' />
+
+  <field source='AssociatedId' destination='associatedid' />
+  <field source='AssociatedID' destination='associatedid' />
+  <field source='associatedid' destination='associatedid' />
+  <field source='ASSOCIATEDID' destination='associatedid' />
+
+  <field source='AssociatedIdType' destination='associatedidtype' />
+  <field source='AssociatedIDType' destination='associatedidtype' />
+  <field source='associatedidtype' destination='associatedidtype' />
+  <field source='ASSOCIATEDIDTYPE' destination='associatedidtype' />
+
+  <field source='RewardPointsReset' destination='rewardpointsreset' />
+  <field source='rewardpointsreset' destination='rewardpointsreset' />
+  <field source='REWARDPOINTSRESET' destination='rewardpointsreset' />
+
+  <field source='LocalType' destination='localtype' />
+  <field source='localtype' destination='localtype' />
+  <field source='LOCALTYPE' destination='localtype' />
+
+</field-map>

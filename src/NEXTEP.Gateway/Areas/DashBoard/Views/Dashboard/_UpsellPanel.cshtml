@@ -1,0 +1,35 @@
+﻿@model NEXTEP.Gateway.Areas.DashBoard.Models.UpsellPanelViewModel
+
+<div class="media">
+    <div class="media-body text-center">
+        <table><tr>
+            <td class="gauge-extrema"><span>0%</span></td>
+            <td><div id="@Model.PanelDomId" container-type="upsell-container"
+                 data-upsell-percent="@Model.UpsellPercent"
+                 data-upsell-max="@Model.UpsellMax"
+                 data-upsell-amount="@Html.DisplayFor(m => m.Upsell)"
+                 data-upsell-total-sales="@Html.DisplayFor(m => m.Total)"
+                 data-panelid="@Model.PanelId">
+
+
+            </div></td>
+            <td class="gauge-extrema"><span>20%</span></td>
+        </tr></table>
+        
+        <script src="~/Areas/DashBoard/Scripts/UpsellGauge.js"></script>
+
+        <script>
+            $( document ).ready( function ()
+            {
+                var upsellContainer = $( "#@Model.PanelDomId" );
+                var upsellPercent = $( upsellContainer ).attr( "data-upsell-percent" );
+                var upsellMax = $( upsellContainer ).attr( "data-upsell-max" );
+                var upsellAmount = $( upsellContainer ).attr( "data-upsell-amount" );
+                var upsellTotalSales = $( upsellContainer ).attr( "data-upsell-total-sales" );
+
+                PrintUpsellPanel( Number( upsellPercent ), Number( upsellMax ), upsellAmount, upsellTotalSales, upsellContainer );
+            } );
+
+        </script>
+    </div>
+</div>

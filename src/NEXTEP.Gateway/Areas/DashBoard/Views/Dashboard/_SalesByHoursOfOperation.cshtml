@@ -1,0 +1,30 @@
+﻿@using NEXTEP.Gateway.Areas.DashBoard.Models
+@model SalesByHoursOfOperationViewModels
+
+<div class="media" id="SalesByHoursOfOperationContainer">
+    <div class="media-body">
+        <div class="col-md-4 text-left">
+            <div class="beastieSubHeading beastieSubHeadingBold">Hour</div>
+        </div>
+        <div class="col-md-4 text-right">
+            <div class="beastieSubHeading beastieSubHeadingBold">Sales</div>
+        </div>
+        <div class="col-md-4 text-right">
+            <div class="beastieSubHeading beastieSubHeadingBold">Number of Sales</div>
+        </div>
+
+        @foreach (SalesByHoursOfOperationViewModel SalesByHour in Model.SalesByHoursOfOperation)
+        {
+            <div class="col-md-4 text-left overflowText">
+                @Html.DisplayFor(m => SalesByHour.OrderHour)
+            </div>
+            <div class="col-md-4 text-right">
+                @Html.DisplayFor(m => SalesByHour.Sales)
+            </div>
+            <div class="col-md-4 text-right">
+                @Html.DisplayFor(m => SalesByHour.NumberOfSales)
+            </div>
+        }
+    </div>
+
+</div>

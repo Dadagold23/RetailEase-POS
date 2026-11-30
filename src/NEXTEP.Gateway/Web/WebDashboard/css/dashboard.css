@@ -1,0 +1,24 @@
+﻿/* Indicate they can click on the table row, and not just the notification icon. */
+table.dgDevices tr[specialAttentionLocation] td.controlPanel_locationGroup, 
+table.dgDevices tr[specialAttentionDevice] td.controlPanel_location1 {
+    cursor: pointer !important;
+}
+
+/* Make the notification icon smaller, and a bit like an 'asterisk'. */
+.lnkDeviceDialogue, .lnkLocationDialogue {
+    height: 9px;
+    position: relative;
+    top: -5px;
+    display: inline-block;
+}
+
+.lnkLocationDialogue {
+    left: -20px;
+    top: -3px;
+}
+
+/* Hide the icons for special attention for rows that do not need special attention. */
+tr[specialAttentionLocation="false"] [onclick^="ShowLocationDialogue"],
+tr[specialAttentionDevice="false"] [onclick^="ShowLocationDeviceDialogue"] {
+    display: none !important;
+}

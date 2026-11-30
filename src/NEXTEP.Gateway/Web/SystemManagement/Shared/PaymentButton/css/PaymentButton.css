@@ -1,0 +1,97 @@
+﻿/* Tables are used for alignment changes in some spots. */
+table.group td {
+	/* Align buttons and other things in the middle of the cell. */
+	vertical-align: middle;
+}
+table.groupx {    
+
+}
+table.groupx td {
+	vertical-align: top;
+}
+table.groupx td label {
+	width: 46px;
+}
+/* Style the list group the same as a select list. */
+ol.listGroup {
+	width: 250px;
+	list-style-type: none;
+	margin: 0px;
+	padding: 0px;
+	background-color: white;
+	overflow-y: scroll;
+	height: 155px;
+}
+/* Make this list a little taller. */
+#list0 {
+	height: 500px;
+	margin-right: 50px;
+}
+/* Display list items like buttons. */
+ol.listGroup li {
+	display: block;
+	border: 0px solid rgb(204, 204, 204);
+	cursor: pointer;
+	line-height: 1.5em;
+	font-size: 12px;
+	padding-left: 2px;
+	width: 100%;
+	background-color: white;
+	/* Use negative margin to collapse borders (if there are any). */
+	/*margin: -1px 0px 0px -1px;*/
+}
+/* Have highlighted items stand out. */
+ol.listGroup li[data-selected="true"] {
+	/* When an element is highlighted, show it highlighted by changing the color. */
+	background-color: rgb(30,144,255);
+	color: white;
+}
+ol.listGroup li[data-selected="false"] {
+	/* Non selected items don't have the color change. */
+	background-color: white;
+	color: black;
+}
+ol.listGroup li[data-selected="false"]:hover {
+
+}
+/* Show a pointer for the color picker. */
+input#ctl00_cphu_colorPicker {
+	/* This could be changed to a paint brush. */
+	/*cursor: url(paintbrush.cur) 4 12, auto;*/
+	cursor: pointer;
+	display: inline-block;
+}
+/* Show a small rectangle to the right of the button to indicate its color. */
+div.colorswatch {
+	display: inline-block;
+	float: right;
+	height: 12px;
+	width: 12px;
+	margin: 2px;
+	text-align: center;
+}
+
+span.colorswatch {
+	height: 12px;
+	width: 12px;
+	margin: 2px;
+	text-align: center;
+}
+
+.inline {
+	display: inline-block;
+	z-index: 999999;
+}
+
+.modal-footer {
+    text-align: left;
+}
+.moda-footer button {
+    float: left;
+}
+
+.discountlink {
+    padding-top: 0px;
+    padding-bottom: 0px;
+    border: 0px;
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<field-map>
+
+  <!-- Required.-->
+  <field source='Code' destination='code' />
+  <field source='CODE' destination='code' />
+  <field source='code' destination='code' />
+
+  <!-- Optional always -->
+  <field source='Description' destination='description' />
+  <field source='DESCRIPTION' destination='description' />
+  <field source='description' destination='description' />
+
+</field-map>

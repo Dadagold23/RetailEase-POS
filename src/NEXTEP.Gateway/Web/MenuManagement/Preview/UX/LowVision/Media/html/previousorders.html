@@ -1,0 +1,31 @@
+﻿<div class="page-header">
+		<!-- <span id="txtheader"></span> -->
+	</div>
+	<div id="welcome">
+		<div class="previous-orders-welcome" id="txtwelcome">Welcome back <span/>!</div>
+    <div class="previous-orders-instructions" id="txtinstructions"></div>
+	</div>
+<div id="previousorders-form">
+  <div id="orders" class="previous-orders">
+      <!-- the previousorder element will be cloned for each previous order for the customer -->
+      <!-- the previousOrderItem will be cloned for each item on the order -->
+      <div id="previousorder" class="previous-order box">
+          <div class="item-header">
+            <div id="orderdate" class="previous-order-date"></div>
+            <div id="totalPreviousOrder"></div>
+            <div class="previousorder-button"><button id="loadOrder" class="btn btn-large btn-default load-order-btn popup-button" href="javascript:void(0)">Order</button></div>
+          </div>
+          <div id="items">
+            <div id="previousOrderItem" class="previous-order-item">
+              <a id="changeItem" href="javascript:void(0)">
+                <div id="receipttext" class="previous-order-itemtext"></div>
+                <div id="pricetext" class="previous-order-pricetext">0</div>
+                <div id="modtext" class="previous-order-modtext"></div>
+                <button id="addremovebutton" class="previous-order-addremovebutton addItem">REMOVE</button>
+              </a>
+            </div>
+          </div>
+          <div id="previousrepeat" class="previousbtn"></div>			
+      </div>
+    </div>
+</div>

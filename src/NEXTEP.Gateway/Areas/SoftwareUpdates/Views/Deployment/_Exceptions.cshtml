@@ -1,0 +1,34 @@
+﻿@using NEXTEP.Common.Enumerations
+@using NEXTEP.Gateway.Areas.SoftwareUpdates.Models;
+@using NEXTEP.Gateway.Common.API.SoftwareUpdates
+@model ProductExceptionModel
+
+<div class="RadGrid RadGrid_NEXTEP">
+    <!-- header -->
+    <div class="rgHeaderWrapper" style="padding-right: 18px;">
+        <table>
+            <thead>
+                <tr>
+                    <th class="rgHeader su-col-header" style="width:100%;">Exception</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+    <div class="su-scrollable-table">
+        <table style="width: 100%">
+            @if (Model.Exceptions.Count > 0)
+            {
+                foreach (ProductException ex in Model.Exceptions)
+                {
+                    <tr class="rgRow su-grid-row">
+                        <td style="width:100%" class="su-exception-@ex.ExceptionType.ToString().ToLower()"><span>@ex.Message</span></td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr class="rgRow"><td colspan = "2" style="text-align:center">No exceptions</td></tr>
+            }
+        </table>
+    </div>
+</div>

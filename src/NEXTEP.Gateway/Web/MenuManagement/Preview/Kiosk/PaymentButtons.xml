@@ -1,0 +1,33 @@
+﻿<PAYMENTBUTTONS defaultbutton="TenderCredit">
+  <BUTTONGROUP>
+    <BUTTON id="SelectLane" color="01EEAA" ></BUTTON>
+    <BUTTON id="DeliveryFee" color="AAAA00" ></BUTTON>
+    <BUTTON id="SpecialInstructions" color="AAAA00"></BUTTON>
+    <BUTTON id="FutureTime" color="AAAA00"></BUTTON>
+    <BUTTON id="TaxExempt" color="AAAA00"></BUTTON>
+  </BUTTONGROUP>
+  <BUTTONGROUP>
+    <BUTTON id="TenderDiscount" color="009900"></BUTTON>
+    <BUTTON id="TenderCoupon" color="009900"></BUTTON>
+    <BUTTON id="Blank" ></BUTTON>
+    <BUTTON id="TenderLoyalty" color="0000FF"></BUTTON>
+    <BUTTON id="TenderLoyalty2" color="0000FF"></BUTTON>
+    <BUTTON id="TenderLoyaltyManual" color="0000FF"></BUTTON>
+    <BUTTON id="TenderLoyalty2Manual" color="0000FF"></BUTTON>
+    <BUTTON id="VoidOrder" color="FF0000"></BUTTON>
+    <BUTTON id="Blank" ></BUTTON>
+    <BUTTON id="RefundOrder" color="FF0000" ></BUTTON>
+    <BUTTON id="ReopenOrder" color="FF0000" ></BUTTON>
+  </BUTTONGROUP>
+  <BUTTONGROUP>
+    <BUTTON id="TenderCash" color="009900"></BUTTON>
+    <BUTTON id="TenderCredit" color="009900" ></BUTTON>
+    <BUTTON id="TenderCreditManual" color="009900"></BUTTON>
+    <BUTTON id="TenderEmployee" color="009900"></BUTTON>
+    <BUTTON id="TenderGeneric1" color="009900"></BUTTON>
+    <BUTTON id="TenderGeneric2" color="009900"></BUTTON>
+    <BUTTON id="TenderComp" color="009900"></BUTTON>
+    <BUTTON id="TenderDriver" color="009900"></BUTTON>
+    <BUTTON id="TenderCounter" color="009900"></BUTTON>
+  </BUTTONGROUP>
+</PAYMENTBUTTONS>

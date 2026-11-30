@@ -1,0 +1,16 @@
+﻿@model NEXTEP.Gateway.Areas.DashBoard.Models.RecentReportsPanelViewModel
+
+<div class="media">
+    <div class="media-body">
+        <div id="transactioncount-container">
+            <div class="text-left">
+                @foreach (var item in Model.RecentReports)
+                {
+                  <div class="RecentReports">
+                    <a href="#" onclick="ShowReport('@item');" class="RecentReports">@item</a>
+                  </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,82 @@
+﻿@using NEXTEP.Gateway.Areas.DashBoard.Models
+@using NEXTEP.Gateway.Areas.DashBoard.Enums
+@model IPanelViewModel
+
+@Html.AntiForgeryToken()
+
+
+@if (Model is UpsellPanelViewModel ||
+    Model is ControlPanelViewModel ||
+    Model is PerformancePanelKioskViewModel ||
+    Model is PerformancePanelDeliViewModel ||
+    Model is TotalSalesViewModel ||
+    Model is LaborPercentageViewModel ||
+    Model is FullfillmentViewModel ||
+    Model is DriveThruAverageQueueTimeViewModel ||
+    Model is DeliOnTimePanelViewModel ||
+    Model is TransactionCountPanelViewModel ||
+    Model is AvgTransactionTimePanelViewModel ||
+    Model is RecentReportsPanelViewModel||
+    Model is LossPreventionViewModel ||
+    Model is OrderPerformanceViewModel||
+    Model is LogbookViewModels ||
+    Model is OvertimeViewModel ||
+    Model is TopSellersViewModels ||
+    Model is SalesByHourViewModels ||
+    Model is SalesByHoursOfOperationViewModels ||
+    Model is TotalSalesByStationViewModels)
+{
+<div class="panel panel-info" id="@string.Concat("id", Model.PanelId)" data-panelid="@Model.PanelId" data-nexteptype="@Model.PanelType" data-nextepname="@Model.Name" data-nexteptitle="@Model.Title" data-locationid="@Model.LocationId" data-locationidentifier="@Model.LocationIdentifier" data-locationname="@Model.LocationName">
+    <div class="panel-heading">
+        <div class="panel-title">
+            <h4>@Model.TitleWithLocation</h4>
+        </div>
+    </div>
+    <div id="beastiePanelContainer" class="panel-body pre-scrollable">
+
+        @{
+
+            if (Model.IsAvailableToSelectedLocation)
+            {
+                if (Model is UpsellPanelViewModel) { Html.RenderPartial("_UpsellPanel", Model); }
+                if (Model is ControlPanelViewModel) { Html.RenderPartial("../ControlPanel/_ControlPanel", Model); }
+                if (Model is PerformancePanelKioskViewModel) { Html.RenderPartial("_PerformancePanelKiosk", Model); }
+                if (Model is PerformancePanelDeliViewModel) { Html.RenderPartial("_PerformancePanelDeli", Model); }
+                if (Model is DeliOnTimePanelViewModel) { Html.RenderPartial("_DeliOnTimePanel", Model); }
+                if (Model is TotalSalesViewModel) { Html.RenderPartial("_TotalSalesPanel", Model); }
+                if (Model is LaborPercentageViewModel) { Html.RenderPartial("_LaborPercentagePanel", Model); }
+                if (Model is FullfillmentViewModel) { Html.RenderPartial("_FullfillmentPanel", Model); }
+                if (Model is DriveThruAverageQueueTimeViewModel) { Html.RenderPartial("_DriveThruAverageQueueTimePanel", Model); }
+                if (Model is TransactionCountPanelViewModel) { Html.RenderPartial("_TransactionCountPanel", Model); }
+                if (Model is AvgTransactionTimePanelViewModel) { Html.RenderPartial("_AvgTransactionTimePanel", Model); }
+                if (Model is RecentReportsPanelViewModel) { Html.RenderPartial("_RecentReportsPanel", Model); }
+                if (Model is LossPreventionViewModel) { Html.RenderPartial("_LossPreventionPanel", Model); }
+                if (Model is LogbookViewModels) { Html.RenderPartial("_LogbookPanel", Model); }
+                if (Model is OrderPerformanceViewModel) { Html.RenderPartial("_OrderPerformancePanel", Model); }
+                if (Model is OvertimeViewModel) { Html.RenderPartial("_OvertimePanel", Model); }
+                if (Model is TopSellersViewModels) { Html.RenderPartial("_TopSellersPanel", Model); }
+                if (Model is SalesByHourViewModels) { Html.RenderPartial("_SalesByHourPanel", Model); }
+                if (Model is SalesByHoursOfOperationViewModels) { Html.RenderPartial("_SalesByHoursOfOperation", Model); }
+                if (Model is TotalSalesByStationViewModels) { Html.RenderPartial("_TotalSalesByStationPanel", Model); }
+            }
+            else
+            {
+        <div class="beastieSubHeading">
+            @if (Model is IDeliPanel)
+            {
+            <span>Not Available for Kiosk</span>
+            }
+            else if (Model is IKioskPanel)
+            {
+            <span>Not Available for Deli</span>
+            }
+            else
+            {
+            <span>Not Available</span>
+            }
+        </div>
+        }
+        }
+    </div>
+</div>
+                }

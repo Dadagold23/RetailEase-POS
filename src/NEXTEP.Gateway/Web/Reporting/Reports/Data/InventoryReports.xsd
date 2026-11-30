@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="InventoryReports" targetNamespace="http://tempuri.org/InventoryReports.xsd" xmlns:mstns="http://tempuri.org/InventoryReports.xsd" xmlns="http://tempuri.org/InventoryReports.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="InventoryReports" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_DataSetName="InventoryReports" msprop:Generator_UserDSName="InventoryReports">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="InventoryCostByInvoice" msprop:Generator_TableClassName="InventoryCostByInvoiceDataTable" msprop:Generator_TableVarName="tableInventoryCostByInvoice" msprop:Generator_RowChangedName="InventoryCostByInvoiceRowChanged" msprop:Generator_TablePropName="InventoryCostByInvoice" msprop:Generator_RowDeletingName="InventoryCostByInvoiceRowDeleting" msprop:Generator_RowChangingName="InventoryCostByInvoiceRowChanging" msprop:Generator_RowEvHandlerName="InventoryCostByInvoiceRowChangeEventHandler" msprop:Generator_RowDeletedName="InventoryCostByInvoiceRowDeleted" msprop:Generator_RowClassName="InventoryCostByInvoiceRow" msprop:Generator_UserTableName="InventoryCostByInvoice" msprop:Generator_RowEvArgName="InventoryCostByInvoiceRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="DateReceived" msprop:Generator_ColumnVarNameInTable="columnDateReceived" msprop:Generator_ColumnPropNameInRow="DateReceived" msprop:Generator_ColumnPropNameInTable="DateReceivedColumn" msprop:Generator_UserColumnName="DateReceived" type="xs:string" minOccurs="0" />
+              <xs:element name="InvoiceNumber" msprop:Generator_ColumnVarNameInTable="columnInvoiceNumber" msprop:Generator_ColumnPropNameInRow="InvoiceNumber" msprop:Generator_ColumnPropNameInTable="InvoiceNumberColumn" msprop:Generator_UserColumnName="InvoiceNumber" type="xs:string" minOccurs="0" />
+              <xs:element name="TotalCost" msprop:Generator_ColumnVarNameInTable="columnTotalCost" msprop:Generator_ColumnPropNameInRow="TotalCost" msprop:Generator_ColumnPropNameInTable="TotalCostColumn" msprop:Generator_UserColumnName="TotalCost" type="xs:string" minOccurs="0" />
+              <xs:element name="SalesTax" msprop:Generator_ColumnVarNameInTable="columnSalesTax" msprop:Generator_ColumnPropNameInRow="SalesTax" msprop:Generator_ColumnPropNameInTable="SalesTaxColumn" msprop:Generator_UserColumnName="SalesTax" type="xs:string" minOccurs="0" />
+              <xs:element name="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnPropNameInTable="NameColumn" msprop:Generator_UserColumnName="Name" type="xs:string" minOccurs="0" />
+              <xs:element name="VendorName" msprop:Generator_ColumnVarNameInTable="columnVendorName" msprop:Generator_ColumnPropNameInRow="VendorName" msprop:Generator_ColumnPropNameInTable="VendorNameColumn" msprop:Generator_UserColumnName="VendorName" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="InventoryReconcileList" msprop:Generator_TableClassName="InventoryReconcileListDataTable" msprop:Generator_TableVarName="tableInventoryReconcileList" msprop:Generator_RowChangedName="InventoryReconcileListRowChanged" msprop:Generator_TablePropName="InventoryReconcileList" msprop:Generator_RowDeletingName="InventoryReconcileListRowDeleting" msprop:Generator_RowChangingName="InventoryReconcileListRowChanging" msprop:Generator_RowEvHandlerName="InventoryReconcileListRowChangeEventHandler" msprop:Generator_RowDeletedName="InventoryReconcileListRowDeleted" msprop:Generator_RowClassName="InventoryReconcileListRow" msprop:Generator_UserTableName="InventoryReconcileList" msprop:Generator_RowEvArgName="InventoryReconcileListRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnPropNameInTable="NameColumn" msprop:Generator_UserColumnName="Name" type="xs:string" minOccurs="0" />
+              <xs:element name="ProductId" msprop:Generator_ColumnVarNameInTable="columnProductId" msprop:Generator_ColumnPropNameInRow="ProductId" msprop:Generator_ColumnPropNameInTable="ProductIdColumn" msprop:Generator_UserColumnName="ProductId" type="xs:string" minOccurs="0" />
+              <xs:element name="ReceiveQuantity" msprop:Generator_ColumnVarNameInTable="columnReceiveQuantity" msprop:Generator_ColumnPropNameInRow="ReceiveQuantity" msprop:Generator_ColumnPropNameInTable="ReceiveQuantityColumn" msprop:Generator_UserColumnName="ReceiveQuantity" type="xs:string" minOccurs="0" />
+              <xs:element name="SubQuantity" msprop:Generator_ColumnVarNameInTable="columnSubQuantity" msprop:Generator_ColumnPropNameInRow="SubQuantity" msprop:Generator_ColumnPropNameInTable="SubQuantityColumn" msprop:Generator_UserColumnName="SubQuantity" type="xs:string" minOccurs="0" />
+              <xs:element name="UseQuantity" msprop:Generator_ColumnVarNameInTable="columnUseQuantity" msprop:Generator_ColumnPropNameInRow="UseQuantity" msprop:Generator_ColumnPropNameInTable="UseQuantityColumn" msprop:Generator_UserColumnName="UseQuantity" type="xs:string" minOccurs="0" />
+              <xs:element name="ReceiveUnit" msprop:Generator_ColumnVarNameInTable="columnReceiveUnit" msprop:Generator_ColumnPropNameInRow="ReceiveUnit" msprop:Generator_ColumnPropNameInTable="ReceiveUnitColumn" msprop:Generator_UserColumnName="ReceiveUnit" type="xs:string" minOccurs="0" />
+              <xs:element name="SubUnit" msprop:Generator_ColumnVarNameInTable="columnSubUnit" msprop:Generator_ColumnPropNameInRow="SubUnit" msprop:Generator_ColumnPropNameInTable="SubUnitColumn" msprop:Generator_UserColumnName="SubUnit" type="xs:string" minOccurs="0" />
+              <xs:element name="UseUnit" msprop:Generator_ColumnVarNameInTable="columnUseUnit" msprop:Generator_ColumnPropNameInRow="UseUnit" msprop:Generator_ColumnPropNameInTable="UseUnitColumn" msprop:Generator_UserColumnName="UseUnit" type="xs:string" minOccurs="0" />
+              <xs:element name="ReceiveUnitQuantity" msprop:Generator_ColumnVarNameInTable="columnReceiveUnitQuantity" msprop:Generator_ColumnPropNameInRow="ReceiveUnitQuantity" msprop:Generator_ColumnPropNameInTable="ReceiveUnitQuantityColumn" msprop:Generator_UserColumnName="ReceiveUnitQuantity" type="xs:string" minOccurs="0" />
+              <xs:element name="InventoryAreaName" msprop:Generator_ColumnVarNameInTable="columnInventoryAreaName" msprop:Generator_ColumnPropNameInRow="InventoryAreaName" msprop:Generator_ColumnPropNameInTable="InventoryAreaNameColumn" msprop:Generator_UserColumnName="InventoryAreaName" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="InventoryReconcileAudit" msprop:Generator_TableClassName="InventoryReconcileAuditDataTable" msprop:Generator_TableVarName="tableInventoryReconcileAudit" msprop:Generator_TablePropName="InventoryReconcileAudit" msprop:Generator_RowDeletingName="InventoryReconcileAuditRowDeleting" msprop:Generator_RowChangingName="InventoryReconcileAuditRowChanging" msprop:Generator_RowEvHandlerName="InventoryReconcileAuditRowChangeEventHandler" msprop:Generator_RowDeletedName="InventoryReconcileAuditRowDeleted" msprop:Generator_UserTableName="InventoryReconcileAudit" msprop:Generator_RowChangedName="InventoryReconcileAuditRowChanged" msprop:Generator_RowEvArgName="InventoryReconcileAuditRowChangeEvent" msprop:Generator_RowClassName="InventoryReconcileAuditRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="ReconcileDateTime" msprop:Generator_ColumnVarNameInTable="columnReconcileDateTime" msprop:Generator_ColumnPropNameInRow="ReconcileDateTime" msprop:Generator_ColumnPropNameInTable="ReconcileDateTimeColumn" msprop:Generator_UserColumnName="ReconcileDateTime" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="UserName" msprop:Generator_ColumnVarNameInTable="columnUserName" msprop:Generator_ColumnPropNameInRow="UserName" msprop:Generator_ColumnPropNameInTable="UserNameColumn" msprop:Generator_UserColumnName="UserName" type="xs:string" minOccurs="0" />
+              <xs:element name="adQuant" msprop:Generator_ColumnVarNameInTable="columnadQuant" msprop:Generator_ColumnPropNameInRow="adQuant" msprop:Generator_ColumnPropNameInTable="adQuantColumn" msprop:Generator_UserColumnName="adQuant" type="xs:double" minOccurs="0" />
+              <xs:element name="recQuant" msprop:Generator_ColumnVarNameInTable="columnrecQuant" msprop:Generator_ColumnPropNameInRow="recQuant" msprop:Generator_ColumnPropNameInTable="recQuantColumn" msprop:Generator_UserColumnName="recQuant" type="xs:double" minOccurs="0" />
+              <xs:element name="sUnit" msprop:Generator_ColumnVarNameInTable="columnsUnit" msprop:Generator_ColumnPropNameInRow="sUnit" msprop:Generator_ColumnPropNameInTable="sUnitColumn" msprop:Generator_UserColumnName="sUnit" type="xs:string" minOccurs="0" />
+              <xs:element name="pUnit" msprop:Generator_ColumnVarNameInTable="columnpUnit" msprop:Generator_ColumnPropNameInRow="pUnit" msprop:Generator_ColumnPropNameInTable="pUnitColumn" msprop:Generator_UserColumnName="pUnit" type="xs:string" minOccurs="0" />
+              <xs:element name="InventoryName" msprop:Generator_ColumnVarNameInTable="columnInventoryName" msprop:Generator_ColumnPropNameInRow="InventoryName" msprop:Generator_ColumnPropNameInTable="InventoryNameColumn" msprop:Generator_UserColumnName="InventoryName" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="InventoryCostHistory" msprop:Generator_TableClassName="InventoryCostHistoryDataTable" msprop:Generator_TableVarName="tableInventoryCostHistory" msprop:Generator_RowChangedName="InventoryCostHistoryRowChanged" msprop:Generator_TablePropName="InventoryCostHistory" msprop:Generator_RowDeletingName="InventoryCostHistoryRowDeleting" msprop:Generator_RowChangingName="InventoryCostHistoryRowChanging" msprop:Generator_RowEvHandlerName="InventoryCostHistoryRowChangeEventHandler" msprop:Generator_RowDeletedName="InventoryCostHistoryRowDeleted" msprop:Generator_RowClassName="InventoryCostHistoryRow" msprop:Generator_UserTableName="InventoryCostHistory" msprop:Generator_RowEvArgName="InventoryCostHistoryRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnPropNameInTable="NameColumn" msprop:Generator_UserColumnName="Name" type="xs:string" minOccurs="0" />
+              <xs:element name="LogDatetime1" msprop:Generator_ColumnVarNameInTable="columnLogDatetime1" msprop:Generator_ColumnPropNameInRow="LogDatetime1" msprop:Generator_ColumnPropNameInTable="LogDatetime1Column" msprop:Generator_UserColumnName="LogDatetime1" type="xs:string" minOccurs="0" />
+              <xs:element name="Cost1" msprop:Generator_ColumnVarNameInTable="columnCost1" msprop:Generator_ColumnPropNameInRow="Cost1" msprop:Generator_ColumnPropNameInTable="Cost1Column" msprop:Generator_UserColumnName="Cost1" type="xs:string" minOccurs="0" />
+              <xs:element name="LogDatetime2" msprop:Generator_ColumnVarNameInTable="columnLogDatetime2" msprop:Generator_ColumnPropNameInRow="LogDatetime2" msprop:Generator_ColumnPropNameInTable="LogDatetime2Column" msprop:Generator_UserColumnName="LogDatetime2" type="xs:string" minOccurs="0" />
+              <xs:element name="Cost2" msprop:Generator_ColumnVarNameInTable="columnCost2" msprop:Generator_ColumnPropNameInRow="Cost2" msprop:Generator_ColumnPropNameInTable="Cost2Column" msprop:Generator_UserColumnName="Cost2" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Inventory" msprop:Generator_TableClassName="InventoryDataTable" msprop:Generator_TableVarName="tableInventory" msprop:Generator_RowChangedName="InventoryRowChanged" msprop:Generator_TablePropName="Inventory" msprop:Generator_RowDeletingName="InventoryRowDeleting" msprop:Generator_RowChangingName="InventoryRowChanging" msprop:Generator_RowEvHandlerName="InventoryRowChangeEventHandler" msprop:Generator_RowDeletedName="InventoryRowDeleted" msprop:Generator_RowClassName="InventoryRow" msprop:Generator_UserTableName="Inventory" msprop:Generator_RowEvArgName="InventoryRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnPropNameInTable="NameColumn" msprop:Generator_UserColumnName="Name" type="xs:string" minOccurs="0" />
+              <xs:element name="ProductId" msprop:Generator_ColumnVarNameInTable="columnProductId" msprop:Generator_ColumnPropNameInRow="ProductId" msprop:Generator_ColumnPropNameInTable="ProductIdColumn" msprop:Generator_UserColumnName="ProductId" type="xs:string" minOccurs="0" />
+              <xs:element name="ReceiveQuantity" msprop:Generator_ColumnVarNameInTable="columnReceiveQuantity" msprop:Generator_ColumnPropNameInRow="ReceiveQuantity" msprop:Generator_ColumnPropNameInTable="ReceiveQuantityColumn" msprop:Generator_UserColumnName="ReceiveQuantity" type="xs:string" minOccurs="0" />
+              <xs:element name="ReceiveUnit" msprop:Generator_ColumnVarNameInTable="columnReceiveUnit" msprop:Generator_ColumnPropNameInRow="ReceiveUnit" msprop:Generator_ColumnPropNameInTable="ReceiveUnitColumn" msprop:Generator_UserColumnName="ReceiveUnit" type="xs:string" minOccurs="0" />
+              <xs:element name="TotalCost" msprop:Generator_ColumnVarNameInTable="columnTotalCost" msprop:Generator_ColumnPropNameInRow="TotalCost" msprop:Generator_ColumnPropNameInTable="TotalCostColumn" msprop:Generator_UserColumnName="TotalCost" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="InventoryHistory" msprop:Generator_TableClassName="InventoryHistoryDataTable" msprop:Generator_TableVarName="tableInventoryHistory" msprop:Generator_RowChangedName="InventoryHistoryRowChanged" msprop:Generator_TablePropName="InventoryHistory" msprop:Generator_RowDeletingName="InventoryHistoryRowDeleting" msprop:Generator_RowChangingName="InventoryHistoryRowChanging" msprop:Generator_RowEvHandlerName="InventoryHistoryRowChangeEventHandler" msprop:Generator_RowDeletedName="InventoryHistoryRowDeleted" msprop:Generator_RowClassName="InventoryHistoryRow" msprop:Generator_UserTableName="InventoryHistory" msprop:Generator_RowEvArgName="InventoryHistoryRowChangeEvent">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="Name" msprop:Generator_ColumnVarNameInTable="columnName" msprop:Generator_ColumnPropNameInRow="Name" msprop:Generator_ColumnPropNameInTable="NameColumn" msprop:Generator_UserColumnName="Name" type="xs:string" minOccurs="0" />
+              <xs:element name="ProductId" msprop:Generator_ColumnVarNameInTable="columnProductId" msprop:Generator_ColumnPropNameInRow="ProductId" msprop:Generator_ColumnPropNameInTable="ProductIdColumn" msprop:Generator_UserColumnName="ProductId" type="xs:string" minOccurs="0" />
+              <xs:element name="LogDateTime" msprop:Generator_ColumnVarNameInTable="columnLogDateTime" msprop:Generator_ColumnPropNameInRow="LogDateTime" msprop:Generator_ColumnPropNameInTable="LogDateTimeColumn" msprop:Generator_UserColumnName="LogDateTime" type="xs:string" minOccurs="0" />
+              <xs:element name="ActionName" msprop:Generator_ColumnVarNameInTable="columnActionName" msprop:Generator_ColumnPropNameInRow="ActionName" msprop:Generator_ColumnPropNameInTable="ActionNameColumn" msprop:Generator_UserColumnName="ActionName" type="xs:string" minOccurs="0" />
+              <xs:element name="ActionId" msprop:Generator_ColumnVarNameInTable="columnActionId" msprop:Generator_ColumnPropNameInRow="ActionId" msprop:Generator_ColumnPropNameInTable="ActionIdColumn" msprop:Generator_UserColumnName="ActionId" type="xs:string" minOccurs="0" />
+              <xs:element name="Quantity" msprop:Generator_ColumnVarNameInTable="columnQuantity" msprop:Generator_ColumnPropNameInRow="Quantity" msprop:Generator_ColumnPropNameInTable="QuantityColumn" msprop:Generator_UserColumnName="Quantity" type="xs:string" minOccurs="0" />
+              <xs:element name="RecQuantity" msprop:Generator_ColumnVarNameInTable="columnRecQuantity" msprop:Generator_ColumnPropNameInRow="RecQuantity" msprop:Generator_ColumnPropNameInTable="RecQuantityColumn" msprop:Generator_UserColumnName="RecQuantity" type="xs:string" minOccurs="0" />
+              <xs:element name="BalanceDifference" msprop:Generator_ColumnVarNameInTable="columnBalanceDifference" msprop:Generator_ColumnPropNameInRow="BalanceDifference" msprop:Generator_ColumnPropNameInTable="BalanceDifferenceColumn" msprop:Generator_UserColumnName="BalanceDifference" type="xs:string" minOccurs="0" />
+              <xs:element name="UserName" msprop:Generator_ColumnVarNameInTable="columnUserName" msprop:Generator_ColumnPropNameInRow="UserName" msprop:Generator_ColumnPropNameInTable="UserNameColumn" msprop:Generator_UserColumnName="UserName" type="xs:string" minOccurs="0" />
+              <xs:element name="StartingBalance" msprop:Generator_ColumnVarNameInTable="columnStartingBalance" msprop:Generator_ColumnPropNameInRow="StartingBalance" msprop:Generator_ColumnPropNameInTable="StartingBalanceColumn" msprop:Generator_UserColumnName="StartingBalance" type="xs:string" minOccurs="0" />
+              <xs:element name="RunningBalance" msprop:Generator_ColumnVarNameInTable="columnRunningBalance" msprop:Generator_ColumnPropNameInRow="RunningBalance" msprop:Generator_ColumnPropNameInTable="RunningBalanceColumn" msprop:Generator_UserColumnName="RunningBalance" type="xs:string" minOccurs="0" />
+              <xs:element name="ReceiveUnit" msprop:Generator_ColumnVarNameInTable="columnReceiveUnit" msprop:Generator_ColumnPropNameInRow="ReceiveUnit" msprop:Generator_ColumnPropNameInTable="ReceiveUnitColumn" msprop:Generator_UserColumnName="ReceiveUnit" type="xs:string" minOccurs="0" />
+              <xs:element name="QuantityBalance" msprop:Generator_ColumnVarNameInTable="columnQuantityBalance" msprop:Generator_ColumnPropNameInRow="QuantityBalance" msprop:Generator_ColumnPropNameInTable="QuantityBalanceColumn" msprop:Generator_UserColumnName="QuantityBalance" type="xs:string" minOccurs="0" />
+              <xs:element name="AverageUnitCost" msprop:Generator_ColumnVarNameInTable="columnAverageUnitCost" msprop:Generator_ColumnPropNameInRow="AverageUnitCost" msprop:Generator_ColumnPropNameInTable="AverageUnitCostColumn" msprop:Generator_UserColumnName="AverageUnitCost" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

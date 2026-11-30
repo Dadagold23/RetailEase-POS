@@ -1,0 +1,266 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="author" content="Brett Duncan | Marketing | NEXTEP SYSTEMS" />
+    <meta name="viewport" content="width=device-width initial-scale=1.0 maximum-scale=1.0 user-scalable=yes" />
+
+    <title>Menus: DMDs User Guide</title>
+
+    <link type="text/css" rel="stylesheet" href="css/mynextep-user-manual.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/jquery.mmenu.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/addons/jquery.mmenu.dragopen.css" />
+
+    <script type="text/javascript" src="src/js/hammer.min.js"></script>
+
+    <script type="text/javascript" src="src/js/jquery.1.11.min.js"></script>
+    <script type="text/javascript" src="src/js/jquery.mmenu.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.dragopen.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.fixedelements.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            var $menu = $('nav#menu'),
+                $html = $('html, body');
+
+            $menu.mmenu({
+                dragOpen: true
+            });
+
+            $menu.find('li > a').on(
+                'click',
+                function (e) {
+                    var href = $(this).attr('href');
+
+                    //	if the clicked link is linked to an anchor, scroll the page to that anchor
+                    if (href.slice(0, 1) == '#') {
+                        $menu.one(
+                            'closed.mm',
+                            function () {
+                                setTimeout(
+                                    function () {
+                                        $html.animate({
+                                            scrollTop: $(href).offset().top
+                                        });
+                                    }, 10
+                                );
+                            }
+                        );
+                    }
+                }
+            );
+        });
+    </script>
+    <!-- This kills copy text features on the web page -->
+    <script type="text/JavaScript">
+        function killCopy(e) {
+            return false
+        }
+        function reEnable() {
+            return true
+        }
+        document.onselectstart = new Function("return false")
+        if (window.sidebar) {
+            document.onmousedown = killCopy
+            document.onclick = reEnable
+        }
+    </script>
+
+    <!-- This disables right-clicking to access select-all and copy features -->
+    <script type="text/JavaScript">
+        var message = "NoRightClicking";
+        function defeatIE() { if (document.all) { (message); return false; } }
+        function defeatNS(e) {
+            if
+                (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers) { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = defeatNS; }
+        else { document.onmouseup = defeatNS; document.oncontextmenu = defeatIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+</head>
+    <body>
+        <div id="page">
+            <div class="header FixedTop">
+                <a href="#menu"></a>
+                Menus: DMDs
+            </div>
+            <div class="subNav_wrapper">
+                <div class="subNav_menu">
+                    <ul>
+                        <li><a href="#section1">Overview</a></li>
+                        <li><a href="#section2">Adding Content</a></li>
+                        <li><a href="#section3">Edit Sections</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mainTextWrapper">
+                <!-- Section Anchor Link -->
+                <h1><a class="anchor" name="section1">Menus: DMDs</a></h1>
+
+                <p>The DMDs tool in Menus is where content is assigned to the Digital menu Displays. For the most part, the initial setup will be done by the NEXTEP installer on-site, or the NEXTEP Creative Team. The basic layout of the tool consists of a header for each device in the system, which also contains a link to the Previewer. This header may not be present if no content has been assigned to the DMD. The above example shows a system with 3 DMDs, and one menu board assigned to each physical device. </p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/dmd.jpg" /><span><img class="big" src="images/dmd.jpg"  /></span></li>
+                </ul>
+
+                <p>A DMD may have more than one menu board assigned to it. A typical example would be a DMD that displays different content at breakfast, lunch and dinner. Another example would be a DMD that rotates through multiple menus or adds continuously all day long. It is not uncommon to have 3 or more menu boards assigned to a Single DMD as in the example below.</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/dmd-2.jpg" /><span><img class="big" src="images/dmd-2.jpg"  /></span></li>
+                </ul>
+
+                <!-- END SECTION ONE: Overview ===========------------- -->    
+
+                <!-- BEGIN SECTION TWO: Adding Content =====----- -->                
+
+                <h2><a class="anchor" name="section2">Adding Content</a></h2>
+
+                <p>To assign content to a DMD, click the Add Content button in the lower left corner. You should see the following:</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/dmd-addContent.jpg" /><span><img class="big" src="images/dmd-addContent.jpg"  /></span></li>
+                </ul>
+
+                <p>In the drop-down called “screen” there will be a list of the devices currently in use by the system. If there are multiple types of devices in your system, you may see POS, Kiosk, DMD, POSDMD, etc. Select a device from the list (usually DMDx or POSDMDx), and give it a name that concisely describes its content, such as Breakfast Sandwiches, or Lunch Burgers, etc. </p>
+                
+                <p>Under Layout, there are a number of different options available to be selected:</p>
+                
+                <p><b>2 Ads</b> – menu board is split in half either horizontally or vertically, with different content playing simultaneously on each side</p>
+                
+                <p><b>Full Screen-Landscape</b> – Full screen, horizontal content.</p>
+                
+                <p><b>Full Screen-Portrait</b> – Full screen, vertical content.</p>
+                
+                <p><b>POS Customer Display</b> – For use with the rear display on a POS register. This is used to assign the customer facing POS functionality (where the customer sees their order being rung up, and their total).</p>
+                
+                <p><b>Order Status Monitor (OSM)</b> – For use with an Order Status Monitor (customer looks at to see if their order is ready).</p>
+                
+                <p>Once you have selected the Screen, Name, and Layout, select a Daypart for the content, and click OK. This will take you back to the main DMD page where you can begin to edit the sections. **Note, at this point, you have not actually chosen any existing content for the DMD. Rather, you have created a placeholder for content. Actually assigning content takes place in the link labeled Edit Sections.</p>
+                
+
+                <!-- END SECTION TWO: Adding Content =====----- -->     
+
+                <!-- BEGIN SECTION THREE: Edit Sections ==========---- -->                 
+                <h2><a class="anchor" name="section3">Edit Sections</a></h2>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/dmd-editSections.jpg" /><span><img class="big" src="images/dmd-editSections.jpg"  /></span></li>
+                </ul>
+                
+                <p>There are multiple combinations of how content can be assigned to a DMD. The most common would be to assign a single menu board to a device, as shown below:</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/dmd-editSections-2.jpg" /><span><img class="big" src="images/dmd-editSections-2.jpg"  /></span></li>
+                </ul>
+                
+                <p>There are, however, many different options that can be assigned to a DMD, In the drop-down labeled Section Type, you will see a variety of choices:</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/dmd-editSections-3.jpg" /><span><img class="big" src="images/dmd-editSections-3.jpg"  /></span></li>
+                </ul>
+                
+                <p><b></b>Menu – A static menu is displayed on the board</p>
+                
+                <p><b></b>OSM – Used for an Order Status Monitor, displays the pre-made template for the OSM, which is then populated by the system in the course of business operations. </p>
+                
+                <p><b></b>Playlist – Commonly used to rotate different ads or images on a DMD when the DMD is used for that purpose, instead of displaying a menu.</p>
+                
+                <p><b></b>RSS Feed – Not commonly used, this is a custom built template for NEXTEP use only.</p>
+                
+                <p>Once you select a section type, you must click the Edit Section link to choose and assign content from files existing in the system. These files may be items that you have uploaded via Media, or they may have been created and uploaded by the NEXTEP Creative Team. When you click Edit Section you may see the following:</p>
+                
+                <p><i>For a Menu Board:</i></p>
+                
+                <p>Select the menu board that you wish to be displayed on that screen:</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/dmd-forMenuboard.jpg" /><span><img class="big" src="images/dmd-forMenuboard.jpg"  /></span></li>
+                </ul>
+                
+                <p><i>For a Playlist:</i></p>
+                
+                <p>Select the images you wish to rotate on the screen, and set Image duration (how often you want the image to rotate), and Transition effect. </p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/dmd-forPlaylist.jpg" /><span><img class="big" src="images/dmd-forPlaylist.jpg"  /></span></li>
+                </ul>
+                
+                <p>The transition effect is how the images will rotate. The following options are available:</p>
+                
+                <p><b>Fade</b> – One image fades away into the next.</p>
+                
+                <p><b>Slide Top to Bottom</b> – Images “fall” into place from the top of the screen</p>
+                
+                <p><b>Slide Left to Right</b> – Images slide into place from left to right</p>
+                
+                <p><b>Slide Right to Left</b> – Images slide into place from right to left</p>
+                
+                <p><b>Zoom Out</b> – Images zoom out until they disappear and are replaced by the next image.</p>
+                
+                <p>Once you have edited the content to assign the placeholders to the DMDs, and edited the sections to populate the placeholders with media, you must Save or Publish your content.</p>
+                
+                <!-- END SECTION THREE: Edit Sections ==========---- -->      
+
+                <!-- END CONTENT AREA ===================================---------------------- -->               
+            </div>
+
+            <div class="footer FixedBottom">
+                Copyright &copy; 2014-2022 <span style="color: #f3a147;">NEXTEP SYSTEMS</span> | Need Support? Call <a href="tel:+1800229933" style="color: #f3a147; text-decoration: none;">866.654.4646</a>
+            </div>
+            <nav id="menu">
+                <ul>
+                    <li><a href="introduction.html">Introduction</a></li>
+                    <li><a href="myDashboard.html">Dashboard</a></li>
+                    <li><a href="myEmployees.html">Employees</a></li>
+                    <li><a href="myInventory.html">Inventory</a></li>
+                    <li><a href="myLocations.html">RevenueCenters</a></li>
+                    <li><a href="myMedia.html">Media</a></li>
+                    <li><a href="myMenus_Items.html">Menus: Items</a></li>
+                    <li><a href="myMenus_POS-Menus.html">Menus: POS Menus</a></li>
+                    <li><a href="myMenus_Kiosks-Online.html">Menus: Kiosk &amp; Online Ordering Menus</a></li>
+                    <li><a href="myMenus_Menu-Boards.html">Menus: Menu Boards</a></li>
+                    <li><a href="myMenus_DMDs.html">Menus: DMDs</a></li>
+                    <li><a href="myMenus_Day-Parts.html">Menus: Day Parts</a></li>
+                    <li><a href="myMenus_Save-Publish.html">Menus: Save &amp; Publish</a></li>
+                    <li><a href="myMenus_Previewing.html">Menus: Previewing</a></li>
+                    <li><a href="myOrderHistory.html">OrderHistory</a></li>
+                    <li><a href="myReports.html">Reports</a></li>
+                    <li><a href="mySupplies.html">Supplies</a></li>
+                    <li><a href="myResources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

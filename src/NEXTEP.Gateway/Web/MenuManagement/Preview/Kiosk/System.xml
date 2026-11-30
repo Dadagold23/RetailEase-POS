@@ -1,0 +1,76 @@
+﻿<SYSTEM barcodeordernumber='false' barcodeprice='false' salestax='0.00' salestax2='0' salestax3='0.00' salestax4='0.00' surcharge='0.00' cursor='On' 
+storeid='00000000' customerid='NQA' applicationid='Menu Preview' signatureline='0' alcohollimit='9' quantitylimit='9'
+splashmotionradius='5' paymentdevice='false' ordertimeout='90000'
+largekitchenreceipt='false' kitchenreceipt='English' savezerodollar='false'
+advancedorder='false' printbehavior='0' futureorderdays='1' orderpreptime='15' >
+
+	<RECEIPTHEADER languageid='English'>    WELCOME</RECEIPTHEADER>
+	<RECEIPTFOOTER languageid='English'>     Thank You</RECEIPTFOOTER>
+	<LANGUAGE name='English' active='true' />
+	<LANGUAGE name='Spanish' active='false' />
+	<LANGUAGE name='French' active='false' />
+	<CREDITCARD name='Visa' code='VISA' accept='true' />
+	<CREDITCARD name='MasterCard' code='MASTERCARD' accept='true' />
+	<CREDITCARD name='American Express' code='AMEX' accept='true' />
+	<CREDITCARD name='Discover' code='DISCOVER' accept='false' />
+	<CREDITCARD name='Diners Club' code='DINERS' accept='false' />
+	<CREDITCARD name='JCB' code='JCB' accept='false' />
+	<CREDITCARD name='LOYALTY' code='LOYALTY' accept='false' />
+	<PRINTERWIDTH screen='32' kitchen='32' receipt='32' report='32' void='32' coupon='32' />
+	<ORDERGOVERNOR mopm='0' />
+	<CURRENCY symbol='$' format='currency-us' />
+	<SURVEY surveyid='1' timeout='10' enabled='false' />
+	<BARCODE price='Code39' priceamount='subtotal' ordernumber='Code39' />
+	<DASHBOARD enabled='true' frequency='60' />
+	<PREVIOUSORDERS enabled='false' />
+	<PREPTIMEMESSAGE basetime='10' enabled='false' />
+	<GRATUITY auto='0' />
+	<CASHACCEPTOR one='true' two='false' five='true' ten='true' twenty='true' fifty='true' hundred='true' coupon='true' />
+	<CASHDISPENSER>
+		<CASSETTE value='1' min='4' low='20' />
+		<CASSETTE value='5' min='3' low='15' />
+		<CASSETTE value='20' min='4' low='20' />
+	</CASHDISPENSER>
+	<ONLINEORDERING enabled='false' pollfrequency='5' />
+	<TENDERS splittender='false'>
+		<TENDER type='cash' final='true' />
+		<TENDER type='counter' final='true' />
+		<TENDER type='coupon' final='true' />
+		<TENDER type='credit' final='true' />
+		<TENDER type='debit' final='true' />
+		<TENDER type='loyalty' final='true' />
+		<TENDER type='roomcharge' final='true' />
+	</TENDERS>
+	<USERINTERFACE preload='true' cancelalwayson='true' notavailablebehavior='hide' backbuttontext='' trackpopupmenus='false'
+	  quickstart='false' popuptimeout='10' autoadvance='true' autoselectmenu='true' allowitemmodify="true" alternateui="Off">
+		<SOFTKEYS enabled='false' count='3' />
+		<SOUNDS>
+			<SOUND id='removeitem' filename='Remove-Item.mp3'></SOUND>
+			<SOUND id='cancelorder' filename='Cancel-Order.mp3'></SOUND>
+			<SOUND id='needmoretime' filename='Need-More-Time.mp3'></SOUND>
+			<SOUND id='buttonsound' filename='button-hit.mp3'></SOUND>
+			<SOUND id='nudge' filename='Continue-Nudge.mp3'></SOUND>
+		</SOUNDS>
+		<SPLASH id='default' animation='0'>
+			<ACTION actionid='adminswipe' enabled='true' />
+			<ACTION actionid="posorderscan" enabled="false" />
+			<ACTION actionid='cardswipe' enabled='false' />
+			<ACTION actionid='startorder' enabled='true'  buttonid='button0' />
+			<ACTION actionid='futureorder' enabled='false'  buttonid='button2' />
+			<ACTION actionid='playanimation' enabled='false' buttonid='button0' animationid='logoAnim' />
+			<SPLASHTEXT header='Touch the Screen to Begin' copyright='Copyright 2005-2022 NEXTEP SYSTEMS.'>
+        <INSTRUCTION sequence="1" message="TOUCH THE SCREEN TO ORDER!" />
+        <INSTRUCTION sequence="2" message="PAY WITH YOUR CREDIT CARD" />
+        <INSTRUCTION sequence="3" message="LISTEN FOR YOUR NUMBER TO BE CALLED" />
+      </SPLASHTEXT>
+		</SPLASH>
+	</USERINTERFACE>
+	<ORDERREVIEW rowcount='5' />
+	<COMPLETEORDER ad='' />
+  <EOSBUTTONCOLORS>
+    <ORDERING menubutton="000000" selectone="0000FF" selectonemodifier="0022AA" selectmanymodifier="FF2222" selectonequantity="FF0000" lessmore="FF2222" controlbuttoncolor="DDDDDD" />
+    <ORDERS closed="CCCCCC" hold="FFFF00" open="FF9500" authorized="337147" future="0000FF" />
+    <PAYMENT tender="337147" void="FF0000" />
+  </EOSBUTTONCOLORS>
+  <RECEIPT headerimage='' footerimage='' />
+</SYSTEM>

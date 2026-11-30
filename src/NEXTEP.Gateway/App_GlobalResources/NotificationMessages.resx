@@ -1,0 +1,282 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Accounts_CustomerProfileAdded" xml:space="preserve">
+    <value>This account is now tied to an Online Ordering profile</value>
+  </data>
+  <data name="Accounts_CustomerProfileFailure" xml:space="preserve">
+    <value>Account could not be tied to an Online Ordering profile. Results: {0}</value>
+  </data>
+  <data name="Accounts_CustomerProfileRemoved" xml:space="preserve">
+    <value>This account has been removed from it's Online Ordering profile. Contact NEXTEP support to create a Online Ordering profile in the future.</value>
+  </data>
+  <data name="Accounts_CustomerProfileTitle" xml:space="preserve">
+    <value>Online Order Profile Results:</value>
+  </data>
+  <data name="ActionMessage_EnablePaymentMethod" xml:space="preserve">
+    <value>{1} payments have been disabled. Click &lt;a href="{0}" &gt;here&lt;/a&gt; to enable {1} payments.</value>
+  </data>
+  <data name="Approval_DeniedApproval_EmailSubject" xml:space="preserve">
+    <value>mynextep.net approval has been denied</value>
+  </data>
+  <data name="Approval_PendingApprovals_EmailSubject" xml:space="preserve">
+    <value>New mynextep.net approval request</value>
+  </data>
+  <data name="Invalid_DomainApprovals_EmailSubject" xml:space="preserve">
+    <value>New mynextep.net user has unapproved email domain</value>
+  </data>
+  <data name="Error_Message" xml:space="preserve">
+    <value>Error While saving Message</value>
+  </data>
+  <data name="GuestAccount_ResetPasswordSubject" xml:space="preserve">
+    <value>New Password</value>
+  </data>
+  <data name="Header_HideCustomTheme" xml:space="preserve">
+    <value>Hide Theme</value>
+  </data>
+  <data name="Header_ShowCustomTheme" xml:space="preserve">
+    <value>Show Theme</value>
+  </data>
+  <data name="Inventory_LocationNotAvailable" xml:space="preserve">
+    <value>The current revenue center is not tied to inventory. Select a new revenue center.</value>
+  </data>
+  <data name="Inventory_NoInventoryActions" xml:space="preserve">
+    <value>No Inventory Actions have been set up. Please contact NEXTEP Support.</value>
+  </data>
+  <data name="Inventory_NotAvailableTitle" xml:space="preserve">
+    <value>Inventory is not available.</value>
+  </data>
+  <data name="Inventory_ReceivePurchaseOrderMismatch" xml:space="preserve">
+    <value>The quantity or cost entered does not match what was specified on the purchase order.</value>
+  </data>
+  <data name="Inventory_ReconcileWarningRow" xml:space="preserve">
+    <value>The difference between the estimated amount and entered actual amount is greater than the normal range.</value>
+  </data>
+  <data name="LocationAction_ActionComplete_EnablePaymentMethod" xml:space="preserve">
+    <value>A message has been sent to revenue center: '{0}' to enable {1} payments.  {1} payments will be available in the next few minutes.</value>
+  </data>
+  <data name="LocationAction_ActionFailedHeader" xml:space="preserve">
+    <value>Action Did Not Complete</value>
+  </data>
+  <data name="LocationAction_ActionFailed_AlreadyExecuted" xml:space="preserve">
+    <value>This action was run by user '{0}' on {1:MM/dd/yyyy} at {1:HH:mm}. No further action will be taken.</value>
+  </data>
+  <data name="LocationAction_ActionFailed_Expired" xml:space="preserve">
+    <value>This action was will not be run. It has expired.</value>
+  </data>
+  <data name="LocationAction_CompleteHeader" xml:space="preserve">
+    <value>Action Completed Successfully</value>
+  </data>
+  <data name="LocationAction_NoActionDescription" xml:space="preserve">
+    <value>There is no action to execute</value>
+  </data>
+  <data name="LocationAction_NoActionHeader" xml:space="preserve">
+    <value>No Action Specified</value>
+  </data>
+  <data name="LocationMaintenance_LocationSaved" xml:space="preserve">
+    <value>Revenue center saved successfully</value>
+  </data>
+  <data name="Location_CompanyNotSupported" xml:space="preserve">
+    <value>The company is currently on support hold or is archived. Any changes made to the Support Status of this revenue center will not affect the revenue center until the company is changed to active.  If the company is changed to active, the local sofware for this location will be notified of the location's current Support State.</value>
+  </data>
+  <data name="Location_NA_LocationIsPreview" xml:space="preserve">
+    <value>This revenue center is in preview mode. Go to the 'myPreviews' section in mynextep to preview this revenue center's menu</value>
+  </data>
+  <data name="Location_NA_MenuPublishWaiting" xml:space="preserve">
+    <value>This revenue center is locked for editing while nextep waits for publish confirmation from the revenue center. </value>
+  </data>
+  <data name="Location_NA_NoTemplates" xml:space="preserve">
+    <value>This revenue center is missing required media to be accessible in myMenus. Please contact NEXTEP Support for more details. </value>
+  </data>
+  <data name="Location_NA_Title" xml:space="preserve">
+    <value>Revenue center Not Available</value>
+  </data>
+  <data name="Location_SOW_ConfirmLeave" xml:space="preserve">
+    <value>There are unsaved statement of work changes, are you sure you want to leave?</value>
+  </data>
+  <data name="Location_SOW_PendingChanges" xml:space="preserve">
+    <value>There are pending statement of work changes. Click 'Save' to save these changes to the revenue center.</value>
+  </data>
+  <data name="Location_SOW_PendingChanges_Header" xml:space="preserve">
+    <value>Pending Statements of Work changes</value>
+  </data>
+  <data name="Menus_PublishConfirmation" xml:space="preserve">
+    <value>Click 'OK' to publish all pending changes to {0}. &lt;br /&gt; It can take up to several minutes for a publish to complete.</value>
+  </data>
+  <data name="Menus_RollbackMessage" xml:space="preserve">
+    <value>Select 'OK' to rollback the menu to the menu last changed on {0}&lt;BR /&gt;by user: {1} &lt;BR /&gt;&lt;BR /&gt;The restored menu will become the new pending change. You must publish after the restore to complete the process.</value>
+  </data>
+  <data name="Menus_SaveExistsToolTip" xml:space="preserve">
+    <value>There are pending changes for this revenue center. Click here to remove the pending changes or click myMenus link to edit the pending changes.</value>
+  </data>
+  <data name="Menus_WaitingOnPublishToolTip" xml:space="preserve">
+    <value>mynextep is waiting for the confirmation response to the most recent publish effective {0}. This may take up to several minutes depending your local internet speeds.</value>
+  </data>
+  <data name="SystemMan_PublishMsg" xml:space="preserve">
+    <value>The changes have been published. It may take a minute for the changes to be pulled down by the local server.</value>
+  </data>
+  <data name="SystemMan_PublishMsgTmRestart" xml:space="preserve">
+    <value>The changes have been published. It may take a minute for the changes to be pulled down by the local server. Please restart your TM due to changes in one of the following: Payment Devices, CC Processors, Loyalty, POS Interface, or Apex Lockers.</value>
+  </data>
+  <data name="SystemMan_PublishMsgStillWaiting" xml:space="preserve">
+    <value>There are Configuration Files Still waiting to be Published.</value>
+  </data>
+  <data name="SystemMan_PublishTitle" xml:space="preserve">
+    <value>Publish Complete</value>
+  </data>
+  <data name="SystemMan_PublishTitleStillWaiting" xml:space="preserve">
+    <value>Publishing</value>
+  </data>
+  <data name="Users_DuoByPasssEmailSubject" xml:space="preserve">
+    <value>mynextep Duo bypass code from NEXTEP Support</value>
+  </data>
+  <data name="Users_NewBypassCode" xml:space="preserve">
+    <value>A temporary Duo bypass code has been emailed to user {0} for entry on the mynextep Duo login screen. This code will be valid for 24 hours. </value>
+  </data>
+  <data name="Users_NewBypassCode_Title" xml:space="preserve">
+    <value>Duo bypass code created</value>
+  </data>
+  <data name="Users_NewUserMsg" xml:space="preserve">
+    <value>This user will not able to log in until at least one assigned revenue center is approved. &lt;br\&gt; At that point the user will receive the welcome email.</value>
+  </data>
+  <data name="Users_NewUserTitle" xml:space="preserve">
+    <value>User waiting approval</value>
+  </data>
+  <data name="Users_NotApprovedMsg" xml:space="preserve">
+    <value>This user will not be able to log in to mynextep.net until rights for at least one revenue center is approved by a designated approving user.</value>
+  </data>
+  <data name="Users_NotApprovedTitle" xml:space="preserve">
+    <value>User is not yet approved for revenue center access</value>
+  </data>
+  <data name="Users_WelcomeEmailSubject" xml:space="preserve">
+    <value>Welcome to mynextep.net!</value>
+  </data>
+  <data name="Vendor_LocationNotAvailable" xml:space="preserve">
+    <value>The current revenue center is not tied to vendors. Select a new revenue center.</value>
+  </data>
+  <data name="Location_NA_MenuLockedWaiting" xml:space="preserve">
+    <value>This revenue center is locked for editing by {0}. Contact NEXTEP Support for more information.</value>
+  </data>
+  <data name="AutoFunding_EmailSubject" xml:space="preserve">
+    <value>Auto-Reload Notification</value>
+  </data>
+  <data name="Location_NA_MenuLockedAndClaimed" xml:space="preserve">
+    <value>This revenue center is locked for editing by {0}. Contact NEXTEP Support for more information.&lt;br /&gt;Claim lock button is unavailable because {1} requested a claim lock.</value>
+  </data>
+</root>

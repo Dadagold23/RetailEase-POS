@@ -1,0 +1,140 @@
+﻿@using NEXTEP.Gateway.Areas.SoftwareUpdates.Models;
+@using NEXTEP.Gateway.Common.API.SoftwareUpdates
+@model ReportExclusionModel
+
+<div id="report-exclusion-container" class="RadGrid RadGrid_NEXTEP">
+    <div class="rgRow su-search"><span class="labelText">Search </span><input id="txtSearch" type="text" class="dataText" /></div>
+    <div class="row su-form-row" style="padding-left:15px" data-bind="visible: errorMessage().length > 0">
+        <div class="alert alert-danger" role="alert"><span data-bind="text: errorMessage"></span></div>
+    </div>
+    <!-- header -->
+    <div class="rgHeaderWrapper" style="padding-right: 18px;">
+        <table>
+            <thead>
+                <tr>
+                    <th class="rgHeader su-col-header" style="width:15%">Company</th>
+                    <th class="rgHeader su-col-header" style="width:30%">Revenue Center</th>
+                    <th class="rgHeader su-col-header" style="width:20%">Exclusion Dates</th>
+                    <th class="rgHeader su-col-header" style="width:20%">Excluded By</th>
+                    <th class="rgHeader su-col-header" style="width:15%"><label for="removeAll" class="su-removeall-label"><input id="removeAll" type="checkbox" class="su-removeall-input" />&nbsp;Remove All</label> </th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+    <div id="grdExclusions" class="su-scrollable-table">
+        <table style="width: 100%">
+
+                @if (Model.Exclusions.Count > 0)
+                {
+                    foreach (LocationReportExclusion lrem in Model.Exclusions)
+                    {
+                        <tr class="rgRow su-grid-row" data-search="@lrem.Company.ToLower() @lrem.RevenueCenterName.ToLower() @lrem.RevenueCenterNumber.ToLower()" >
+                            <td style="width:15%">@lrem.Company</td>
+                            <td style="width:30%">@lrem.RevenueCenterName (@lrem.RevenueCenterNumber)</td>
+                            <td style="width:20%">
+                                @lrem.ExclusionStartDate.ToShortDateString() to @lrem.ExclusionEndDate.ToShortDateString()<br />
+                                @lrem.ExclusionReason
+                            </td>
+                            <td style="width:20%">@lrem.ExcludedBy</td>
+                            <td style="width:15%"><input id="remove-@lrem.RevenueCenterId" type="checkbox" onchange="_softwareUpdates.reportExclusion.removeChecked();" /></td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr class="rgRow"><td colspan="5" style="text-align:center">No exclusions exists</td></tr>
+                }
+        </table>
+    </div>    
+</div>
+<div>
+    <input type="button" class="normalButton" value="Add Revenue Centers" onclick="_softwareUpdates.reportExclusion.showAddRevenueCenters();" />
+    <input id="btnUpdate" type="button" class="normalButton" value="Update" style="margin-left:913px" onclick="_softwareUpdates.reportExclusion.updateLocations();" />
+</div>
+
+<div id="popupRevenueCenters" class="modal" tabindex="-1" data-backdrop="static" role="dialog">
+    <div id="exclude-revenue-centers-container" class="modal-dialog model" role="document">
+        <div class="modal-content">
+            <form id="frmRevenueCenters" class="editorContainer">
+                <div class="modal-header">
+                    <div class="editorTitle">
+                        <span class="editorTitleText">Exclude Revenue Centers</span>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="row su-form-row" data-bind="visible: errorMessage().length > 0">
+                        <div class="alert alert-danger" role="alert"><span data-bind="text: errorMessage"></span></div>
+                    </div>
+                    <div class="row su-form-row" style="padding: 0 5px 0 5px;">
+                        <label class="labelText">A Revenue Center is only to be excluded from the Software Updates Version Report when it will be closed for an extended period of time that will prevent the clients and TM from receiving software updates. This primary intended for seasonal locations, like amusement parks, or higher educations locations.<br /><b>IMPORTANT:</b> An excluded Revenue Center continues to receive Software Updates, just doesn't appear on the Software Updates Version Report.</label>
+                    </div>
+                    <div class="row su-form-row">
+                        <label class="labelText">Customer</label>
+                    </div>
+                    <div class="row su-form-row">
+                        <select id="ddCustomer" name="ddCustomer" class="selectpicker form-control su-form-control" data-bind="value: companyId, event: { change: companyChanged }" required>
+                            <option value="-1">Select a customer...</option>
+                            @foreach (CustomerModel customer in Model.Customers)
+                            {
+                                <option value="@customer.CustomerId">@customer.CustomerName</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="row su-form-row">
+                        <label for="ddCustomer" class="labelText Red"></label>
+                    </div>
+                    <div class="row su-form-row">
+                        <label class="labelText">Exclude Dates</label>
+                    </div>
+                    <div class="row su-form-row">
+                        <input id="datStartDate" name="datStartDate" type="date" data-bind="value: startDate" class="form-control dataText su-form-control" required /><span class="labelText"> to </span><input id="datEndDate" name="datEndDate" type="date" data-bind="value: endDate" class="form-control dataText su-form-control" required />
+                    </div>
+                    <div class="row su-form-row">
+                        <label style="padding: 0 5px 0 5px;" for="datStartDate" class="labelText Red"></label>
+                        <label style="padding: 0 5px 0 5px;" for="datEndDate" class="labelText Red"></label>
+                    </div>
+                    <div class="row su-form-row">
+                        <label class="labelText">Reason</label>
+                    </div>
+                    <div class="row su-form-row" >
+                        <textarea type="text" id="txtExcludeReason" name="txtExcludeReason" class="dataText" required data-bind="value: reason" rows="2" cols="80" maxlength="128" />
+                    </div>
+                    <div class="row su-form-row">
+                        <label style="padding: 0 5px 0 5px;" for="txtExcludeReason" class="labelText Red"></label>
+                    </div>
+                    <div class="row su-form-row RadGrid RadGrid_NEXTEP">
+                        <div style="padding-right:18px" >
+                            <table style="width:100%">
+                                <thead>
+                                    <tr>
+                                        <th class="rgHeader su-col-header" style="width:20%;"><label for="excludeAll" class="su-removeall-label"><input id="excludeAll" type="checkbox" class="su-removeall-input" />&nbsp;Exclude All</label> </th>
+                                        <th class="rgHeader su-col-header" style="width:80%;">Revenue Center</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                        <div data-bind="visible: (locations().length > 0)" class="su-scrollable-table table-responsive" >
+                            <table id="grdLocations" data-bind="foreach: locations" style="width:100%" class="table">
+                                <tr class="rgRow">
+                                    <td style="width:20%"><input type="checkbox" data-bind="attr: { 'data-location-id': LocationId }"  onchange="    _softwareUpdates.reportExclusion.excludeChecked();" /></td>
+                                    <td style="width:80%"><span data-bind="text: LocationName"></span></td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div data-bind="visible: (locations().length == 0)" class="su-scrollable-table table-responsive" ><label class="labelText" style="width:100%;text-align:center" >Select a Customer</label></div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnSave" type="button" class="normalButton" data-bind="enable: saveEnabled" onclick="_softwareUpdates.reportExclusion.save();">Save</button>
+                    <button id="btnCancel" type="button" class="normalButton" onclick="_softwareUpdates.reportExclusion.cancel();">Cancel</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<script>
+    $(document).ready(function () {
+        _softwareUpdates.reportExclusion.init();
+    });
+</script>

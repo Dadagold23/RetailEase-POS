@@ -1,0 +1,74 @@
+<div id="orderinstore">
+    <div class="scannerForm">
+      <div class="scanTop">
+        <div id="ScanItemsHeader" class="form-header scanItemsHeader"></div>
+        
+        <div id="scanningHeader"></div>     
+        
+        <div id="scanningError"></div>              
+        
+        <!-- Div to show the scanner -->
+        <div id="scanner-container" class="scannerContainer"></div>
+      </div>
+      
+      <div class="scanOrder form box">
+        <div class="form-header scanItemsHeader">Your Order</div>
+        <div id="dtoScannedItems" data-bind="foreach: _iorderfast.DTOScanTemplate.items">
+          <div class="scannedItem">
+            <div id="scannedItemDesc" data-bind="text: itemDescription">ITEM0001</div>
+
+            <div id="scannedItemPrice" data-bind="text: formattedPrice">$1.00</div>
+
+            <div class="scanLessMore">
+              <div class="quantMinus"><a id="quantMinusScannedItem" data-bind="click: decreaseQty">&#8211;</a></div>
+              <div class="quantity"><span id="quantScannedItem" data-bind="text: itemQty">1</span></div>
+              <div class="quantPlus"><a id="quantPlusScannedItem" data-bind="click: increaseQty">&#43;</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="scan-total">
+            <div class="running-total">
+              <span class="total-label">Total </span>
+              <span id="scan-item-total" data-bind="text: _iorderfast.DTOScanTemplate.ScannedOrderSubtotal"></span>
+              <span class="description-text"> + tax</span>
+              <div id="fakeScan" class="running-total nex-button previewer-only" onclick="_nex.scanItems.addItem('Demo Scan', 10);">
+                Scan Demo
+                (Previewer Only)
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <div id="clip-footer">
+      <div class="footer-top">
+        <div class="footer-left displayNone">
+          <span id="clip-nutritionSummary">
+            <span id="nutritionSummary">
+
+            </span>
+        </span>
+        </div>
+        <div class="footer-right displayNone">
+          <span id="clip-receipt">
+              <span id="receipt" tabindex="-1" onclick="_nex.ordering.showPulldownReceipt();">
+                  <span id="txtTotalLabel">Total:</span>&nbsp;
+                  <span id="txtTotal">$ 0.00</span>
+                  <span class="tax">&nbsp;+ tax</span>
+              </span>
+          </span>
+      </div>    
+    </div>
+        <div id="controlbuttons" role="navigation">
+            <div class="control-button-left displayNone">
+ 
+            </div>
+            <div class="control-button-center">
+                <button id="ctrl-cancel" onclick="_iorderfast.DTOScanTemplate.reset(), $('#header-text').empty(), $('#menuDescription').empty()" data-toggle="modal" type="button" class="control-button control-button-cancel">Cancel</button>
+            </div>
+            <div class="control-button-right">
+                <button id="ctrl-done" onclick="UpdateTotalsAndSendToCheckoutTender(), $('#header-text').empty(), $('#menuDescription').empty();" type="button" class="control-button control-button-done" disabled>Checkout</button>
+            </div>
+        </div>
+    </div>
+</div>

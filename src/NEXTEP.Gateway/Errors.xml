@@ -1,0 +1,9 @@
+﻿<errors>
+	<error id="1" text="A connection to the nextep gateway database could not be established." />
+	<error id="100" text="A connection to the transaction database could not be established." />
+	<error id="101" text="An error prevented the report from properly rendering. Please contact an administrator." />
+	<error id="102" text="A critical application error has occurred. Please contact an administrator."/>
+	<error id="103" text="Dashboard data could not be loaded for this location."/>
+	<error id="104" text="Dashboard is not available to online ordering locations." />
+	<error id="105" text="Could not load report.  Unknown report hash code." />
+</errors>

@@ -1,0 +1,10 @@
+﻿<DIETARYCONTAINER>
+  <DIETARY name="Dairy Free" attribute="dairyfree" />
+  <DIETARY name="Gluten Free" attribute="glutenfree" />
+  <DIETARY name="Kosher" attribute="kosher" />
+  <DIETARY name="Low Carb" attribute="lowcarb" />
+  <DIETARY name="Soy Free" attribute="soyfree" />
+  <DIETARY name="Sugar Free" attribute="sugarfree" />
+  <DIETARY name="Vegan" attribute="vegan" />
+  <DIETARY name="Vegetarian" attribute="vegetarian" />
+</DIETARYCONTAINER>

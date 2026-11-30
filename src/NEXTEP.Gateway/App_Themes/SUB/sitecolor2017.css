@@ -1,0 +1,183 @@
+﻿/*images that can be custom */
+.masterMenuSelectedStyle
+{
+    background-image: url("Images/menuarrow.png");
+}
+.masterMenuHoverStyle
+{
+    background-image: url("Images/menuarrow.png");
+}
+#header
+{
+   background-image: url("Images/header.jpg");
+}
+#headerContent
+{
+    background-image: url("Images/logo.png");
+    background-position: 0px 0px;
+}
+
+body
+{
+    background-color:#f4f4f2;/*default background for site */
+    color:#1b2e4e; /*default foreground color (text color) for the entire site*/
+}
+
+/*bg color for the main header and footer regions */
+#header, .nexHeader, #footer
+{
+     background-color: #00543D;
+}
+
+/*color for the links at the top of the page */
+.headerTextColor
+{
+    color:#747474; 
+}
+
+/*color for the links on the NEX banner at the top (not seen by customers) */
+.nexHeader a, .nexHeader td, .nexHeader span, #footer a, #footer td, #footer span
+{
+    color:#FFFFFF; 
+}
+
+/*text color for the breadcrumbs and location dropdown label, report links, links on sub menus */
+#header, #footer, .pathNodes, .linkButton, .menuPageText
+{
+   color:#000000; 
+}
+
+.editorTitleText
+{
+    color:#FFFFFF; 
+}
+
+/*color for the text on the left hand menu */
+.masterMenu, .masterMenuStyle, .masterMenuItemStyle
+{
+     color:#747474;
+}
+
+/*the color for the text on the left hand menu for the selected or hovered menu item*/
+.masterMenuSelectedStyle, .masterMenuHoverStyle, .masterMenu a:hover, .masterMenuStyle a:hover, 
+.masterMenuItemStyle a:hover, 
+.masterMenuSelectedStyle a:hover, .masterMenuHoverStyle a:hover
+{
+     color:#FFFFFF;
+}
+
+
+/* color of all buttons */
+.normalButton
+{
+    color:#FFFFFF;
+    background-color:#00543D; 
+    border:2px solid #FFFFFF;
+}
+
+/*background color for "framed" controls, such as those in an editable box */
+.pageToolbar, .divMenuContainer, .dashBoardSection, .editorContainer, .borderArea, #menuColumn, #mainContentMenu, .editGridTable
+{
+    background-color: #ebebeb;
+}
+
+/* the loading window. shows when a location is changed */
+#loader
+{
+    background-color: #2e486d;
+    color:#FFFFFF;
+}
+
+.errorText
+{
+    color:Red;    
+}
+
+/*colors on the grids*/
+.gridHeader a:link, .gridHeader a:visited, .gridHeader a:active,
+.RadGrid_NEXTEP td.rgPagerCell,
+DIV.RadGrid_NEXTEP .rgCommandRow,
+DIV.RadGrid_NEXTEP TH.rgResizeCol,
+DIV.RadGrid_NEXTEP .rgHeader,
+DIV.RadGrid_NEXTEP .rgFooter,
+.gridStyle,
+.gridHeader, .editorTitle, .titleBar , .autoListSelected, .reportMenuHeader,
+.barColor
+{
+    background-color:#00543D; /*background on all grid headers*/
+    color:#FFFFFF; /*foreground on all grid headers*/
+}
+
+
+/*colors for rows in the grid */
+.gridRowStyleAlt /* odd rows */
+{
+    background-color:#f4f4f2;
+    color:#284775;
+}
+.gridRowStyle /*even rows */
+{
+    background-color:#ebebeb;
+    color:#284775;
+}
+
+.gridWarningRow /*rows for warnings! */
+{
+    background-color: Yellow !important;
+    color:#284775;
+}
+
+/*some special grid headers that need thier own styles*/
+.RadGrid_NEXTEP .rgHeaderDiv
+{
+	background:#f2f2f2 0 -8050px repeat-x url('Grid/sprite.png');
+}
+
+.RadGrid_NEXTEP .rgHeader,
+.RadGrid_NEXTEP th.rgResizeCol
+{
+	background:#dedede 0 -2300px repeat-x url('Grid/sprite.png');
+}
+
+/*grid pager background */
+.RadGrid_NEXTEP .rgPager .rgPagerButton
+{
+	border-color: #2e486d;
+}
+
+/* color for the button on the media upload control */
+.RadUpload .ruBrowse
+{
+    background-color:#2e486d !important;
+}
+/* color for the remove link on the media upload control */
+.RadUpload .ruRemove
+{
+    color:#1b2e4e;
+}
+
+
+
+ul.rpRootGroup li.rpItem a.rpLink {
+	background-color: #00231a;
+	color: #979797;
+	background-image: none;
+	border-color: white;
+}
+
+ul.rpRootGroup li.rpItem a.rpExpandable {
+	background-color: #00543D;
+	color: white;
+}
+
+ul.rpLevel1 li.rpItem a.rpLink {
+	background-color: white;
+	color: #00543D;
+	background-image: none;
+	border-color: #00543D;
+}
+
+
+ul.rpLevel1 li.rpItem a.rpSelected {
+	color: white;
+}

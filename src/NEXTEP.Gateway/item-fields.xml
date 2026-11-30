@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<field-map>
+
+	<ITEM itemclass="" buttontext="hello" />
+
+	<field source='Category' destination='itemclass' />
+	<field source='category' destination='itemclass' />
+	<field source='CATEGORY' destination='itemclass' />
+	<field source='Subcategory' destination='childitemclass' />
+	<field source='SUBCATEGORY' destination='childitemclass' />
+	<field source='subcategory' destination='childitemclass' />
+	<field source='SubCategory' destination='childitemclass' />
+
+	<field source='Item Name' destination='buttontext' />
+	<field source='Item Name' destination='receipttext' />
+	<field source='Item Name' destination='kitchentext' />
+	<field source='ITEM NAME' destination='buttontext' />
+	<field source='ITEM NAME' destination='receipttext' />
+	<field source='ITEM NAME' destination='kitchentext' />
+
+	<field source='Kitchen Text' destination='kitchentext' />
+	<field source='KitchenText' destination='kitchentext' />
+	<field source='kitchentext' destination='kitchentext' />
+	<field source='ReceiptText' destination='receipttext' />
+	<field source='receipttext' destination='receipttext' />
+	<field source='Receipt Text' destination='receipttext' />
+	<field source='Button Text' destination='buttontext' />
+	<field source='ButtonText' destination='buttontext' />
+	<field source='buttontext' destination='buttontext' />
+	<field source='POS Text' destination='postext' />
+	<field source='POSText' destination='postext' />
+	<field source='postext' destination='postext' />
+	<field source='Description' destination='descriptiontext' />
+	<field source='description' destination='descriptiontext' />
+	<field source='DESCRIPTION' destination='descriptiontext' />
+	<field source='Menu Board Description' destination='menuboarddescription' />
+	<field source='MenuBoardDescription' destination='menuboarddescription' />
+	<field source='menuboarddescription' destination='menuboarddescription' />
+	<field source='Menu Board Text' destination='menuboardtext' />
+	<field source='MenuBoardText' destination='menuboardtext' />
+	<field source='menuboardtext' destination='menuboardtext' />
+	<field source='Menu Board Image' destination='menuboardimage' />
+	<field source='MenuBoardImage' destination='menuboardimage' />
+	<field source='menuboardimage' destination='menuboardimage' />
+	<field source='Build Group' destination='buildgroup' />
+	<field source='BuildGroup' destination='buildgroup' />
+	<field source='buildgroup' destination='buildgroup' />
+	<field source='New' destination='newflag' />
+	<field source='NEW' destination='newflag' />
+	<field source='new' destination='newflag' />
+	<field source='POSID' destination='posid' />
+	<field source='POSId' destination='posid' />
+	<field source='posid' destination='posid' />
+	<field source='price' destination='price' />
+	<field source='Price' destination='price' />
+	<field source='PRICE' destination='price' />
+	<field source='ENABLED' destination='enabled' />
+	<field source='Enabled' destination='enabled' />
+	<field source='enabled' destination='enabled' />
+
+	<field source='LookupOnly' destination='lookuponly' />
+	<field source='lookuponly' destination='lookuponly' />
+	<field source='LOOKUPONLY' destination='lookuponly' />
+	<field source='Lookup Only' destination='lookuponly' />
+	<field source='lookup' destination='lookuponly' />
+	<field source='LOOKUP' destination='lookuponly' />
+	<field source='IsLookupOnly' destination='lookuponly' />
+	<field source='islookuponly' destination='lookuponly' />
+
+	<field source='Image' destination='image' />
+	<field source='IMAGE' destination='image' />
+	<field source='Item or Mod' destination='itemtype' />
+	<field source='ITEM OR MOD' destination='itemtype' />
+	<field source='Daypart' destination='daypart' />
+	<field source='DAYPART' destination='daypart' />
+	<field source='daypart' destination='daypart' />
+	<field source='Build Group' destination='buildgroup' />
+	<field source='BuildGroup' destination='buildgroup' />
+	<field source='BUILDGROUP' destination='buildgroup' />
+	<field source='buildgroup' destination='buildgroup' />
+	<field source='Alcohol' destination='alcoholflag' />
+	<field source='ALCOHOL' destination='alcoholflag' />
+	<field source='Sale' destination='saleflag' />
+	<field source='sale' destination='saleflag' />
+	<field source='SALE' destination='saleflag' />
+	<field source='Upsell' destination='upsellflag' />
+	<field source='UPSELL' destination='upsellflag' />
+	<field source='Unit' destination='unitflag' />
+	<field source='unit' destination='unitflag' />
+	<field source='UNIT' destination='unitflag' />
+
+	<field source='SLICE' destination='unitofmeasureslice' />
+	<field source='slice' destination='unitofmeasureslice' />
+	<field source='Slice' destination='unitofmeasureslice' />
+	<field source='POUND' destination='unitofmeasurepound' />
+	<field source='pound' destination='unitofmeasurepound' />
+	<field source='Pound' destination='unitofmeasurepound' />
+	<field source='CONTAINER' destination='unitofmeasurecontainer' />
+	<field source='container' destination='unitofmeasurecontainer' />
+	<field source='Container' destination='unitofmeasurecontainer' />
+	<field source='QUANTITY' destination='unitofmeasurequantity' />
+	<field source='quantity' destination='unitofmeasurequantity' />
+	<field source='Quantity' destination='unitofmeasurequantity' />
+
+	<field source='attr0' destination='attr-name0' />
+	<field source='attr1' destination='attr-name1' />
+	<field source='attr2' destination='attr-name2' />
+	<field source='attr3' destination='attr-name3' />
+	<field source='attr4' destination='attr-name4' />
+	<field source='attr5' destination='attr-name5' />
+	<field source='attr6' destination='attr-name6' />
+	<field source='attr7' destination='attr-name7' />
+	<field source='attr8' destination='attr-name8' />
+	<field source='attr9' destination='attr-name9' />
+	<field source='attr10' destination='attr-name10' />
+	<field source='attr11' destination='attr-name11' />
+	<field source='attr12' destination='attr-name12' />
+	<field source='attr13' destination='attr-name13' />
+	<field source='attr14' destination='attr-name14' />
+	<field source='attr15' destination='attr-name15' />
+	<field source='attr16' destination='attr-name16' />
+	<field source='attr17' destination='attr-name17' />
+	<field source='attr18' destination='attr-name18' />
+	<field source='attr19' destination='attr-name19' />
+
+	<field source='attrvalue0' destination='attr-value0' />
+	<field source='attrvalue1' destination='attr-value1' />
+	<field source='attrvalue2' destination='attr-value2' />
+	<field source='attrvalue3' destination='attr-value3' />
+	<field source='attrvalue4' destination='attr-value4' />
+	<field source='attrvalue5' destination='attr-value5' />
+	<field source='attrvalue6' destination='attr-value6' />
+	<field source='attrvalue7' destination='attr-value7' />
+	<field source='attrvalue8' destination='attr-value8' />
+	<field source='attrvalue9' destination='attr-value9' />
+	<field source='attrvalue10' destination='attr-value10' />
+	<field source='attrvalue11' destination='attr-value11' />
+	<field source='attrvalue12' destination='attr-value12' />
+	<field source='attrvalue13' destination='attr-value13' />
+	<field source='attrvalue14' destination='attr-value14' />
+	<field source='attrvalue15' destination='attr-value15' />
+	<field source='attrvalue16' destination='attr-value16' />
+	<field source='attrvalue17' destination='attr-value17' />
+	<field source='attrvalue18' destination='attr-value18' />
+	<field source='attrvalue19' destination='attr-value19' />
+
+	<field source='attr20' destination='attr-name20' />
+	<field source='attr21' destination='attr-name21' />
+	<field source='attr22' destination='attr-name22' />
+	<field source='attr23' destination='attr-name23' />
+	<field source='attr24' destination='attr-name24' />
+	<field source='attr25' destination='attr-name25' />
+	<field source='attr26' destination='attr-name26' />
+	<field source='attr27' destination='attr-name27' />
+	<field source='attr28' destination='attr-name28' />
+	<field source='attr29' destination='attr-name29' />
+	<field source='attr30' destination='attr-name30' />
+	<field source='attr31' destination='attr-name31' />
+	<field source='attr32' destination='attr-name32' />
+	<field source='attr33' destination='attr-name33' />
+	<field source='attr34' destination='attr-name34' />
+	<field source='attr35' destination='attr-name35' />
+	<field source='attr36' destination='attr-name36' />
+	<field source='attr37' destination='attr-name37' />
+	<field source='attr38' destination='attr-name38' />
+	<field source='attr39' destination='attr-name39' />
+
+	<field source='attrvalue20' destination='attr-value20' />
+	<field source='attrvalue21' destination='attr-value21' />
+	<field source='attrvalue22' destination='attr-value22' />
+	<field source='attrvalue23' destination='attr-value23' />
+	<field source='attrvalue24' destination='attr-value24' />
+	<field source='attrvalue25' destination='attr-value25' />
+	<field source='attrvalue26' destination='attr-value26' />
+	<field source='attrvalue27' destination='attr-value27' />
+	<field source='attrvalue28' destination='attr-value28' />
+	<field source='attrvalue29' destination='attr-value29' />
+	<field source='attrvalue30' destination='attr-value30' />
+	<field source='attrvalue31' destination='attr-value31' />
+	<field source='attrvalue32' destination='attr-value32' />
+	<field source='attrvalue33' destination='attr-value33' />
+	<field source='attrvalue34' destination='attr-value34' />
+	<field source='attrvalue35' destination='attr-value35' />
+	<field source='attrvalue36' destination='attr-value36' />
+	<field source='attrvalue37' destination='attr-value37' />
+	<field source='attrvalue38' destination='attr-value38' />
+	<field source='attrvalue39' destination='attr-value39' />
+
+	<field source='attr40' destination='attr-name40' />
+	<field source='attr41' destination='attr-name41' />
+	<field source='attr42' destination='attr-name42' />
+	<field source='attr43' destination='attr-name43' />
+	<field source='attr44' destination='attr-name44' />
+	<field source='attr45' destination='attr-name45' />
+	<field source='attr46' destination='attr-name46' />
+	<field source='attr47' destination='attr-name47' />
+	<field source='attr48' destination='attr-name48' />
+	<field source='attr49' destination='attr-name49' />
+	<field source='attr50' destination='attr-name50' />
+	<field source='attr51' destination='attr-name51' />
+	<field source='attr52' destination='attr-name52' />
+	<field source='attr53' destination='attr-name53' />
+	<field source='attr54' destination='attr-name54' />
+	<field source='attr55' destination='attr-name55' />
+	<field source='attr56' destination='attr-name56' />
+	<field source='attr57' destination='attr-name57' />
+	<field source='attr58' destination='attr-name58' />
+	<field source='attr59' destination='attr-name59' />
+
+	<field source='attrvalue40' destination='attr-value40' />
+	<field source='attrvalue41' destination='attr-value41' />
+	<field source='attrvalue42' destination='attr-value42' />
+	<field source='attrvalue43' destination='attr-value43' />
+	<field source='attrvalue44' destination='attr-value44' />
+	<field source='attrvalue45' destination='attr-value45' />
+	<field source='attrvalue46' destination='attr-value46' />
+	<field source='attrvalue47' destination='attr-value47' />
+	<field source='attrvalue48' destination='attr-value48' />
+	<field source='attrvalue49' destination='attr-value49' />
+	<field source='attrvalue50' destination='attr-value50' />
+	<field source='attrvalue51' destination='attr-value51' />
+	<field source='attrvalue52' destination='attr-value52' />
+	<field source='attrvalue53' destination='attr-value53' />
+	<field source='attrvalue54' destination='attr-value54' />
+	<field source='attrvalue55' destination='attr-value55' />
+	<field source='attrvalue56' destination='attr-value56' />
+	<field source='attrvalue57' destination='attr-value57' />
+	<field source='attrvalue58' destination='attr-value58' />
+	<field source='attrvalue59' destination='attr-value59' />
+
+	<field source='attr60' destination='attr-name60' />
+	<field source='attr61' destination='attr-name61' />
+	<field source='attr62' destination='attr-name62' />
+	<field source='attr63' destination='attr-name63' />
+	<field source='attr64' destination='attr-name64' />
+	<field source='attr65' destination='attr-name65' />
+	<field source='attr66' destination='attr-name66' />
+	<field source='attr67' destination='attr-name67' />
+	<field source='attr68' destination='attr-name68' />
+	<field source='attr69' destination='attr-name69' />
+	<field source='attr70' destination='attr-name70' />
+	<field source='attr71' destination='attr-name71' />
+	<field source='attr72' destination='attr-name72' />
+	<field source='attr73' destination='attr-name73' />
+	<field source='attr74' destination='attr-name74' />
+	<field source='attr75' destination='attr-name75' />
+	<field source='attr76' destination='attr-name76' />
+	<field source='attr77' destination='attr-name77' />
+	<field source='attr78' destination='attr-name78' />
+	<field source='attr79' destination='attr-name79' />
+
+	<field source='attrvalue60' destination='attr-value60' />
+	<field source='attrvalue61' destination='attr-value61' />
+	<field source='attrvalue62' destination='attr-value62' />
+	<field source='attrvalue63' destination='attr-value63' />
+	<field source='attrvalue64' destination='attr-value64' />
+	<field source='attrvalue65' destination='attr-value65' />
+	<field source='attrvalue66' destination='attr-value66' />
+	<field source='attrvalue67' destination='attr-value67' />
+	<field source='attrvalue68' destination='attr-value68' />
+	<field source='attrvalue69' destination='attr-value69' />
+	<field source='attrvalue70' destination='attr-value70' />
+	<field source='attrvalue71' destination='attr-value71' />
+	<field source='attrvalue72' destination='attr-value72' />
+	<field source='attrvalue73' destination='attr-value73' />
+	<field source='attrvalue74' destination='attr-value74' />
+	<field source='attrvalue75' destination='attr-value75' />
+	<field source='attrvalue76' destination='attr-value76' />
+	<field source='attrvalue77' destination='attr-value77' />
+	<field source='attrvalue78' destination='attr-value78' />
+	<field source='attrvalue79' destination='attr-value79' />
+
+	<field source='attr80' destination='attr-name80' />
+	<field source='attr81' destination='attr-name81' />
+	<field source='attr82' destination='attr-name82' />
+	<field source='attr83' destination='attr-name83' />
+	<field source='attr84' destination='attr-name84' />
+	<field source='attr85' destination='attr-name85' />
+	<field source='attr86' destination='attr-name86' />
+	<field source='attr87' destination='attr-name87' />
+	<field source='attr88' destination='attr-name88' />
+	<field source='attr89' destination='attr-name89' />
+	<field source='attr90' destination='attr-name90' />
+	<field source='attr91' destination='attr-name91' />
+	<field source='attr92' destination='attr-name92' />
+	<field source='attr93' destination='attr-name93' />
+	<field source='attr94' destination='attr-name94' />
+	<field source='attr95' destination='attr-name95' />
+	<field source='attr96' destination='attr-name96' />
+	<field source='attr97' destination='attr-name97' />
+	<field source='attr98' destination='attr-name98' />
+	<field source='attr99' destination='attr-name99' />
+
+	<field source='attrvalue80' destination='attr-value80' />
+	<field source='attrvalue81' destination='attr-value81' />
+	<field source='attrvalue82' destination='attr-value82' />
+	<field source='attrvalue83' destination='attr-value83' />
+	<field source='attrvalue84' destination='attr-value84' />
+	<field source='attrvalue85' destination='attr-value85' />
+	<field source='attrvalue86' destination='attr-value86' />
+	<field source='attrvalue87' destination='attr-value87' />
+	<field source='attrvalue88' destination='attr-value88' />
+	<field source='attrvalue89' destination='attr-value89' />
+	<field source='attrvalue90' destination='attr-value90' />
+	<field source='attrvalue91' destination='attr-value91' />
+	<field source='attrvalue92' destination='attr-value92' />
+	<field source='attrvalue93' destination='attr-value93' />
+	<field source='attrvalue94' destination='attr-value94' />
+	<field source='attrvalue95' destination='attr-value95' />
+	<field source='attrvalue96' destination='attr-value96' />
+	<field source='attrvalue97' destination='attr-value97' />
+	<field source='attrvalue98' destination='attr-value98' />
+	<field source='attrvalue99' destination='attr-value99' />
+
+	<field source='pricelevel0' destination='pricelevel0' />
+	<field source='pricelevel1' destination='pricelevel1' />
+	<field source='pricelevel2' destination='pricelevel2' />
+	<field source='pricelevel3' destination='pricelevel3' />
+	<field source='pricelevel4' destination='pricelevel4' />
+	<field source='pricelevel5' destination='pricelevel5' />
+	<field source='pricelevel6' destination='pricelevel6' />
+	<field source='pricelevel7' destination='pricelevel7' />
+	<field source='pricelevel8' destination='pricelevel8' />
+	<field source='pricelevel9' destination='pricelevel9' />
+	<field source='pricelevel10' destination='pricelevel10' />
+	<field source='pricelevel11' destination='pricelevel11' />
+	<field source='pricelevel12' destination='pricelevel12' />
+	<field source='pricelevel13' destination='pricelevel13' />
+	<field source='pricelevel14' destination='pricelevel14' />
+	<field source='pricelevel15' destination='pricelevel15' />
+	<field source='pricelevel16' destination='pricelevel16' />
+	<field source='pricelevel17' destination='pricelevel17' />
+	<field source='pricelevel18' destination='pricelevel18' />
+	<field source='pricelevel19' destination='pricelevel19' />
+	<field source='pricelevel20' destination='pricelevel20' />
+	<field source='pricelevel21' destination='pricelevel21' />
+	<field source='pricelevel22' destination='pricelevel22' />
+	<field source='pricelevel23' destination='pricelevel23' />
+	<field source='pricelevel24' destination='pricelevel24' />
+	<field source='pricelevel25' destination='pricelevel25' />
+	<field source='pricelevel26' destination='pricelevel26' />
+	<field source='pricelevel27' destination='pricelevel27' />
+	<field source='pricelevel28' destination='pricelevel28' />
+
+	<field source='price0' destination='price0' />
+	<field source='price1' destination='price1' />
+	<field source='price2' destination='price2' />
+	<field source='price3' destination='price3' />
+	<field source='price4' destination='price4' />
+	<field source='price5' destination='price5' />
+	<field source='price6' destination='price6' />
+	<field source='price7' destination='price7' />
+	<field source='price8' destination='price8' />
+	<field source='price9' destination='price9' />
+	<field source='price10' destination='price10' />
+	<field source='price11' destination='price11' />
+	<field source='price12' destination='price12' />
+	<field source='price13' destination='price13' />
+	<field source='price14' destination='price14' />
+	<field source='price15' destination='price15' />
+	<field source='price16' destination='price16' />
+	<field source='price17' destination='price17' />
+	<field source='price18' destination='price18' />
+	<field source='price19' destination='price19' />
+	<field source='price20' destination='price20' />
+	<field source='price21' destination='price21' />
+	<field source='price22' destination='price22' />
+	<field source='price23' destination='price23' />
+	<field source='price24' destination='price24' />
+	<field source='price25' destination='price25' />
+	<field source='price26' destination='price26' />
+	<field source='price27' destination='price27' />
+	<field source='price28' destination='price28' />
+
+	<field source='priceupsell1' destination='priceupsell1' />
+	<field source='priceupsell2' destination='priceupsell2' />
+	<field source='priceupsell3' destination='priceupsell3' />
+	<field source='priceupsell4' destination='priceupsell4' />
+	<field source='priceupsell5' destination='priceupsell5' />
+
+	<field source='priceimage1' destination='priceimage1' />
+	<field source='priceimage2' destination='priceimage2' />
+	<field source='priceimage3' destination='priceimage3' />
+	<field source='priceimage4' destination='priceimage4' />
+	<field source='priceimage5' destination='priceimage5' />
+
+	<field source='pricebuttontext1' destination='pricebuttontext1' />
+	<field source='pricebuttontext2' destination='pricebuttontext2' />
+	<field source='pricebuttontext3' destination='pricebuttontext3' />
+	<field source='pricebuttontext4' destination='pricebuttontext4' />
+	<field source='pricebuttontext5' destination='pricebuttontext5' />
+
+	<field source='upsell1' destination='upsell1' />
+	<field source='upsell2' destination='upsell2' />
+	<field source='upsell3' destination='upsell3' />
+	<field source='upsell4' destination='upsell4' />
+	<field source='upsell5' destination='upsell5' />
+	<field source='upsell6' destination='upsell6' />
+	<field source='upsell7' destination='upsell7' />
+	<field source='upsell8' destination='upsell8' />
+	<field source='upsell9' destination='upsell9' />
+	<field source='upsell10' destination='upsell10' />
+
+	<field source='recipe0' destination='recipe0' />
+	<field source='recipe1' destination='recipe1' />
+	<field source='recipe2' destination='recipe2' />
+	<field source='recipe3' destination='recipe3' />
+	<field source='recipe4' destination='recipe4' />
+	<field source='recipe5' destination='recipe5' />
+	<field source='recipe6' destination='recipe6' />
+	<field source='recipe7' destination='recipe7' />
+	<field source='recipe8' destination='recipe8' />
+	<field source='recipe9' destination='recipe9' />
+	<field source='recipe10' destination='recipe10' />
+	<field source='recipe11' destination='recipe11' />
+	<field source='recipe12' destination='recipe12' />
+	<field source='recipe13' destination='recipe13' />
+	<field source='recipe14' destination='recipe14' />
+	<field source='recipe15' destination='recipe15' />
+	<field source='recipe16' destination='recipe16' />
+	<field source='recipe17' destination='recipe17' />
+	<field source='recipe18' destination='recipe18' />
+	<field source='recipe19' destination='recipe19' />
+	<field source='recipe20' destination='recipe20' />
+
+	<field source='suggested0' destination='suggested0' />
+	<field source='suggested1' destination='suggested1' />
+	<field source='suggested2' destination='suggested2' />
+	<field source='suggested3' destination='suggested3' />
+	<field source='suggested4' destination='suggested4' />
+	<field source='suggested5' destination='suggested5' />
+	<field source='suggested6' destination='suggested6' />
+	<field source='suggested7' destination='suggested7' />
+	<field source='suggested8' destination='suggested8' />
+	<field source='suggested9' destination='suggested9' />
+	<field source='suggested10' destination='suggested10' />
+	<field source='suggested11' destination='suggested11' />
+	<field source='suggested12' destination='suggested12' />
+	<field source='suggested13' destination='suggested13' />
+	<field source='suggested14' destination='suggested14' />
+	<field source='suggested15' destination='suggested15' />
+	<field source='suggested16' destination='suggested16' />
+	<field source='suggested17' destination='suggested17' />
+	<field source='suggested18' destination='suggested18' />
+	<field source='suggested19' destination='suggested19' />
+	<field source='suggested20' destination='suggested20' />
+
+</field-map>

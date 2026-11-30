@@ -1,0 +1,47 @@
+﻿@using NEXTEP.Gateway.Areas.DashBoard.Models
+@model TotalSalesByStationViewModels
+
+<style>
+    .row-bordered-header:after {
+  content: "";
+  display: block;
+  border-bottom: 2px solid #ccc;
+  margin: 0 15px;
+}
+    .row-bordered:after {
+  content: "";
+  display: block;
+  border-bottom: 1px solid #ccc;
+  margin: 0 15px;
+}
+</style>
+
+<div class="media">
+    <div class="media-body">
+        <div class="row row-bordered-header">
+            <div class="col-md-4 text-left">
+                <div class="beastieSubHeading beastieSubHeadingBold">Station Id</div>
+            </div>
+            <div class="col-md-4 text-right">
+                <div class="beastieSubHeading beastieSubHeadingBold">Total Sales</div>
+            </div>
+            <div class="col-md-4 text-right">
+                <div class="beastieSubHeading beastieSubHeadingBold">Number of Orders</div>
+            </div>
+        </div>
+        @foreach (TotalSalesByStationViewModel TotalSales in Model.TotalSalesByStation)
+        {
+            <div class="row row-bordered">
+                <div class="col-md-4 text-left overflowText">
+                    @Html.DisplayFor(m => TotalSales.StationId)
+                </div>
+                <div class="col-md-4 text-right">
+                    @Html.DisplayFor(m => TotalSales.TotalSales)
+                </div>
+                <div class="col-md-4 text-right">
+                    @Html.DisplayFor(m => TotalSales.TotalTransactions)
+                </div>
+            </div>
+        }
+    </div>
+</div>

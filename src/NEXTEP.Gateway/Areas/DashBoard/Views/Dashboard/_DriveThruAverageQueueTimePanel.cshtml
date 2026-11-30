@@ -1,0 +1,10 @@
+﻿@model NEXTEP.Gateway.Areas.DashBoard.Models.DriveThruAverageQueueTimeViewModel
+
+<div class="media">
+    <div class="media-body">
+        <div class="performancemetrics text-center">
+            <div class="beastieHeading">@Html.DisplayFor(m => m.DriveThruAverageQueueTime) (m:ss)</div>
+            <div class="beastieSubHeading">(@Html.DisplayFor(m => m.TransactionCount) Orders)</div>
+        </div>
+    </div>
+</div>

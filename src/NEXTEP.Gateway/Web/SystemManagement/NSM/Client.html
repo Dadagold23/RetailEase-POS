@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js">
+<!--<![endif]-->
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width">
+    <title></title>
+    <link href="css/normalize.css" rel="stylesheet">
+    <link href="css/main.css" rel="stylesheet">
+    <link href="css/shared.css" rel="stylesheet"><!-- items shared between system management and mysystem -->
+    <link href="css/toastr.css" rel="stylesheet">
+    <link href="//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css" rel="stylesheet">
+    <link href="css/jquery-ui-1.10.3.custom.min.css" rel="stylesheet">
+    <link href="css/jquery.colorpicker.css" rel="stylesheet">
+</head>
+<body>
+    <div class="absolutecontainer">
+        <nav class="navbar-primary">
+            <a href="#" class="btn-expand-collapse"><i id="navbarIcon" class="fa fa-angle-double-left" aria-hidden="true"></i> </a>
+            <ul class="navbar-primary-menu">
+                <li id="submenu">
+                    <h2 class="ClientName"></h2>
+                    <span class="header">Client</span>
+
+                    <a href="#/barcodescanner" tabindex="-1">
+                        Barcode/RFID Scanner
+                        <i class="fa fa-exclamation-triangle fa-fw" style="color: red; display: none;" data-bind="visible: barcodescanner()"></i>
+                    </a>
+
+                    <a class="FoundationOnly" href="#/biometricdevice" tabindex="-1">
+                        biometric device
+                        <i class="fa fa-exclamation-triangle fa-fw" style="color: red; display: none;" data-bind="visible: biometricdevice()"></i>
+                    </a>
+
+                    <a class="FoundationOnly" href="#/cashhandler" tabindex="-1">
+                        cash handler
+                        <i class="fa fa-exclamation-triangle fa-fw" style="color: red; display: none;" data-bind="visible: cashhandler()"></i>
+                    </a>
+
+                    <a href="#/clientui" tabindex="-1">
+                        Client UI
+                        <i class="fa fa-exclamation-triangle fa-fw" style="color: red; display: none;" data-bind="visible: clientui()"></i>
+                    </a>
+
+                    <a href="#/configSections" class="FoundationOnly" tabindex="-1">
+                        config Sections
+                        <i class="fa fa-exclamation-triangle fa-fw" style="color: red; display: none;" data-bind="visible : configSections()"></i>
+                    </a>
+
+                    <a class="FoundationOnly" href="#/customerdisplay" tabindex="-1">
+                        customer display
+                        <i class="fa fa-exclamation-triangle fa-fw" style="color: red; display: none;" data-bind="visible: customerdisplay()"></i>
+                    </a>
+
+                    <a href="#/movie" tabindex="-1">
+                        Kiosk Movie
+                        <i class="fa fa-exclamation-triangle fa-fw" style="color: red; display: none;" data-bind="visible: movie()"></i>
+                    </a>
+
+                    <a href="#/logging" tabindex="-1">
+                        logging
+                        <i class="fa fa-exclamation-triangle fa-fw" style="color: red; display: none;" data-bind="visible: logging()"></i>
+                    </a>
+
+                    <a href="#/msr" tabindex="-1">
+                        Magnetic Stripe Reader
+                        <i class="fa fa-exclamation-triangle fa-fw" style="color: red; display: none;" data-bind="visible: msr()"></i>
+                    </a>
+
+                    <a class="FoundationOnly" href="#/pager" tabindex="-1">
+                        pager
+                        <i class="fa fa-exclamation-triangle fa-fw" style="color: red; display: none;" data-bind="visible: pager()"></i>
+                    </a>
+
+                    <a href="#/clientprinter" tabindex="-1">
+                        printer
+                        <i class="fa fa-exclamation-triangle fa-fw" style="color: red; display: none;" data-bind="visible: clientprinter()"></i>
+                    </a>
+
+                    <a class="FoundationOnly" href="#/scaledevice" tabindex="-1">
+                        scale device
+                        <i class="fa fa-exclamation-triangle fa-fw" style="color: red; display: none;" data-bind="visible: scaledevice()"></i>
+                    </a>
+
+                    <a href="#/serverip" tabindex="-1">
+                        server ip
+                        <i class="fa fa-exclamation-triangle fa-fw" style="color: red; display: none;" data-bind="visible: serverip()"></i>
+                    </a>
+
+                    <a class="FoundationOnly" href="#/turnstileinterface" tabindex="-1">
+                        turnstile interface
+                        <i class="fa fa-exclamation-triangle fa-fw" style="color: red; display: none;" data-bind="visible: turnstileinterface()"></i>
+                    </a>
+
+
+                </li>
+            </ul>
+        </nav>
+            <div id="content" class="content">
+                <!--Error-->
+                <div id="ErrorPage" style="display: none">
+                    <div class="container">
+                        <div class="info">
+                            <h2>NEXTEP SYSTEMS</h2>
+                            <h2>Critical Error!</h2>
+                            <p>An Error happened, Please try a refresh or contact Development</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!--configSections-->
+                <div id="configSections" class="NexPanel" style="display: none">
+                    <div class="page-header"><h1>Config Sections</h1></div>
+
+                    <form action="#/post/configSections" method="post">
+                        <ul id="configsectiondisplay"></ul>
+                    </form>
+                </div>
+
+                <!--Barcode Scanner-->
+                <div id="barcodescanner" class="NexPanel" style="display: none">
+                    <div class="page-header">
+                        <h1>Barcode/RFID Scanner</h1>
+                    </div>
+                    <form action="#/post/barcodescanner" method="post">
+                        <div class="control-group">
+                            <label for="barcodeenabled">Enabled: </label>
+                            <div class="checkbox">
+                                <input id="barcodeenabled" type="checkbox" data-bind="checked: barcodeenabled">
+                                <label for="barcodeenabled"></label>
+                            </div>
+                        </div>
+
+                        <div data-bind="css: { 'hidden': !barcodeenabled() }">
+                            <div class="control-group">
+                                <label for="barcodetype">Type: </label>
+                                <select id="barcodetype" data-bind="options: ViewModelOptions.barcodetypes, optionsText: 'disp', optionsValue: 'val', value: barcodetype, css: { 'required': barcodeenabled() }"></select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="barcodeport">Port: </label>
+                                <input type="number" min="0" max="999" class="number digit" name="barcodeport" id="barcodeport" data-bind="value: barcodeport, css: { 'required': barcodeenabled() }">
+                            </div>
+
+                            <div class="control-group" style="display: none">
+                                <label for="barcodedatalength">Data Length: </label>
+                                <input type="number" min="0" max="999" class="number digit" name="barcodedatalength" id="barcodedatalength" data-bind="value: barcodedatalength">
+                            </div>
+
+                            <div class="control-group" style="display: none">
+                                <label for="barcodetracklength">Track Length: </label>
+                                <input type="number" min="0" max="999" class="number digit" name="barcodetracklength" id="barcodetracklength" data-bind="value: barcodetracklength">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!--Cash Handler-->
+                <div id="cashhandler" class="FoundationOnly NexPanel" style="display: none">
+                    <div class="page-header">
+                        <h1>Cash Handler</h1>
+                    </div>
+                    <form action="#/post/cashhandler" method="post">
+
+                        <div class="control-group">
+                            <label for="cashmachineenabled">Enabled:</label>
+                            <div class="checkbox">
+                                <input id="cashmachineenabled" type="checkbox" data-bind="checked: cashmachineenabled">
+                                <label for="cashmachineenabled"></label>
+                            </div>
+                        </div>
+
+                        <div data-bind="css: { 'hidden': !cashmachineenabled() }">
+                            <div class="control-group">
+                                <label for="acceptorport">Acceptor Port: </label>
+                                <input name="acceptorport" id="acceptorport" type="number" min="0" max="999" class="number digit" data-bind="value: acceptorport, css: { required: cashmachineenabled() }">
+                            </div>
+
+                            <div class="control-group">
+                                <label for="lgdispenserport">LG Dispenser Port: </label>
+                                <input name="lgdispenserport" id="lgdispenserport" type="number" min="0" max="999" class="number digit" data-bind="value: lgdispenserport, css: { required: cashmachineenabled() }">
+                            </div>
+
+                            <div class="control-group">
+                                <label for="fujitsudispenserport">Fujitsu Dispenser Port: </label>
+                                <input name="fujitsudispenserport" id="fujitsudispenserport" type="number" min="0" max="999" class="number digit" data-bind="value: fujitsudispenserport, css: { required: cashmachineenabled() }">
+                            </div>
+
+                            <div class="control-group">
+                                <label for="telequipdevicename">Telequip Device Name: </label>
+                                <input id="telequipdevicename" type="text" data-bind="value: telequipdevicename, css: { required: cashmachineenabled() }">
+                            </div>
+
+                            <div class="control-group">
+                                <label for="cashmachinetype">Cash Machine Type: </label>
+                                <select id="cashmachinetype" data-bind="options: ViewModelOptions.cashmachinetypes, optionsText: 'disp', optionsValue: 'val', value: cashmachinetype, css: { required: cashmachineenabled() }"></select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="cashandcoindevicetype">Cash and Coin Device Type: </label>
+                                <select id="cashandcoindevicetype" data-bind="options: ViewModelOptions.cashandcoindevicetypes, optionsText: 'disp', optionsValue: 'val', value: cashandcoindevicetype, css: { required: cashmachineenabled() }"></select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="cashandcoincointype">Cash and Coin Coin Type: </label>
+                                <select id="cashandcoincointype" data-bind="options: ViewModelOptions.cashandcoincointypes, optionsText: 'disp', optionsValue: 'val', value: cashandcoincointype, css: { required: cashmachineenabled() }"></select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!--logging-->
+                <div id="logging" class="NexPanel" style="display: none">
+                    <div class="page-header">
+                        <h1>Logging</h1>
+                    </div>
+                    <form action="#/post/logging" method="post">
+
+                        <div class="control-group">
+                            <label>Logging Level: </label>
+                            <select name="logginglevel" class="required" data-bind="options: ViewModelOptions.logginglevels, optionsText: 'disp', optionsValue: 'val', value: logginglevel"></select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="casheloggingenabled">Cash Logging Enabled: </label>
+                            <div class="checkbox">
+                                <input id="casheloggingenabled" type="checkbox" data-bind="checked: casheloggingenabled">
+                                <label for="casheloggingenabled"></label>
+                            </div>
+                        </div>
+
+
+                    </form>
+                </div>
+
+                <!--Movie-->
+                <div id="movie" class="NexPanel" style="display: none">
+                    <div class="page-header">
+                        <h1>Movie</h1>
+                    </div>
+                    <p>Location of the kiosk movie to launch on start up.</p>
+
+                    <form action="#/post/movie" method="post">
+
+                        <div class="control-group">
+                            <label>Path: </label>
+                            <input id="moviepath" class="required" type="text" data-bind="value: moviepath">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Scale Mode: </label>
+                            <select id="moviescalemode" class="required" data-bind="options: ViewModelOptions.moviescalemodes, optionsText: 'disp', optionsValue: 'val', value: moviescalemode"></select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="gpudisabled">UX GPU Disabled: </label>
+                            <div class="checkbox">
+                                <input id="gpudisabled" type="checkbox" data-bind="checked: gpudisabled">
+                                <label for="gpudisabled"></label>
+                            </div>
+                            <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This option should only be disabled on the shuttle device when used for UX Kiosk and DMD."></i>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="gpuvsyncdisabled">UX GPU VSYNC Disabled: </label>
+                            <div class="checkbox">
+                                <input id="gpuvsyncdisabled" type="checkbox" data-bind="checked: gpuvsyncdisabled">
+                                <label for="gpuvsyncdisabled"></label>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+                <!--Client UI-->
+                <div id="clientui" class="NexPanel" style="display: none">
+                    <div class="page-header">
+                        <h1>Client UI</h1>
+                    </div>
+
+                    <form action="#/post/clientui" method="post">
+
+                        <div class="control-group">
+                            <label>PCID: </label>
+                            <input id="clientpcid" class="" type="text" data-bind="value: clientpcid">
+                        </div>
+
+                        <div class="control-group">
+                            <label>Client Type: </label>
+                            <select id="clienttype" class="required" data-bind="options: ViewModelOptions.clienttypes, optionsText: 'disp', optionsValue: 'val', value: clienttype"></select>
+                        </div>
+
+                        <div class="control-group FoundationOnly" data-bind="visible: clienttype() !== 'TCPClient'">
+                            <label>Client UI Class: </label>
+                            <select id="clientuiclass" class="required" data-bind="options: ViewModelOptions.clientuiclasses, optionsText: 'disp', optionsValue: 'val', value: clientuiclass"></select>
+                        </div>
+
+                        <div class="control-group FoundationOnly" data-bind="visible: clienttype() !== 'TCPClient'">
+                            <label>Client UI Assembly: </label>
+                            <input id="clientuiassembly" class="" readonly="readonly" disabled="disabled" type="text" data-bind="value: clientuiassembly">
+                        </div>
+
+                    </form>
+                </div>
+
+                <!--MSR-->
+                <div id="msr" class="NexPanel" style="display: none">
+                    <div class="page-header">
+                        <h1>Magnetic Stripe Reader</h1>
+                    </div>
+                    <p>Type of Magnetic Stripe Reader installed on the kiosk.</p>
+                    <form action="#/post/msr" method="post">
+
+                        <div class="control-group">
+                            <label for="msrenabled">Enabled: </label>
+                            <div class="checkbox">
+                                <input id="msrenabled" type="checkbox" data-bind="checked: msrenabled">
+                                <label for="msrenabled"></label>
+                            </div>
+                        </div>
+
+                        <div data-bind="css: { 'hidden': !msrenabled() }">
+                            <!--Type-->
+                            <div class="control-group">
+                                <label for="msrtype">Type: </label>
+                                <select id="msrtype" data-bind="options: ViewModelOptions.msrtypes, optionsText: 'disp', optionsValue: 'val', value: msrtype, css: { required: msrenabled() }"></select>
+                            </div>
+
+                            <!--assembly-->
+                            <div class="control-group">
+                                <label for="msrassembly">Assembly: </label>
+                                <input id="msrassembly" type="text" readonly="readonly" data-bind="value: msrassembly">
+                            </div>
+
+                            <div class="control-group">
+                                <label for="">Port: </label>
+                                <input id="" type="text" data-bind="value: msrport" />
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!--Pager-->
+                <div id="pager" class="FoundationOnly NexPanel" style="display: none">
+                    <div class="page-header">
+                        <h1>Pager</h1>
+                    </div>
+                    <form action="#/post/pager" method="post">
+
+                        <div class="control-group">
+                            <label for="pagerenabled">Enabled: </label>
+                            <div class="checkbox">
+                                <input id="pagerenabled" type="checkbox" data-bind="checked: pagerenabled">
+                                <label for="pagerenabled"></label>
+                            </div>
+                        </div>
+
+                        <div data-bind="css: { 'hidden': !pagerenabled() }">
+                            <!--Type-->
+                            <div class="control-group">
+                                <label for="pagertype">Type: </label>
+                                <select id="pagertype" data-bind="options: ViewModelOptions.pagertypes, optionsText: 'disp', optionsValue: 'val', value: pagertype, css: { required: pagerenabled() }"></select>
+                            </div>
+
+                            <!--assembly-->
+                            <div class="control-group">
+                                <label for="pagerassembly">Assembly: </label>
+                                <input id="pagerassembly" type="text" data-bind="value: pagerassembly, css: { required: pagerenabled() }">
+                            </div>
+
+                            <!--SerialPort-->
+                            <div class="control-group">
+                                <label for="lrsT74C232port">Serial Port: </label>
+                                <input name="lrsT74C232port" id="lrsT74C232port" type="text" data-bind="value: lrsT74C232port, css: { required: pagerenabled() }">
+                            </div>
+
+                            <!--RestaurantId-->
+                            <div class="control-group">
+                                <label for="lrsT74C232restaurantid">Restaurant Id: </label>
+                                <input name="lrsT74C232restaurantid" type="number" min="0" max="999" class="number digit" data-bind="value: lrsT74C232restaurantid, css: { required: pagerenabled() }">
+                            </div>
+
+                            <!--mode-->
+                            <div class="control-group">
+                                <label for="lrsT74C232mode">Mode: </label>
+                                <input id="lrsT74C232mode" type="text" data-bind="value: lrsT74C232mode, css: { required: pagerenabled() }">
+                            </div>
+
+                            <!--power-->
+                            <div class="control-group">
+                                <label for="lrsT74C232power">Power: </label>
+                                <input name="lrsT74C232power" id="lrsT74C232power" type="number" min="0" max="10" class="number digit" data-bind="value: lrsT74C232power, css: { required: pagerenabled() }">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!--Client Printer-->
+                <div id="clientprinter" class="NexPanel" style="display: none">
+                    <div class="page-header">
+                        <h1>Client Printer</h1>
+                    </div>
+                    <form action="#/post/clientprinter" method="post">
+                        <ul class="queues" data-bind="foreach: printqueues">
+                            <li class="queue">
+                                <div>
+
+                                    <div class="inline-control-group">
+                                        <label>Queue Name: </label>
+                                        <input type="text" data-bind="value: $data.data.name" required class="required, uniqueName : true" />
+                                    </div>
+                                    <div class="inline-control-group">
+                                        <label>Type: </label>
+                                        <input type="text" data-bind="value: $data.data.type" class="short" />
+                                    </div>
+                                    <div class="inline-control-group">
+                                        <label>Tender: </label>
+                                        <input type="text" data-bind="value: $data.data.tender" class="short" />
+                                    </div>
+
+                                    <a href="#" class="addBtn" data-bind="click: addPrinter, clickBubble: false">Add Printer</a>
+                                    <a href="#" class="removeBtn" data-bind="click: removePrintQueue, clickBubble: false">X</a>
+                                </div>
+
+                                <ul class="printers" data-bind="foreach: data.queueprinters">
+                                    <li class="printer">
+                                        <label>Printer Name: </label>
+                                        <input type="text" data-bind="value: data.name" required class="required, uniqueName : true" />
+                                        <label>Driver: </label>
+                                        <select class="required" data-bind="value: data.driver,
+	options: ViewModelOptions.drivers,
+	optionsText: 'disp', optionsValue: 'val', uniqueName: true"></select>
+                                        <a href="#" class="removeBtn" data-bind="click: removePrinter.bind($data, $parent), clickBubble: false">X</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <div>
+                            <a href="#" class="addBtn" data-bind="click: addPrintQueue">Add Printer Queue</a>
+                        </div>
+
+
+                        <div class="control-group" data-bind="visible: Windowsvisible">
+                            <label for="Windowsleftmargin">Windows Driver Left Margin: </label>
+                            <input name="Windowsleftmargin" id="Windowsleftmargin" type="number" min="0" max="65535" class="number digit" data-bind="value: Windowsleftmargin">
+                        </div>
+
+                        <div class="control-group" data-bind="visible: Swecoinvisible">
+                            <label for="SwecoinTTPleftmargin">Swecoin TTP Left Margin: </label>
+                            <input name="SwecoinTTPleftmargin" id="SwecoinTTPleftmargin" type="number" min="0" max="65535" class="number digit" data-bind="value: SwecoinTTPleftmargin">
+                        </div>
+
+                        <div class="control-group" data-bind="visible: HPH300visible">
+                            <label for="HPH300leftmargin">HP H300 Left Margin: </label>
+                            <input name="HPH300leftmargin" id="HPH300leftmargin" type="number" min="0" max="65535" class="number digit" data-bind="value: HPH300leftmargin">
+                        </div>
+                        
+                        <div class="control-group" data-bind="visible: EpsonTMT88visible">
+                            <label for="EpsonTMT88leftmargin">Epson TM-T88 Left Margin: </label>
+                            <input name="EpsonTMT88leftmargin" id="EpsonTMT88leftmargin" type="number" min="0" max="65535" class="number digit" data-bind="value: EpsonTMT88leftmargin">
+                        </div>
+
+                        <div class="control-group" data-bind="visible: EpsonTMT88ESCvisible">
+                            <label for="EpsonTMT88ESCleftmargin">Epson TM-T88 ESC Left Margin: </label>
+                            <input name="EpsonTMT88ESCleftmargin" id="EpsonTMT88ESCleftmargin" type="number" min="0" max="65535" class="number digit" data-bind="value: EpsonTMT88ESCleftmargin">
+                        </div>
+
+                        <div class="control-group" data-bind="visible: EpsonTML90visible">
+                            <label for="EpsonTML90leftmargin">Epson TM-L90 Left Margin: </label>
+                            <input name="EpsonTML90leftmargin" id="EpsonTML90leftmargin" type="number" min="0" max="65535" class="number digit" data-bind="value: EpsonTML90leftmargin">
+                        </div>
+
+                        <div class="control-group" data-bind="visible: EpsonTML90ESCvisible">
+                            <label for="EpsonTML90ESCleftmargin">Epson TM-L90 ESC Left Margin: </label>
+                            <input name="EpsonTML90ESCleftmargin" id="EpsonTML90ESCleftmargin" type="number" min="0" max="65535" class="number digit" data-bind="value: EpsonTML90ESCleftmargin">
+                        </div>
+
+                        <div class="control-group" data-bind="visible: FutureLogicGen2visible">
+                            <label for="FutureLogicGen2leftmargin">Future Logic Gen 2 Left Margin: </label>
+                            <input name="FutureLogicGen2leftmargin" id="FutureLogicGen2leftmargin" type="number" min="0" max="65535" class="number digit" data-bind="value: FutureLogicGen2leftmargin">
+                        </div>
+
+                        <div class="control-group" data-bind="visible: FutureLogicGen2visible">
+                            <label for="FutureLogicGen2commport">Future Logic Gen 2 Comm Port: </label>
+                            <input name="FutureLogicGen2commport" id="FutureLogicGen2commport" type="number" min="0" max="65535" class="number digit" data-bind="value: FutureLogicGen2commport">
+                        </div>
+
+                        <div class="control-group" data-bind="visible: FutureLogicEclipsevisible">
+                            <label for="FutureLogicEclipseleftmargin">Future Logic Eclipse Left Margin: </label>
+                            <input name="FutureLogicEclipseleftmargin" id="FutureLogicEclipseleftmargin" type="number" min="0" max="65535" class="number digit" data-bind="value: FutureLogicEclipseleftmargin">
+                        </div>
+
+                        <div class="control-group" data-bind="visible: FutureLogicEclipsevisible">
+                            <label for="FutureLogicEclipsecommport">Future Logic Eclipse Comm Port: </label>
+                            <input name="FutureLogicEclipsecommport" id="FutureLogicEclipsecommport" type="number" min="0" max="65535" class="number digit" data-bind="value: FutureLogicEclipsecommport">
+                        </div>
+
+                    </form>
+                </div>
+
+                <!--Server IP-->
+                <div id="serverip" class="NexPanel" style="display: none">
+                    <div class="page-header">
+                        <h1>Server IP</h1>
+                    </div>
+                    <form action="#/post/serverip" method="post">
+                        <div class="control-group">
+                            <label for="serverip">IP Address: </label>
+                            <input name="serverip" id="serverip" class="ip" type="text" data-bind="value: serverip">
+                        </div>
+
+                        <div class="control-group">
+                            <label for="serverport">Port: </label>
+                            <input name="serverport" id="serverport" type="number" min="0" max="65535" class="number digit" data-bind="value: serverport">
+                        </div>
+
+                        <div class="control-group">
+                            <label for="reconnect">Reconnect: </label>
+                            <input name="reconnect" id="reconnect" type="number" min="5" max="60" class="number digit" data-bind="value: reconnect">
+                        </div>
+
+                        <div class="control-group">
+                            <label for="heartbeattimeout">Heartbeat Timeout: </label>
+                            <input name="heartbeattimeout" id="heartbeattimeout" type="number" min="5" max="60" class="number digit" data-bind="value: heartbeattimeout">
+                        </div>
+
+                        <div class="control-group">
+                            <label for="serverissecured">Secured with SSL: </label>
+                            <div class="checkbox">
+                                <input id="serverissecured" type="checkbox" data-bind="checked: serverissecured">
+                                <label for="serverissecured"></label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!--Turnstile Interface-->
+                <div id="turnstileinterface" class="FoundationOnly NexPanel" style="display: none">
+                    <div class="page-header">
+                        <h1>Turnstile Interface</h1>
+                    </div>
+                    <form action="#/post/turnstileinterface" method="post">
+
+                        <div class="control-group">
+                            <label for="turnstileenabled">Enabled: </label>
+                            <div class="checkbox">
+                                <input id="turnstileenabled" type="checkbox" data-bind="checked: turnstileenabled">
+                                <label for="turnstileenabled"></label>
+                            </div>
+                        </div>
+
+                        <div class="control-group" data-bind="css: { 'hidden': !turnstileenabled() }">
+                            <label for="turnstileport">Port: </label>
+                            <input name="turnstileport" id="turnstileport" type="text" data-bind="value: turnstileport, css: { required: turnstileenabled() }">
+                        </div>
+                    </form>
+                </div>
+
+                <!--Biometric Device-->
+                <div id="biometricdevice" class="FoundationOnly NexPanel" style="display: none">
+                    <div class="page-header">
+                        <h1>Biometric Device</h1>
+                    </div>
+                    <form action="#/post/biometricdevice" method="post">
+
+                        <div class="control-group">
+                            <label for="biometricdeviceenabled">Enabled: </label>
+                            <div class="checkbox">
+                                <input id="biometricdeviceenabled" type="checkbox" data-bind="checked: biometricdeviceenabled">
+                                <label for="biometricdeviceenabled"></label>
+                            </div>
+                        </div>
+
+                        <div class="control-group" data-bind="css: { 'hidden': !biometricdeviceenabled() }">
+                            <label for="biometricdevicetype">Type: </label>
+                            <select id="biometricdevicetype" data-bind="options: ViewModelOptions.biometricdevicetype, optionsText: 'disp', optionsValue: 'val', value: biometricdevicetype, css: { required: biometricdeviceenabled() }"></select>
+                        </div>
+
+                        <div class="control-group">
+                            <label for="biometricdevicetypeassembly">Assembly: </label>
+                            <input id="biometricdevicetypeassembly" type="text" data-bind="value: biometricdevicetypeassembly, css: { required: biometricdeviceenabled() }">
+                        </div>
+
+                    </form>
+                </div>
+
+
+                <!--Customer Display-->
+                <div id="customerdisplay" class="FoundationOnly NexPanel" style="display: none">
+                    <div class="page-header">
+                        <h1>Customer Display</h1>
+                    </div>
+                    <form action="#/post/customerdisplay" method="post">
+
+                        <div class="control-group">
+                            <label for="customerdisplayenabled">Enabled: </label>
+                            <div class="checkbox">
+                                <input id="customerdisplayenabled" type="checkbox" data-bind="checked: customerdisplayenabled">
+                                <label for="customerdisplayenabled"></label>
+                            </div>
+                        </div>
+
+                        <div data-bind="css: { 'hidden': !customerdisplayenabled() }">
+                            <div class="control-group">
+                                <label for="customerdisplaytype">Type: </label>
+                                <select id="customerdisplaytype" data-bind="options: ViewModelOptions.customerdisplaytypes, optionsText: 'disp', optionsValue: 'val', value: customerdisplaytype, css: { required: customerdisplayenabled() }"></select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="customerdisplaytypeassembly">Assembly: </label>
+                                <input id="customerdisplaytypeassembly" type="text" data-bind="value: customerdisplaytypeassembly, css: { required: customerdisplayenabled() }">
+                            </div>
+
+                            <fieldset data-bind="css: { 'hidden': customerdisplaytype() !== 'NEXTEP.Common.Display.ELO' }">
+                                <legend>ELO</legend>
+                                <div class="control-group">
+                                    <label for="eloserialport">Serial Port: </label>
+                                    <input id="eloserialport" type="text" data-bind="value: eloserialport">
+                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Please enter entire port EX: COM3 not just 3."></i>
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="elobaud">Baud: </label>
+                                    <input id="elobaud" type="text" data-bind="value: elobaud">
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="elodatabits">Data Bits: </label>
+                                    <input id="elodatabits" type="text" data-bind="value: elodatabits">
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="elostopbits">Stop Bits: </label>
+                                    <input id="elostopbits" type="text" data-bind="value: elostopbits">
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="elohandshake">Hand Shake: </label>
+                                    <input id="elohandshake" type="text" data-bind="value: elohandshake">
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="elortsenable">RTS Enable: </label>
+                                    <div class="checkbox">
+                                        <input id="elortsenable" type="checkbox" data-bind="checked: elortsenable">
+                                        <label for="elortsenable"></label>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <fieldset data-bind="css: { 'hidden': customerdisplaytype() === 'NEXTEP.Common.Display.ELO' || customerdisplaytype() === 'NEXTEP.POP.Client.CustomerDisplay.DMDCustomerDisplay' }">
+                                <legend>DMD</legend>
+                                <div class="control-group">
+                                    <label for="dmdpcid">PC ID: </label>
+                                    <input id="dmdpcid" type="text" data-bind="value: dmdpcid">
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="dmdbg">Background: </label>
+                                    <select id="dmdbg" data-bind="value: dmdbg, options: MediaLookups.Other"></select>
+                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="The defualt background is DDMD-CD-Standardbg.swf"></i>
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="dmdscreen">Screen: </label>
+                                    <select id="dmdscreen" data-bind="options: ViewModelOptions.dmdscreens, optionsText: 'disp', optionsValue: 'val', value: dmdscreen"></select>
+                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="The default for customer facing displays is 2"></i>
+                                </div>
+
+                                <div class="control-group">
+                                    <label for="ddmdcustomerdisplaymoviepath">DDMD Movie Path: </label>
+                                    <input id="ddmdcustomerdisplaymoviepath" type="text" data-bind="value: ddmdcustomerdisplaymoviepath">
+                                </div>
+                            </fieldset>
+                            <fieldset data-bind="css: { 'hidden': customerdisplaytype() === 'NEXTEP.Common.Display.ELO' || customerdisplaytype() === 'NEXTEP.POP.Client.CustomerDisplay.DDMDCustomerDisplay' }">
+                                <legend>DMD</legend>
+                                <div class="control-group">
+                                    <label for="dmdpcidux">PC ID: </label>
+                                    <input id="dmdpcidux" type="text" data-bind="value: dmdpcidux">
+                                </div>
+                                <div class="control-group">
+                                    <label for="dmdscreenux">Screen: </label>
+                                    <select id="dmdscreenux" data-bind="options: ViewModelOptions.dmdscreens, optionsText: 'disp', optionsValue: 'val', value: dmdscreenux"></select>
+                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="The default for customer facing displays is 2"></i>
+                                </div>
+                                <div class="control-group">
+                                    <label for="ddmdcustomerdisplaymoviepath">DMD Movie Path: </label>
+                                    <input id="ddmdcustomerdisplaymoviepath" type="text" data-bind="value: ddmdcustomerdisplaymoviepath">
+                                </div>
+                            </fieldset>
+                        </div>
+                    </form>
+                </div>
+
+                <!--Scale Device-->
+                <div id="scaledevice" class="FoundationOnly NexPanel" style="display: none">
+                    <div class="page-header">
+                        <h1>Scale Device</h1>
+                    </div>
+                    <form action="#/post/scaledevice" method="post">
+
+                        <div class="control-group">
+                            <label for="scaleenabled">Enabled: </label>
+                            <div class="checkbox">
+                                <input id="scaleenabled" type="checkbox" data-bind="checked: scaleenabled">
+                                <label for="scaleenabled"></label>
+                            </div>
+                        </div>
+
+                        <div data-bind="css: { 'hidden': !scaleenabled() }">
+
+
+                            <div class="control-group">
+                                <label for="scaletype">Scale Type: </label>
+                                <select id="scaletype" data-bind="options: ViewModelOptions.scaletypes, optionsText: 'disp', optionsValue: 'val', value: scaletype"></select>
+                            </div>
+
+                            <div class="control-group">
+                                <label for="scaleduallane">Dual Lane:</label>
+                                <div class="checkbox">
+                                    <input id="scaleduallane" type="checkbox" data-bind="checked: scaleduallane">
+                                    <label for="scaleduallane"></label>
+                                </div>
+                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="When enabled the UI will prompt for what scale to used based on the lane number 1 or 2"></i>
+                            </div>
+
+
+                            <div class="control-group">
+                                <label for="scaletimeout">Scale Timeout: </label>
+                                <input type="text" class="number required digit" min="1" max="99" id="scaletimeout" name="scaletimeout" data-bind="value: scaletimeout" />
+                            </div>
+
+                            <div class="control-group" data-bind="css: { 'hidden': scaletype() !== 'NEXTEP.POP.Client.Scale.Honeywell2320' }">
+                                <label for="honey2320port">Port 1: </label>
+                                <input id="honey2320port" type="text" data-bind="value: honey2320port">
+                            </div>
+
+
+                            <div class="control-group" data-bind="css: { 'hidden': scaletype() !== 'NEXTEP.POP.Client.Scale.Honeywell2320' }">
+                                <label for="honey2320port2">Port 2: </label>
+                                <input id="honey2320port2" type="text" data-bind="value: honey2320port2">
+                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Only used if Dual Lane is enabled. The name of the COM port for the printer on lane 2. Example 'COM2'."></i>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+               
+            </div>
+
+            <div id="buttonsDiv" style="display: none" class="form-actions">
+                <div>
+                    <button id="SaveBtn" class="btn btn-mini">Save</button>
+                    <button id="CancelBtn" class="btn btn-mini">Cancel</button>
+                </div>
+            </div>
+      
+</div>
+
+    <!--Scripts-->
+    <script src="js/Libs/spin.min.js"></script>
+    <script src="js/Libs/jquery-1.10.2.min.js"></script>
+    <script src="js/Libs/jquery.validate.min.js"></script>
+    <script src="js/Libs/toastr.min.js"></script>
+    <script src="js/Libs/knockout-3.1.0.js"></script>
+    <script src="js/Libs/knockout.mapping-latest.debug.js"></script>
+    <script src="js/Utilities.js"></script>
+    <script src="js/Libs/sammy.js"></script>
+    <script src="js/Libs/cookies.js"></script>
+    <script src="js/Libs/bootstrap-tab.js"></script>
+    <script src="js/Libs/bootstrap-tooltip.js"></script>
+    <script src="js/Libs/jquery-ui-1.10.3.custom.min.js"></script>
+    <script src="js/Libs/jquery.colorpicker.js"></script>
+
+    <script src="js/Client.js?05032021"></script>
+    <script src="js/app.js?05032021"></script>
+</body>
+</html>

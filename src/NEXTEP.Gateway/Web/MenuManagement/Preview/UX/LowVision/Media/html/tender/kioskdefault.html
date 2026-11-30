@@ -1,0 +1,24 @@
+<div id="clip-footer">
+	<div class="footer-top">
+        <div class="footer-left"></div>
+		<div class="footer-right">
+			<span id="clip-receipt">
+				<span id="receipt" tabindex="-1" onclick="_nex.ordering.showPulldownReceipt();">
+					<span id="txtTotalLabel">Total:</span>&nbsp;
+					<span id="txtTotal">$ 0.00</span>
+					<span class="tax">&nbsp;+ tax</span>
+				</span>
+				<div id="receiptMurderizer" class="fa" onclick="_nex.ordering.showPulldownReceipt();"></div>
+			</span>	
+		</div>
+    </div>
+	<div id="controlbuttons" role="navigation">
+		<div class="control-button-left">
+			<button id="ctrl-back" onclick="_iorderfast.ordering.goBack()" type="button" class="control-button control-button-back control-button-hidden">BACK</button>
+		</div>
+		<div class="control-button-center">
+			<button id="ctrl-cancel" onclick="_iorderfast.ordering.cancelOrderPrompt()" data-toggle="modal" type="button" class="control-button control-button-cancel control-button-hidden">CANCEL</button>
+		</div>
+		<div class="control-button-right"></div>
+	</div>
+</div>

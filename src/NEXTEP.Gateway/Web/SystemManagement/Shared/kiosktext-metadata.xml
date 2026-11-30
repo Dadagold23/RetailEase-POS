@@ -1,0 +1,691 @@
+﻿<file filename="kiosktext.xml" root="KIOSKTEXT">
+  <language name="English" />
+  <language name="Spanish" />
+  <language name="French" />
+  <section name="Kiosk Ordering" path="ORDER">
+    <value name="Back Button" attribute="back" default="BACK" description="" editcontrol="TextBox" />
+    <value name="Cancel Button" attribute="cancel" default="CANCEL" description="" editcontrol="TextBox" />
+    <value name="Continue Button" attribute="continuebutton"  default="CONTINUE" description="" editcontrol="TextBox" />
+	<value name="Done Control Button" attribute="done" default="DONE" description="Button text for the Done Control Button" editcontrol="TextBox" />
+    <value name="Yes Button" attribute="yes" default="YES" description="" editcontrol="TextBox" />
+    <value name="No Button" attribute="no" default="NO" description="" editcontrol="TextBox" />
+    <value name="Floating Add Item Button" attribute="floatingadditembutton" default="MAIN MENU" description="Floating button on the Order screen that navigates to the start menu" editcontrol="TextBox" />
+    <value name="Time Out" attribute="needmoretime" default="NEED MORE TIME?" description="Message that appears when the customer has not touched the screen for a period of time." editcontrol="TextBox" />
+    <value name="Cancel Order" attribute="cancelorder" default="CANCEL YOUR ORDER?" description="Message that appears when the customer touches the Cancel button" editcontrol="TextBox" />
+    <value name="None Sub-Button" attribute="none" default="NONE" description="Button text for the None button on a None/Normal/Extra button" editcontrol="TextBox" />
+    <value name="Less Sub-Button" attribute="less" default="LESS" description="Button text for the Less button on a Less/Normal/More button" editcontrol="TextBox" />
+    <value name="Normal Sub-Button" attribute="normal" default="NORMAL" description="Button text for the Normal button on a Less/Normal/More and None/Normal/Extra button" editcontrol="TextBox" />
+    <value name="More Sub-Button" attribute="more" default="MORE" description="Button text for the More button on a Less/Normal/More button" editcontrol="TextBox" />
+    <value name="Extra Sub-Button" attribute="extra" default="EXTRA" description="Button text for the Extra button on a None/Normal/Extra button" editcontrol="TextBox" />
+    <value name="Done Button" attribute="orderreview" default="DONE" description="Done displayed on the start menu when one or more items are on the order. Touching this button takes you to order review" editcontrol="TextBox" />
+    <value name="Take Out" attribute="takeout" default="Take Out" description="" editcontrol="TextBox" />
+    <value name="Delivery" attribute="delivery" default="Delivery" description="" editcontrol="TextBox" />
+    <value name="Drive Thru" attribute="drivethru" default="Drive Thru" description="" editcontrol="TextBox" />
+    <value name="Dine In" attribute="dinein" default="Dine In" description="" editcontrol="TextBox" />
+    <value name="Splash Header Text" attribute="splashheader" default="" description="Text for splash header" editcontrol="TextBox" />
+    <value name="Splash Header Description" attribute="splashdescription" default="" description="Text for splash description" editcontrol="TextBox" />
+	<value name="Scan Order Lookup Failed" attribute="scanorderlookupfailed" default="Sorry, unable to find scanned order" description="Text for scan on splash order lookup failure" editcontrol="TextBox" />
+	<value name="Item Allergen Warning" attribute="allergywarningtext" default="In the interest of public health, Dining Services chooses to remind its guests of the increased risk of food-borne illness associated with eating raw or undercooked animal foods such as eggs, meat, poultry, or seafood." description="Message appears within the I-button takeover as an allergen warning." editcontrol="TextBox" />
+    <value name="Keyboard Cancel Button" attribute="keyboardcancel" default="CANCEL" description="The cancel button on the keyboard popup" editcontrol="TextBox" />
+    <value name="Keyboard Save Button" attribute="keyboardsave" default="SAVE" description="The save or ok button on the keyboard popup" editcontrol="TextBox" />
+	<value name="Login Header Text" attribute="loginheadertext" default="Log In" description="Text that shows above login. {LOCATION} will be replaced with the rev center's display name" editcontrol="TextBox" />
+	<value name="Check Out Header Text" attribute="checkoutheadertext" default="Check Out" description="Text that shows above check out page. {LOCATION} will be replaced with the rev center's display name" editcontrol="TextBox" />
+    <value name="Name Popup Cancel Button" attribute="namepopupcancel" default="CANCEL" description="The cancel button on the guest name prompt popup" editcontrol="TextBox" />
+    <value name="Name Popup OK Button" attribute="namepopupok" default="SAVE" description="The save or ok button on the guest name prompt popup" editcontrol="TextBox" />
+    <value name="Close" attribute="close" default="Close" description="" editcontrol="TextBox" />
+    <value name="Phone Pad Popup Loyalty Lookup" attribute="loyaltyphone" default="Please enter your phone number" description="Text for loyalty phone pad popup on Kiosk" editcontrol="TextBox" />
+    <value name="Loyalty Phone Lookup" attribute="loyaltyphonelookup" default="Lookup By Phone Number" description="Text for button for looking up loyalty by phone number on kiosk" editcontrol="TextBox" />
+    <value name="Touchless Scan to Pay" attribute="touchlessscantopay" description="Text instructing to scan badge to initiate payment" default="Scan badge to pay" editcontrol="TextBox" />
+    <value name="Touchless No Items Found" attribute="touchlessnoitemsfound" description="Error message that displays when a badge scan occurs with no items on the order" default="No items have been added. Please scan an item or select Back" editcontrol="TextBox" />
+    <value name="Touchless Payment Button" attribute="touchlesspaymentbutton" description="Changes the text on the continue control button on the scan item menu" default="PAYMENT" editcontrol="TextBox" />
+    <value name="Disable Touchless Prompt" attribute="disabletouchlessprompt" description="Message displayed when prompting user to disable touchless experience" default="Disable Touchless Experience?" editcontrol="TextBox" />
+    <value name="Disable Touchless Text" attribute="disabletouchlesstext" description="Message displayed in disable touchless wrapper" default="Disable Touchless" editcontrol="TextBox" />
+	<value name="Account Management Button" attribute="accountmanbuttontext" description="The text that shows on the Account Management Button on UX splashes when this feature is enabled" default="Account Management" editcontrol="TextBox" />  
+	<value name="Order Details Title" attribute="orderdetailstitle" description="The header message above the order details popup" default="Order Details" editcontrol="TextBox" />
+    <value name="Order Details Message" attribute="orderdetailsmessage" description="Message to show on the order details popup under the header" default="" editcontrol="TextBox" />
+	<value name="Order Details Checkout Button" attribute="orderdetailscheckoutbutton" description="The text for the Checkout button that will take the guest to order review from the details popup" default="Checkout" editcontrol="TextBox" />
+	  <value name="Kiosk Phone Number to Start Prompt" attribute="kioskphonenumberprompt" description="The text for the phone number prompt on the locker" default="Please enter your phone number to receive a text for food locker pickup" editcontrol="TextBox" />
+  </section>
+  <section name="Kiosk Order Review" path="ORDERREVIEW">
+    <value name="Add Item Button" attribute="addanother"  default="ADD ITEM" description="Button on the Order Review screen that navigates to the start menu" editcontrol="TextBox" />
+    <value name="Check Out Button" attribute="checkout"  default="CHECK OUT" description="Button on the Order Review screen that navigates to payment." editcontrol="TextBox" />
+    <value name="Take Out Button" attribute="taketext" default="Take Out" description="" editcontrol="TextBox" />
+    <value name="Alcohol Approval" attribute="alcoholapproval" description="The PIN popup header for manager approval on alcohol" default="Manager PIN required for alcohol purchase" editcontrol="TextBox" />
+    <value name="Manager Authorization" attribute="managerauthorization" description="Text for processing popup used for manager authorization" default="Authorizing" editcontrol="TextBox" />
+    <value name="Alcohol Override Not Allowed" attribute="alcoholoverridenotallowed" description="Text to show when manager PIN returns invalid" default="You are not authorized to approve purchase of alcohol" editcontrol="TextBox" />
+    <value name="Order Type Header" attribute="dicomessage" description="Text to show on ordertype pop up" default="" editcontrol="TextBox" />
+	<value name="Remove Item Prompt" attribute="removemessage" description="Text for prompt to confirm remove item from order. {ITEMNAME} will be replaced with the item's receipt text." default="Remove {ITEMNAME}?" editcontrol="TextBox" />
+  </section>	
+	<section name="Kiosk Future Orders" path="KIOSKFUTUREORDERS">
+		<value name="Future Order Button" attribute="kioskfutureorderbutton" default="Future Order" description="Button text for the future order button on UX kiosks" editcontrol="TextBox" />
+		<value name="Future Order Popup Title" attribute="kioskfutureorderpopuptitle" default="Order Ahead" description="Header for the future order popup." editcontrol="TextBox" />
+		<value name="No Available pickup times" attribute="kioskfutureordernoavailablepickuptimes" default="Sorry, there are no available pickup times." description="" editcontrol="TextBox" />		
+		<value name="Future Order Type Title" attribute="kioskfutureordertypetitle" default="Order Type" description="The header above the order type buttons." editcontrol="TextBox" />		
+		<value name="Future Order Select Day Title" attribute="kioskfutureorderselectdaytitle" default="Select Day" description="The header above the Day buttons." editcontrol="TextBox" />		
+		<value name="Future Order Select Time Title" attribute="kioskfutureorderselecttimetitle" default="Select Time" description="The header above the Time buttons." editcontrol="TextBox" />				
+		<value name="Selected Order Time Format" attribute="kioskfutureorderselectordertimeformat" default="Ordering for {MONTH} {DAY} @ {TIME}" description="The text on the UI showing the guest the time they are ordering for. {MONTH} will be replaced with the current month name, {DAY} will be replaced with the numeric day number, {TIME} will be replaced with the time" editcontrol="TextBox" />
+		<value name="Future Order Continue Button" attribute="kioskfutureordercontinuebutton" default="Continue" description="Text on the popup's button that the guest clicks to start the future order." editcontrol="TextBox" />
+		<value name="Loading Menu" attribute="kioskfutureorderloadingmenu" default="Loading Menu" description="The text on the loading popup that shows as the menu is refreshed with the selected date/time" editcontrol="TextBox" />		
+	</section>	
+	<section name="Location Switching" path="LOCATION">
+    <value name="Location Header Text" attribute="locationheader"  default="Welcome" description="Text for header" editcontrol="TextBox" />
+    <value name="Location Description Text" attribute="locationdescription"  default="Please pick your location" description="Text for description" editcontrol="TextBox" />
+    <value name="Location Text 1" attribute="locationtext_1"  default="Location 1" description="Location Text for the Revenue Center on the location switch buttons" editcontrol="TextBox" />
+    <value name="Location Text 2" attribute="locationtext_2"  default="Location 2" description="Location Text for the Revenue Center on the location switch buttons" editcontrol="TextBox" />
+    <value name="Location Text 3" attribute="locationtext_3"  default="Location 3" description="Location Text for the Revenue Center on the location switch buttons" editcontrol="TextBox" />
+    <value name="Location Text 4" attribute="locationtext_4"  default="Location 4" description="Location Text for the Revenue Center on the location switch buttons" editcontrol="TextBox" />
+    <value name="Location Text 5" attribute="locationtext_5"  default="Location 5" description="Location Text for the Revenue Center on the location switch buttons" editcontrol="TextBox" />
+  </section>
+  <section name="Offers" path="OFFERS">
+    <value name="Has Offers" attribute="hasoffersmessage" description="Text to show when the offers popup has offers" default="Congratulations you have offers!" editcontrol="TextBox" />
+    <value name="Has No Offers" attribute="hasnooffersmessage" description="Text to show when you don't have offers on the offers popup" default="Sorry no offers found!" editcontrol="TextBox" />
+    <value name="Expires Message" attribute="expiresmessage" description="Text to show before expiration date for offer" default="Expires: {0}" editcontrol="TextBox" />
+    <value name="Never Expires Message" attribute="neverexpiresmessage" description="Text to show when there is no expiration date for offer" default="Expires: Never" editcontrol="TextBox" />
+    <value name="Banked Rewards Text" attribute="bankedrewards" description="Text to show for banked rewards offer" default="Banked Rewards" editcontrol="TextBox" />
+    <value name="Banked Rewards Total Text" attribute="offerbalance" description="Text to show for banked rewards total" default="Total:" editcontrol="TextBox" />
+  </section>
+
+  <section name="Kiosk Status" path="STATUS">
+    <value name="Printer Error" attribute="printererror" description="Text to show when printer is out of service" default="Service Printer" editcontrol="TextBox" />
+    <value name="Connecting to TM" attribute="unknown" description="Text to show when client is not connected to a TM" default="Connecting to TM..." editcontrol="TextBox" />
+    <value name="Daypart Offline" attribute="offline" description="Text to show when client is offline due to dayparts" default="We will reopen at {0}" editcontrol="TextBox" />
+  </section>
+
+  <section name="Kiosk Payment" path="PAYMENT">
+    <value name="Counter Button" attribute="countertext" description="Text for Counter Tender button in payment phase on Kiosk" default="COUNTER" editcontrol="TextBox" />
+    <value name="Cash Button" attribute="cashtext" description="Text for Cash Tender button in payment phase on Kiosk" default="CASH" editcontrol="TextBox" />
+    <value name="Credit Button" attribute="credittext" description="Text for Credit Tender button in payment phase on Kiosk" default="CREDIT" editcontrol="TextBox" />
+    <value name="Tender Name" attribute="tendername" description="Name for Tender in payment phase on Kiosk" default="TENDER" editcontrol="TextBox" />
+    <value name="Tender Image" attribute="tenderimage" description="Image for Tender in payment phase on Kiosk" default="TENDER.jpg" editcontrol="TextBox" />
+    <value name="Tender Instruction" attribute="tenderinstruction" description="Instruction for Tender in payment phase on Kiosk" default="TENDER INSTRUCTION" editcontrol="TextBox" />
+    <value name="Tender Animation" attribute="tenderanimation" description="Animation for Tender in payment phase on Kiosk" default="TENDER ANIMATION" editcontrol="TextBox" />
+    <value name="Comp Button" attribute="gifttext" description="Text for Comp Tender button in payment phase on Kiosk" default="GIFT CERTIFICATE" editcontrol="TextBox" />
+	<value name="Splash PreAuth Message" attribute="splashpreauthmessage" description="Text when splash is performing a lookup" default="Looking Up Account..." editcontrol="TextBox" />
+    <value name="Splash PreAuth Fail" attribute="splashpreauthfailed" description="Error text when splash preauth fails" default="Sorry, we were unable to locate your account" editcontrol="TextBox" />
+
+    <value name="Discount" attribute="discounttext" description="Text for Discount Tender button in payment phase on Kiosk" default="DISCOUNT" editcontrol="TextBox" />
+    <value name="Employee" attribute="employeetext" description="Text for Employee Tender button in payment phase on Kiosk" default="EMPLOYEE" editcontrol="TextBox" />
+    <value name="RoundUp for Charity prompt" attribute="roundupcharityprompt" default="RoundUp for Charity?" description="Text shown when the RoundUp for Charity feature is enabled. Text box allows the addition of the specific charity name. Default is 'RoundUp for Charity?' when custom name is not entered." editcontrol="TextBox" />
+    <value name="Take Out" attribute="takeout" default="Take Out" description="" editcontrol="TextBox" />
+    <value name="Delivery" attribute="delivery" default="Delivery" description="" editcontrol="TextBox" />
+    <value name="Drive Thru" attribute="drivethru" default="Drive Thru" description="" editcontrol="TextBox" />
+    <value name="Dine In" attribute="dinein" default="Dine In" description="" editcontrol="TextBox" />
+
+    <value name="Loyalty Button" attribute="loyaltytext" description="Text for Loyalty Tender button in payment phase on Kiosk" default="GIFT CARD" editcontrol="TextBox" />
+    <value name="Loyalty 2 Button" attribute="loyalty2text" description="Text for Loyalty 2 Tender button in payment phase on Kiosk" default="GIFT CARD" editcontrol="TextBox" />
+    <value name="Loyalty Prompt" attribute="scan" description="The message on the prompt screen when paying with a loyalty tender" default="Please Swipe your Loyalty Card" editcontrol="TextBox" />
+    <value name="Loyalty 2 Prompt" attribute="scan-loyalty2" description="The message on the prompt screen when paying with a loyalty 2 tender" default="Please Swipe your Loyalty Card" editcontrol="TextBox" />
+    <value name="Loyalty Insufficient Funds Text" attribute="insufficientloyaltyfunds" description="The message on the payment screen after loyalty swipe when their loyalty balance is less than order balance, and split tender is disabled." default="Insufficient funds on Gift Card.  Balance is {0}." editcontrol="TextBox" />
+    <value name="Loyalty Coupon Button Text - POS only" attribute="loyaltycouponbuttontext" description="Text for loyalty coupon button" default="Loyalty Coupon" editcontrol="TextBox" />
+    <value name="Loyalty Applied" attribute="loyaltycardapplied" description="Shows when loyalty account is applied to order with no payment available" default="Loyalty Card Applied" editcontrol="TextBox" />
+    <value name="Loyalty Already Applied" attribute="alreadyapplied" description="Shows when loyalty account is already applied to order" default="Loyalty Already Applied" editcontrol="TextBox" />
+
+    <value name="QR Code Header" attribute="qrcodescanheader" description="The header on the loyalty prompt screen when paying with scannable QR code" default="Please Scan QR Code On Screen" editcontrol="TextBox" />
+    <value name="QR Code Header/Loyalty 2" attribute="qrcodescanheader-loyalty2" description="The header on the loyalty 2 prompt screen when paying with scannable QR code" default="Please Scan QR Code On Screen" editcontrol="TextBox" />
+    <value name="QR Code Instruction" attribute="qrcodescaninstruction" description="The instruction presented on the loyalty prompt screen when paying with scannable QR code" default="Use app to complete transaction." editcontrol="TextBox" />
+    <value name="QR Code Instruction/Loyalty 2" attribute="qrcodescaninstruction-loyalty2" description="The instruction presented on the loyalty 2 prompt screen when paying with scannable QR code" default="Use app to complete transaction." editcontrol="TextBox" />
+    <value name="QR Code Generate Failure" attribute="qrcodegeneratefailure" description="The failure message presented on the loyalty prompt screen when the QR code fails to generate" default="Failed to generate QR code. Please select an alternative payment." editcontrol="TextBox" />
+    <value name="QR Code Generate Failure/Loyalty 2" attribute="qrcodegeneratefailure-loyalty2" description="The failure message presented on the loyalty prompt screen when the QR code fails to generate" default="Failed to generate QR code. Please select an alternative payment." editcontrol="TextBox" />
+
+    <value name="Available Tenders Popup message" attribute="hastendersmessage" default="Select Your Loyalty Option" editcontrol="TextBox" description="Text for Available Tenders Popup" />
+    <value name="Available Tenders Popup no tenders" attribute="hasnotendersmessage" default="No tender(s) found or it is already on the order." editcontrol="TextBox" description="Text for when no available tenders are allowed for the loyalty tender" />
+    <value name="Available Tenders Popup description" attribute="hastendersdescription" default="Select an option to use an available balance." editcontrol="TextBox" description="This is description text for what the available tenders popup is." />
+    <value name="Available Tenders Popup OK" attribute="availabletenderok" default="OK" editcontrol="TextBox" description="OK text" />
+    <value name="Available Tenders Popup CANCEL" attribute="availabletendercancel" default="CANCEL" editcontrol="TextBox" description="CANCEL text" />
+    <value name="Available Tenders Popup Meals text" attribute="availabletendermealstext" default="Meals" editcontrol="TextBox" description="Meals text" />
+    <value name="Available Tenders Popup Meal Equivalency text" attribute="availabletendermealsequivtext" default="Meals ({0} Meal Equivalency)" editcontrol="TextBox" description="Meal Equivalency text" />
+    <value name="Available Tenders Discount text" attribute="availabletenderdiscounttext" default="Discount(s):" editcontrol="TextBox" description="Discount info text" />
+    <value name="Calculate Total Error Message" attribute="calculatetotalerror" default="Unable to Calculate Order Total" editcontrol="TextBox" description="Error displayed on kiosk when the order total cannot be calculated.  (May indicate 3rd party POS interface failure)" />
+
+    <value name="External Tender 1 Button" attribute="generictender1text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 2 Button" attribute="generictender2text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 3 Button" attribute="generictender3text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 4 Button" attribute="generictender4text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 5 Button" attribute="generictender5text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 6 Button" attribute="generictender6text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 7 Button" attribute="generictender7text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 8 Button" attribute="generictender8text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 9 Button" attribute="generictender9text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 10 Button" attribute="generictender10text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 11 Button" attribute="generictender11text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 12 Button" attribute="generictender12text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 13 Button" attribute="generictender13text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 14 Button" attribute="generictender14text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 15 Button" attribute="generictender15text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 16 Button" attribute="generictender16text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 17 Button" attribute="generictender17text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 18 Button" attribute="generictender18text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 19 Button" attribute="generictender19text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+    <value name="External Tender 20 Button" attribute="generictender20text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />    
+    <value name="External Tender 21 Button" attribute="generictender21text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />    
+    <value name="External Tender 22 Button" attribute="generictender22text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />    
+    <value name="External Tender 23 Button" attribute="generictender23text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />    
+    <value name="External Tender 24 Button" attribute="generictender24text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />    
+    <value name="External Tender 25 Button" attribute="generictender25text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />    
+    <value name="External Tender 26 Button" attribute="generictender26text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />    
+    <value name="External Tender 27 Button" attribute="generictender27text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />    
+    <value name="External Tender 28 Button" attribute="generictender28text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />    
+    <value name="External Tender 29 Button" attribute="generictender29text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />    
+    <value name="External Tender 30 Button" attribute="generictender30text" description="Text for this External Tender button in payment. Defaults from tender editor." default="" editcontrol="TextBox" />
+
+    <value name="External Tender 1 Button No Balance" attribute="nobalancegenerictender1" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 2 Button No Balance" attribute="nobalancegenerictender2" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 3 Button No Balance" attribute="nobalancegenerictender3" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 4 Button No Balance" attribute="nobalancegenerictender4" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 5 Button No Balance" attribute="nobalancegenerictender5" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 6 Button No Balance" attribute="nobalancegenerictender6" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 7 Button No Balance" attribute="nobalancegenerictender7" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 8 Button No Balance" attribute="nobalancegenerictender8" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 9 Button No Balance" attribute="nobalancegenerictender9" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 10 Button No Balance" attribute="nobalancegenerictender10" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 11 Button No Balance" attribute="nobalancegenerictender11" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 12 Button No Balance" attribute="nobalancegenerictender12" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 13 Button No Balance" attribute="nobalancegenerictender13" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 14 Button No Balance" attribute="nobalancegenerictender14" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 15 Button No Balance" attribute="nobalancegenerictender15" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 16 Button No Balance" attribute="nobalancegenerictender16" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 17 Button No Balance" attribute="nobalancegenerictender17" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 18 Button No Balance" attribute="nobalancegenerictender18" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 19 Button No Balance" attribute="nobalancegenerictender19" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 20 Button No Balance" attribute="nobalancegenerictender20" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 21 Button No Balance" attribute="nobalancegenerictender21" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 22 Button No Balance" attribute="nobalancegenerictender22" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 23 Button No Balance" attribute="nobalancegenerictender23" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 24 Button No Balance" attribute="nobalancegenerictender24" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 25 Button No Balance" attribute="nobalancegenerictender25" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 26 Button No Balance" attribute="nobalancegenerictender26" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 27 Button No Balance" attribute="nobalancegenerictender27" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 28 Button No Balance" attribute="nobalancegenerictender28" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 29 Button No Balance" attribute="nobalancegenerictender29" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    <value name="External Tender 30 Button No Balance" attribute="nobalancegenerictender30" description="Text for this External Tender button if there is no balance available." default="No available balance. Select a different method of payment." editcontrol="TextBox" />
+    
+    <value name="Credit Prompt" attribute="swipe" description="The message on the prompt screen when paying with credit" default="Please Swipe Your Card" editcontrol="TextBox" />
+
+    <value name="External Tender 1 Prompt" attribute="scan1" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 2 Prompt" attribute="scan2" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 3 Prompt" attribute="scan3" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 4 Prompt" attribute="scan4" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 5 Prompt" attribute="scan5" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 6 Prompt" attribute="scan6" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 7 Prompt" attribute="scan7" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 8 Prompt" attribute="scan8" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 9 Prompt" attribute="scan9" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 10 Prompt" attribute="scan10" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 11 Prompt" attribute="scan11" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 12 Prompt" attribute="scan12" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 13 Prompt" attribute="scan13" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 14 Prompt" attribute="scan14" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 15 Prompt" attribute="scan15" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 16 Prompt" attribute="scan16" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 17 Prompt" attribute="scan17" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 18 Prompt" attribute="scan18" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 19 Prompt" attribute="scan19" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 20 Prompt" attribute="scan20" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 21 Prompt" attribute="scan21" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 22 Prompt" attribute="scan22" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 23 Prompt" attribute="scan23" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 24 Prompt" attribute="scan24" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 25 Prompt" attribute="scan25" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 26 Prompt" attribute="scan26" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 27 Prompt" attribute="scan27" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 28 Prompt" attribute="scan28" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 29 Prompt" attribute="scan29" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+    <value name="External Tender 30 Prompt" attribute="scan30" description="The message on the prompt screen when paying with this external tender (chargeable account)" default="Please Scan Your Badge" editcontrol="TextBox" />
+
+	<value name="External Tender Items Exempt" attribute="genericallitemsexempt" description="The message displayed when all items exempt from external tender" default="Items on order are exempt from this account. Select a different method of payment." editcontrol="TextBox" />
+
+    <value name="Third Party Discount Applied Text" attribute="thirdpartydiscountamountauthorized" default="{0} Discount(s) Applied. Please Select a Payment Type for the Balance of {1}" editcontrol="TextBox" description="Message displayed when a third party POS has applied a discount to an order" />
+    <value name="Discount Amount Authorized" attribute="discountamountauthorized" default="{0} Discount Applied. Please Select a Payment Type for the Remaining Balance of {1}" editcontrol="TextBox" description="Shown on UX when an auto discount was applied" />
+
+    <value name="Declining Balance Plan" attribute="decliningbalanceplan" default="Declining Balance Plan" editcontrol="TextBox" description="Name for Declining Balance plan with available tenders" />
+    <value name="Meal Equivalency Plan" attribute="mealequivalencyplan" default="Meal Equivalency Plan" editcontrol="TextBox" description="Name for Meal Equivalency plan with available tenders" />
+    <value name="Full Meal Plan" attribute="fullmealplan" default="Full Meal Plan" editcontrol="TextBox" description="Name for Full Meal plan with available tenders" />
+  </section>
+  
+  <section name="Gratuity" path="GRATUITY">
+    <value name="Prompt Text" attribute="prompt" description="The text displayed in the gratuity prompt header" default="Please Select Tip Amount" editcontrol="TextBox"/>
+    <value name="No Tip Option Text" attribute="notipbuttontext" description="The text displayed in the No Tip / Cancel tip amount button" default="NO TIP" editcontrol="TextBox"/>
+    <value name="Other Amount Header Text" attribute="otheramount" description="The text displayed in the Other Amount Tip Popup Header" default="Please Enter Desired Tip Amount" editcontrol="TextBox"/>
+    <value name="Initial Prompt Message" attribute="initprompt" description="The text displayed in the initial gratuity popup (if not skipped)" default="Would You Like To Leave a Tip?" editcontrol="TextBox"/>
+  </section>
+	
+	<section name="Customer Display" path="CUSTOMERDISPLAY">
+    <value name="Receipt Header" attribute="header" description="Text for receipt header on customer display receipt" default="Receipt" editcontrol="TextBox" />
+    <value name="Receipt Total" attribute="total" description="Text for receipt total on customer display receipt" default="Total" editcontrol="TextBox" />
+    <value name="Payment Message" attribute="message" description="Text for payment message on customer display payment" default="Please Pay" editcontrol="TextBox" />
+    <value name="Payment Tax Message" attribute="taxmessage" description="Text for payment tax message on customer display payment" default="Sales Tax Amount" editcontrol="TextBox" />
+    <value name="Customer Phone Prompt" attribute="customerphoneprompt" description="Text for customer phone prompt on customer display prompt" default="Enter Your Phone Number to Receive a Text When Your Order is Complete" editcontrol="TextBox" />
+    <value name="Phone Prompt Cancel" attribute="cancel" description="Text for cancel button on customer phone prompt on customer display prompt" default="X" editcontrol="TextBox" />
+    <value name="Phone Prompt Clear" attribute="clear" description="Text for clear button on customer phone prompt on customer display prompt" default="Clr" editcontrol="TextBox" />
+    <value name="Phone Prompt OK" attribute="ok" description="Text for ok button on customer phone prompt on customer display prompt" default="OK" editcontrol="TextBox" />
+    <value name="Customer Code POS Prompt" attribute="customerdisplaycode" description="Text for customer code prompt on POS" default="Waiting for customer to scan" editcontrol="TextBox" />
+    <value name="Customer Code Prompt" attribute="customercodeprompt" description="Text for customer code prompt on customer display" default="Please scan with your app" editcontrol="TextBox" />
+    <value name="Closed Message" attribute="closedmessage" description="Text for closed message on customer display closed" default="Closed" editcontrol="TextBox" />
+  </section>
+  <section name="Kiosk Self Funding" path="FUND">
+    <value name="Swipe or Scan" attribute="scan" description="Text for swipe or scanning account card for self funding" default="Please swipe or scan your card" editcontrol="TextBox" />
+    <value name="Swipe Credit" attribute="swipe" description="Text for swiping credit card" default="Please Swipe Your Credit Card" editcontrol="TextBox" />
+    <value name="Enter PIN" attribute="enterpin" description="Text for entering pin for kiosk validate" default="Please enter your PIN" editcontrol="TextBox" />
+    <value name="Invalid Account" attribute="invalidaccount" description="Text for invalid account for self funding" default="Invalid Account" editcontrol="TextBox" />
+    <value name="Prompt Fund" attribute="prompt" description="Text for prompt to ask how much money to fund" default="What amount would you like to add your account?" editcontrol="TextBox" />
+    <value name="Prompt Other Fund" attribute="otheramount" description="Text for prompt to ask for desired other amount to fund" default="Please Enter Desired FUND Amount" editcontrol="TextBox" />
+    <value name="Complete Fund" attribute="complete" description="Complete message for account management" default="You have successfully funded your account" editcontrol="TextBox" />
+    <value name="Previous Balance" attribute="previous" description="Text for previous balance" default="Previous Balance: " editcontrol="TextBox" />
+    <value name="New Balance" attribute="balance" description="Text for new balance" default="New Balance: " editcontrol="TextBox" />
+    <value name="Amount Funded" attribute="amountfunded" description="Text for amount funded" default="Amount Funded: " editcontrol="TextBox" />
+    <value name="Over Max Balance" attribute="overmaxbalance" description="Text for over max balance error" default="You can not fund over your max balance" editcontrol="TextBox" />
+    <value name="Other Max Fund" attribute="othermax" description="Text for other box fund limit" default="You can not fund over {0}" editcontrol="TextBox" />
+  </section>
+  <section name="Menu Path Discounts Setup" path="MENUDISCOUNTVERIFICATION">
+    <value name="Default Message for Verification Prompt" attribute="defaultMsg" description="Text for Default Message to the Menu Path Discount Verification" default="You will have to verify that you qualify for the current menu discount at the register" editcontrol="TextBox" />
+    <value name="Yes Agree" attribute="yesAgree" description="Text for Acceptance to the Menu Path Discount Verification" default="Yes, I agree" editcontrol="TextBox" />
+    <value name="No don't agree" attribute="noAgree" description="Text for NO Acceptance to the Menu Path Discount Verification" default="I don't agree" editcontrol="TextBox" />
+  </section>
+  <section name="NEXTEP Mobile Payment" path="PAYMENTWEB">
+    <value name="Counter" attribute="countertext" description="Text for Counter Tender in payment drop down" default="In Store" editcontrol="TextBox" />
+    <value name="Credit" attribute="credittext" description="Text for Credit Tender button in payment drop down" default="Credit Card" editcontrol="TextBox" />
+    <value name="Loyalty/Gift Card" attribute="loyaltytext" description="Text for Loylaty/Gift Card in payment drop down" default="Gift Card" editcontrol="TextBox" />
+    <value name="Loyalty2/Gift Card" attribute="loyalty2text" description="Text for Loylaty2/Gift Card in payment drop down" default="Gift Card" editcontrol="TextBox" />
+    <value name="Loyalty Inquiry Error" attribute="loyaltyinquiryerror" description="Text for when a loyalty inquiry fails" default="Unable to perform an inquiry" editcontrol="TextBox" />
+    <value name="Loyalty Reversal Failed" attribute="loyaltyreversalfailed" description="Text to include in the order failed email if the loyalty fails to automatically refund/void." default="Please use the admin kiosk to void meal plan." editcontrol="TextBox" />
+    <value name="Employee" attribute="employeetext" description="Text for Employee Tender button in payment drop down" default="Employee" editcontrol="TextBox" />
+    <value name="RoundUp for Charity prompt" attribute="roundupcharityprompt" default="RoundUp for Charity?" description="Text shown when the RoundUp for Charity feature is enabled. Text box allows the addition of the specific charity name. Default is 'RoundUp for Charity?' when custom name is not entered." editcontrol="TextBox" />
+    <value name="Take Out" attribute="takeout" default="Take Out" description="" editcontrol="TextBox" />
+    <value name="Delivery" attribute="delivery" default="Delivery" description="" editcontrol="TextBox" />
+    <value name="Drive Thru" attribute="drivethru" default="Drive Thru" description="" editcontrol="TextBox" />
+    <value name="Dine In" attribute="dinein" default="Dine In" description="" editcontrol="TextBox" />
+    <value name="Discount Applied" attribute="discountapplied" default="A discount has been applied to your order." description="Displayed when one discount has been applied. {0} can be used for the amount applied. {1} can be used for the remaining balance." editcontrol="TextBox" />
+    <value name="Discounts Applied" attribute="discountsapplied" default="{2} discounts have been applied to your order." description="Displayed when multiple discounts have been applied. {0} can be used for the amount applied. {1} can be used for the remaining balance. {2} can be used for the number of discounts." editcontrol="TextBox" />
+    <value name="Rewards Pop Up" attribute="singlerewardspopuptext" default="You have {0} for {1}. Would you like to apply it to this order ?" description="Displayed when a reward offer is available. {0} is for the name of the offer. {1} is for the value." editcontrol="TextBox" />
+    <value name="Card Balance" attribute="cardbalance" default="The current balance on the card is {0}. Would you like to apply this payment?" description="Text returned in nextep mobile for a loyalty balance look up" editcontrol="TextBox" />
+    <value name="Complete Order Message" attribute="completeordermessage" default="Your order has been processed. An order confirmation will be sent to you shortly" description="Displayed when a mobile order has been completed" editcontrol="TextBox" />
+    <value name="Sales Tax1 UI Display" attribute="salestax1display" default="Sales Tax" description="Text displayed for SalesTax1 when on the checkout summary" editcontrol="TextBox" />
+    <value name="Sales Tax2 UI Display" attribute="salestax2display" default="Sales Tax 2" description="Text displayed for SalesTax2 when on the checkout summary" editcontrol="TextBox" />
+    <value name="Sales Tax3 UI Display" attribute="salestax3display" default="Sales Tax 3" description="Text displayed for SalesTax3 when on the checkout summary" editcontrol="TextBox" />
+    <value name="Sales Tax4 UI Display" attribute="salestax4display" default="Sales Tax 4" description="Text displayed for SalesTax4 when on the checkout summary" editcontrol="TextBox" />
+    <value name="Reason Code Popup Header" attribute="reasoncodeheader" default="Select A Reason Code" description="The header text displayed on the reason code popup" editcontrol="TextBox" />
+    <value name="Reason Code Guest Qty. Header" attribute="reasoncodeqtyheader" default="How Many Guests?" description="The header text for the Guest Quantity popup" editcontrol="TextBox" />
+    <value name="Reason Code Server Error" attribute="reasoncodeerror" default="An Reason Code has not been provided. Processing without one." description="The error message to be seen by a guest when they've entered a quantity when no reason code has been saved." editcontrol="TextBox" />
+    <value name="Pre Auth All Exempt" attribute="preauthallexempt" default="Items on order are exempt from this account. Select a different method of payment" description="The message displayed when all items exempt from external tender" editcontrol="TextBox" />
+    <value name="Required Guest Token Error" attribute="requiredtokenerror" default="Required guest token is invalid" description="The message displayed when required guest token is not valid" editcontrol="TextBox" />
+	  <value name="Order Time Unavailable Header" attribute="unavailableheader" default="Order Time Unavailable" description="Header text for the order type unavailable popup" editcontrol="TextBox" />
+	  <value name="Order Time Expired Header" attribute="expiredheader" default="Order Time Expired" description="Header text for the order type expired popup" editcontrol="TextBox" />
+	  <value name="Order Time Unavailable New Times" attribute="newtimes" default="We're sorry, your selected order time has expired. Would you like to select a new time?" description="Text displayed where there are new times that guest can choose" editcontrol="TextBox" />	
+	  <value name="Order Time Unavailable No Times Restart" attribute="notimesrestart" default="We're sorry, your selected order time has expired." description="Text displayed where there are new times that guest can choose but a different order type or scan items"  editcontrol="TextBox" />
+    <value name="Order Time Unavailable No Times" attribute="notimes" default="Your selected order time has expired and there are no available times remaining today." description="Text displayed where there are no times left for the guest to choose"  editcontrol="TextBox" />
+    <value name="Order Time Select New Time Button" attribute="newtimebtn" default="Select New Time" description="Text displayed on the button that allows guest to pick a new timeslot"  editcontrol="TextBox" />	
+	  <value name="Order Time Cancel Order Button" attribute="cancelbtn" default="Cancel Order" description="Text displayed on the button that allows guest to cancel the order" editcontrol="TextBox" />
+	  <value name="Order Time Scan Items Button" attribute="scanbtn" default="Scan Items" description="Text displayed on the button that allows guest to restart an order via scanning only" editcontrol="TextBox" />
+	  <value name="Select a Time Header" attribute="selecttimeheader" default="Please select a time" description="header for the select a time UI where guest can pick a new timeslot" editcontrol="TextBox" />
+	  <value name="Select a Time - Order Type" attribute="selecttimeot" default="Order Type" description="label above the order type selection on the select a time screen" editcontrol="TextBox" />
+	  <value name="Select a Time - Date" attribute="selectdate" default="Date" description="label above the date selection on the select a time screen" editcontrol="TextBox" />
+	  <value name="Select a Time - Time" attribute="selecttime" default="Time" description="label above the time selection on the select a time screen" editcontrol="TextBox" />
+    <value name="Select a Time - Continue" attribute="selectcontinue" default="Continue" description="Text displayed on the continue button on the select a time screen" editcontrol="TextBox" />
+    <value name="Select a Time - Cancel" attribute="selectcancel" default="X" description="Text displayed on the cancel button on the select a time screen" editcontrol="TextBox" />
+  </section>
+
+  <section name="NEXTEP Mobile Account Management" path="ACCOUNTMANAGEMENT">
+    <value name="Opt-In Button Text" attribute="optinbutton" description="The text displayed for the Opt-In button" default="Opt-In" editcontrol="TextBox"/>
+    <value name="Opt-In Popup Message" attribute="optinmessage" description="The text displayed in the popup when the user selects the Opt-In button" default="Are you sure you want to activate this account?" editcontrol="TextBox"/>
+    <value name="Opt-Out Button Text" attribute="optoutbutton" description="The text displayed for the Opt-Out button" default="Opt-Out" editcontrol="TextBox"/>
+    <value name="Opt-Out Popup Message" attribute="optoutmessage" description="The text displayed in the popup when the user selects the Opt-Out button" default="Are you sure you want to de-activate this account?" editcontrol="TextBox"/>
+  </section>
+
+  <section name="Loyalty Mobile Payment" path="LOYALTYPAYMENTWEB">
+    <value name="Card Number Placeholder" attribute="loyaltycardplaceholder" default="Please Enter Student ID" description="This will be the placeholder text shown within the loyalty card number placeholder."/>
+    <value name="Save Payment Checkbox Label" attribute="loyaltysavepaymentlabel" default="Save this ID" description="This is the label placed next to the Save Payment checkbox" />
+    <value name="Avail. Tenders Popup: No tenders found" attribute="loyaltynotendersfound" default="Sorry tender is not available at this time" description="Displayed when a loyalty inquiry returns no tenders to that can be used for payment" />
+  </section>
+  
+  <section name="DTO Barcode Scanning" path="DTOSCANNING">
+    <value name="Splash Page Header" attribute="splashheader" description="The Header Text for the new splash page popup." default="What would you like to do?"/>
+    <value name="Splash Future Order Path" attribute="futureorderbtn" description="The button text for going into the future orders flow." default="Order Ahead" />
+    <value name="Splash Scan Items Path" attribute="scanitemsbtn" description="The button text for going into the scan items order flow." default="Scan Items" />
+    <value name="Scan Items Header Text" attribute="scanitemsheader" description="The Scan Items Page Header text." default="Scan Items!" />
+    <value name="Scan Items Checkout Button" attribute="scanitemscheckoutbtn" description="The text displayed for the checkout button; which will take the guest to Order Review." default="Checkout" />
+    <value name="Failure to Create Order" attribute="scanitemsfailuretocreateorder" description="The error message that is displayed to the user when the system is unable to validate the order." default="Failed to properly create order." />
+    <value name="Remove Item Confirmation" attribute="scanitemsremoveitemfromorder" description="The confirmation message displayed when a guest removes an item from an order." default="Are you sure you want to remove this item from your order?" />
+    <value name="Item Scan Feedback" attribute="scanitemfeedback" description="Text used when item is added. {0} will replace the name of the item." default="{0} Added!" />
+    <value name="Multiple Item Scan Feedback" attribute="scanitemfeedbackmulti" description="Text used when Multiple items are added. " default="Multiple Items Added!" />
+  </section>
+    
+    
+  <section name="Kiosk Complete" path="COMPLETE">
+    <value name="Order Number Message" attribute="ordernumber" default="Your Order Number Is" description="" editcontrol="TextBox" />
+    <value name="Non payment message" attribute="localmessage" default="Please See The Cashier To Complete Your Order" description="" editcontrol="TextBox" />
+    <value name="Payment Message" attribute="paymentmessage" default="Please Wait For Your Number To Be Called." description="" editcontrol="TextBox" />
+    <value name="Save Previous Order" attribute="savepreviousorder" default="Remember~This Order" description="" editcontrol="TextBox" />
+  </section>
+  <section name="Drive Through Complete" path="DTCOMPLETE">
+    <value name="Order Number Message" attribute="ordernumber" default="Your order has been processed." description="" editcontrol="TextBox" />
+    <value name="Non payment message" attribute="localmessage" default="Please See The Cashier To Complete Your Order" description="" editcontrol="TextBox" />
+    <value name="Payment Message" attribute="paymentmessage" default="Please Wait For Your Number To Be Called." description="" editcontrol="TextBox" />
+    <value name="Save Previous Order" attribute="savepreviousorder" default="Remember~This Order" description="" editcontrol="TextBox" />
+  </section>
+  <section name="POS Ordering" path="EOSORDER">
+    <value name="None Sub-Button" attribute="none" default="NONE" description="Button text for the None button on a None/Normal/Extra button" editcontrol="TextBox" />
+    <value name="Less Sub-Button" attribute="less" default="LESS" description="Button text for the Less button on a Less/Normal/More button" editcontrol="TextBox" />
+    <value name="Normal Sub-Button" attribute="normal" default="NORMAL" description="Button text for the Normal button on a Less/Normal/More and None/Normal/Extra button" editcontrol="TextBox" />
+    <value name="More Sub-Button" attribute="more" default="MORE" description="Button text for the More button on a Less/Normal/More button" editcontrol="TextBox" />
+    <value name="Extra Sub-Button" attribute="extra" default="EXTRA" description="Button text for the Extra button on a None/Normal/Extra button" editcontrol="TextBox" />
+    <value name="Loyalty Balance Lookup Button" attribute="balancelookup" description="Text shown on control button to launch balance lookup" default="Balance Lookup" editcontrol="TextBox" />
+    <value name="Loyalty2 Balance Lookup Button" attribute="balancelookup2" description="Text shown on control button to launch balance lookup against loyalty 2" default="Loyalty Balance Lookup" editcontrol="TextBox" />
+    <value name="Take Out" attribute="takeout" default="Take Out" description="" editcontrol="TextBox" />
+    <value name="Delivery" attribute="delivery" default="Delivery" description="" editcontrol="TextBox" />
+    <value name="Drive Thru" attribute="drivethru" default="Drive Thru" description="" editcontrol="TextBox" />
+    <value name="Dine In" attribute="dinein" default="Dine In" description="" editcontrol="TextBox" />
+    <value name="Available Tenders Header" attribute="availabletendersheader" default="Guest's Available Tenders" description="Header text for Available Tenders popup" editcontrol="TextBox" />
+    <value name="Prompt message for number of barcodes to print" attribute="printbarcodequantity" default="Quantity of Barcodes" description="Message displayed  when prompting for how many barcodes should be printed" editcontrol="TextBox" />
+    <value name="Prompt message for number of QR codes to print" attribute="printqrcodequantity" default="Quantity of QR Codes" description="Message displayed  when prompting for how many QR Codes should be printed" editcontrol="TextBox" />
+    <value name="No Items For Order Barcode Message" attribute="printbarcodenoitems" default="No items to print" description="Message displayed when printing an order barcode with no order items" editcontrol="TextBox" />
+    <value name="Max Code39 Message" attribute="maxcode39message" default="Too many characters for barcode" description="Message displayed when there are too many characters for a barcode" editcontrol="TextBox" />   
+    <value name="Invalid Code39 Message" attribute="invalidcode39message" default="The items selected have POSIDs that are not supported in a barcode. Use a QR code instead." description="Message displayed when a code39 barcode cannot be created due to the presence of a lower case character in a pos-id" editcontrol="TextBox" />   
+  </section>
+  <section name="POS Payment" path="EOSPAYMENT">
+    <value name="Counter Button" attribute="countertext" description="Text for Counter Tender button in payment phase on POS" default="COUNTER" editcontrol="TextBox" />
+    <value name="Cash Button" attribute="cashtext" description="Text for Cash Tender button in payment phase on POS" default="CASH" editcontrol="TextBox" />
+    <value name="Credit Button" attribute="credittext" description="Text for Credit Tender button in payment phase on POS" default="CREDIT" editcontrol="TextBox" />
+    <value name="Tender Name" attribute="tendername" description="Name for Tender in payment phase on POS" default="TENDER" editcontrol="TextBox" />
+    <value name="Tender Image" attribute="tenderimage" description="Image for Tender in payment phase on POS" default="TENDER.jpg" editcontrol="TextBox" />
+    <value name="Tender Instruction" attribute="tenderinstruction" description="Instruction for Tender in payment phase on POS" default="TENDER INSTRUCTION" editcontrol="TextBox" />
+    <value name="Tender Animation" attribute="tenderanimation" description="Animation for Tender in payment phase on POS" default="TENDER ANIMATION" editcontrol="TextBox" />
+    <value name="Comp Button" attribute="gifttext" description="Text for Comp Tender button in payment phase on POS" default="GIFT CERTIFICATE" editcontrol="TextBox" />
+    <value name="Discount" attribute="discounttext" description="Text for Discount Tender button in payment phase on POS" default="DISCOUNT" editcontrol="TextBox" />
+    <value name="Employee" attribute="employeetext" description="Text for Employee Tender button in payment phase on POS" default="EMPLOYEE" editcontrol="TextBox" />
+    <value name="Loyalty" attribute="loyaltytext" description="Text for default Loyalty Tender button in payment phase on the POS" default="GIFT CARD" editcontrol="TextBox" />
+    <value name="Loyalty2" attribute="loyalty2text" description="Text for Loyalty2 Tender button in payment phase on the POS" default="LOYALTY" editcontrol="TextBox" />
+    <value name="Loyalty Balance Prompt" attribute="loyaltybalancelookup" description="Text shown when prompting for loyalty card on balance lookup" default="Please swipe a card or enter card number." editcontrol="TextBox" />
+    <value name="Loyalty2 Balance Prompt" attribute="loyaltybalancelookup2" description="Text shown when prompting for loyalty2 card on balance lookup" default="Please swipe a card or enter card number." editcontrol="TextBox" />
+    <value name="Loyalty Balance Success" attribute="balancelookupsuccess" description="Shown when displaying the loyalty balance" default="Current Balance: {0}" editcontrol="TextBox" />
+    <value name="Loyalty2 Balance Success" attribute="balancelookupsuccess2" description="Shown when displaying the loyalty2 balance. Change the {0} to {0:#} if the loyalty does not return dollars." default="Current Balance: {0}" editcontrol="TextBox" />
+    <value name="Loyalty Balance Success Meal" attribute="balancelookupsuccessmeal" description="Shown when displaying the loyalty balance for meals" default="Current Meals: {0}" editcontrol="TextBox" />
+    <value name="Loyalty2 Balance Success Meal" attribute="balancelookupsuccessmeal2" description="Shown when displaying the loyalty balance for meals for loyalty 2" default="Current Meals: {0}" editcontrol="TextBox" />
+    <value name="Loyalty Swipe Prompt" attribute="loyaltyswipeprompt" description="Text shown when prompting for loyalty account on POS payment with Manual Entry turned off" default="Please swipe or tap card." editcontrol="TextBox" />
+    <value name="Loyalty Payment Prompt" attribute="noloyaltyerror" description="Text shown when prompting for loyalty account on POS payment" default="Please swipe a card or enter card number." editcontrol="TextBox" />
+    <value name="Use Loyalty Balance Prompt" attribute="useloyaltycardbalanceprompt" description="Shown when confirming to use loyalty balance for payment" default="There is ${0:0.00} in available rewards. Redeem on this order?" editcontrol="TextBox" />
+    <value name="Loyalty Insufficient Funds Text" attribute="loyaltylowfunds" description="The message on the payment screen after loyalty swipe when their loyalty balance is less than order balance, and split tender is disabled." default="Gift card balance is {0}" editcontrol="TextBox" />
+    <value name="RoundUp for Charity prompt" attribute="roundupcharityprompt" default="RoundUp for Charity?" description="Text shown when the RoundUp for Charity feature is enabled. Text box allows the addition of the specific charity name. Default is 'RoundUp for Charity?' when custom name is not entered." editcontrol="TextBox" />
+    <value name="Take Out" attribute="takeout" default="Take Out" description="" editcontrol="TextBox" />
+    <value name="Delivery" attribute="delivery" default="Delivery" description="" editcontrol="TextBox" />
+    <value name="Drive Thru" attribute="drivethru" default="Drive Thru" description="" editcontrol="TextBox" />
+    <value name="Dine In" attribute="dinein" default="Dine In" description="" editcontrol="TextBox" />
+    <value name="Reopen Prompt" attribute="reopenprompt" default="Reopen Order?" description="" editcontrol="TextBox" />
+    <value name="Reopen Processing" attribute="processingreopen" default="Reopening Order..." description="" editcontrol="TextBox" />
+    <value name="Reopen Error" attribute="processingreopenerror" default="Unable to reopen order." description="" editcontrol="TextBox" />
+    <value name="Available Tenders Popup Meals text" attribute="availabletendermealstext" default="Meals" editcontrol="TextBox" description="Meals text" />
+    <value name="Available Tenders Popup Meal Equivalency text" attribute="availabletendermealsequivtext" default="Meals ({0} Meal Equivalency)" editcontrol="TextBox" description="Meal Equivalency text" />
+    <value name="Preauth Message" attribute="preauthmessage" default="Authorizing..." editcontrol="TextBox" description="Text message displayed when payment processing is in progress." />
+    <value name="Preauth Canceling Message" attribute="preauthcancelingmessage" default="Attempting Cancel..." editcontrol="TextBox" description="Text message displayed when payment processing is requested to be canceled." />
+    <value name="Rounding Adjustment UI Display" attribute="roundingadjustment" default="Rounding Adj" description="Used when displaying the price adjustment difference made for unique currency rounding" editcontrol="TextBox" />
+	<value name="Sales Tax UI Display" attribute="tendertax" default="Sales Tax" description="" editcontrol="TextBox" />
+	<value name="Sales Tax2 UI Display" attribute="tendertax2" default="Sales Tax 2" description="" editcontrol="TextBox" />
+	<value name="Sales Tax3 UI Display" attribute="tendertax3" default="Sales Tax 3" description="" editcontrol="TextBox" />
+	<value name="Sales Tax4 UI Display" attribute="tendertax4" default="Sales Tax 4" description="" editcontrol="TextBox" />  
+	<value name="External Tender 1 Stack Failed" attribute="generictender1stackfailed" description="Message displayed when External Tender 1 was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />
+	<value name="External Tender 2 Stack Failed" attribute="generictender2stackfailed" description="Message displayed when External Tender 2 was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />
+	<value name="External Tender 3 Stack Failed" attribute="generictender3stackfailed" description="Message displayed when External Tender 3 was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />
+  <value name="External Tender 4 Stack Failed" attribute="generictender4stackfailed" description="Message displayed when External Tender 4 was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />
+	<value name="External Tender 5 Stack Failed" attribute="generictender5stackfailed" description="Message displayed when External Tender 5 was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />
+	<value name="External Tender 6 Stack Failed" attribute="generictender6stackfailed" description="Message displayed when External Tender 6 was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />
+	<value name="External Tender 7 Stack Failed" attribute="generictender7stackfailed" description="Message displayed when External Tender 7 was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />
+	<value name="External Tender 8 Stack Failed" attribute="generictender8stackfailed" description="Message displayed when External Tender 8 was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />
+  <value name="External Tender 9 Stack Failed" attribute="generictender9stackfailed" description="Message displayed when External Tender 9 was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />
+	<value name="External Tender 10 Stack Failed" attribute="generictender10stackfailed" description="Message displayed when External Tender 10  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 11 Stack Failed" attribute="generictender11stackfailed" description="Message displayed when External Tender 11  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 12 Stack Failed" attribute="generictender12stackfailed" description="Message displayed when External Tender 12  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 13 Stack Failed" attribute="generictender13stackfailed" description="Message displayed when External Tender 13  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 14 Stack Failed" attribute="generictender14stackfailed" description="Message displayed when External Tender 14  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 15 Stack Failed" attribute="generictender15stackfailed" description="Message displayed when External Tender 15  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 16 Stack Failed" attribute="generictender16stackfailed" description="Message displayed when External Tender 16  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 17 Stack Failed" attribute="generictender17stackfailed" description="Message displayed when External Tender 17  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 18 Stack Failed" attribute="generictender18stackfailed" description="Message displayed when External Tender 18  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 19 Stack Failed" attribute="generictender19stackfailed" description="Message displayed when External Tender 19  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 20 Stack Failed" attribute="generictender20stackfailed" description="Message displayed when External Tender 20  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 21 Stack Failed" attribute="generictender21stackfailed" description="Message displayed when External Tender 21  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 22 Stack Failed" attribute="generictender22stackfailed" description="Message displayed when External Tender 22  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 23 Stack Failed" attribute="generictender23stackfailed" description="Message displayed when External Tender 23  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 24 Stack Failed" attribute="generictender24stackfailed" description="Message displayed when External Tender 24  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 25 Stack Failed" attribute="generictender25stackfailed" description="Message displayed when External Tender 25  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 26 Stack Failed" attribute="generictender26stackfailed" description="Message displayed when External Tender 26  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 27 Stack Failed" attribute="generictender27stackfailed" description="Message displayed when External Tender 27  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 28 Stack Failed" attribute="generictender28stackfailed" description="Message displayed when External Tender 28  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 29 Stack Failed" attribute="generictender29stackfailed" description="Message displayed when External Tender 29  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />		
+	<value name="External Tender 30 Stack Failed" attribute="generictender30stackfailed" description="Message displayed when External Tender 30  was the cause of a stacked tenders failure" default="Authorization failed" editcontrol="TextBox" />
+	<value name="External Tender Items Exempt POS" attribute="genericallitemsexempt" description="The message displayed when all items exempt from external tender" default="Items on order are exempt from this account. Select a different method of payment." editcontrol="TextBox" />
+  </section>
+  <section name="POS Payment Client" path="POSPAYMENTCLIENT">
+    <value name="Insufficient Funds Popup" attribute="insufficientfunds" default="Insufficient Funds" description="Header for the insufficient funds popup" editcontrol="TextBox" />
+    <value name="Insufficient Funds Message" attribute="insufficientfundsmessage" default="Available Funds:~ {AMOUNT}~~Would you like to continue?" description="Message for the insufficient funds popup. {AMOUNT} will be replaced with the funds available" editcontrol="TextBox" />
+    <value name="Transaction Processed Popup" attribute="transactionprocessed" default="Transaction Processed" description="Header for the Transaction Processed popup" editcontrol="TextBox" />
+    <value name="Transaction Processed Message" attribute="transactionprocessedmessage" default="Amount Collected:~ {AMOUNT}~~Select a receipt option" description="Message for the Transaction processed popup. {AMOUNT} will be replaced with the amount charged" editcontrol="TextBox" />
+    <value name="Void Popup" attribute="voidpopup" default="Void Order Lookup" description="Header for the Void select popup" editcontrol="TextBox" />
+    <value name="Void Lookup Button" attribute="voidlookupbutton" default="VOID" description="Text for the void lookup button" editcontrol="TextBox" />
+    <value name="Void Confirm Popup" attribute="voidconfirmpopup" default="Confirm Void?" description="Header for the Void confirm popup" editcontrol="TextBox" />
+	<value name="Void Button Order Info" attribute="voidbuttonorderinfo" default="Order:  {0}  {1}  at  {2}" description="Order info displayed on void button" editcontrol="TextBox" />
+	<value name="Void Button Tender Info" attribute="voidbuttontenderinfo" default="Tender:  {0}" description="Tender info displayed on void button" editcontrol="TextBox" />
+	<value name="Void Button Customer Info" attribute="voidbuttoncustomerinfo" default="Customer:  {0}  {1}" description="Customer info displayed on void button" editcontrol="TextBox" />
+    <value name="Sale Button" attribute="salebutton" default="SALE" description="Sale Button Text" editcontrol="TextBox" />
+    <value name="Balance Lookup Button" attribute="balancelookupbutton" default="BALANCE LOOKUP" description="Balance lookup button text" editcontrol="TextBox" />
+	<value name="Default item Missing Message" attribute="paymentclientitemmissing" default="Default item was not found. Payments cannot be processed." description="Message to warn user that the default item is not set" editcontrol="TextBox" />
+  </section>
+  <section name="OMS" path="OMS">
+    <value name="Not Paid" attribute="notpaid" default="Not Paid" editcontrol="TextBox" />
+    <value name="Take Out" attribute="takeout" default="Take Out" description="" editcontrol="TextBox" />
+    <value name="Delivery" attribute="delivery" default="Delivery" description="" editcontrol="TextBox" />
+    <value name="Drive Thru" attribute="drivethru" default="Drive Thru" description="" editcontrol="TextBox" />
+    <value name="Dine In" attribute="dinein" default="Dine In" description="" editcontrol="TextBox" />
+    <value name="Remake Order" attribute="remakesuffix" default=" - Remake" description="Text that displays after the order number on the OMS in the Closed and Open tabs for remade orders" editcontrol="TextBox" />
+    <value name="Delivery Unassigned" attribute="deliveryunassigned" default="Delivery Unassigned" description="" editcontrol="TextBox" />
+    <value name="Delivery Assigned" attribute="deliveryassigned" default="Delivery Assigned" description="" editcontrol="TextBox" />
+    <value name="Delivered Delivered" attribute="deliverydelivered" default="Delivered" description="" editcontrol="TextBox" />
+    <value name="Delivered Closed" attribute="deliveryclosed" default="Delivered" description="" editcontrol="TextBox" />
+	  <value name="Locker Prompt" attribute="lockerprompt" default="Enter Locker Number" description="The prompt to show to the fulfillment staff on the OMS when entering a locker number" editcontrol="TextBox" />
+	  <value name="Locker Number" attribute="lockernumber" default="Locker: {LOCKER}" description="The text that shows on the OMS order when a locker is assigned to an order. {LOCKER} will be replaced with the selected locker number" editcontrol="TextBox" />
+    <value name="Mobile App Origin" attribute="prefix-app" default="" description="Mobile App Origin Text" editcontrol="TextBox" />
+  </section>
+  <section name="Order Status Monitor (OSM)" path="OSM">
+    <value name="Now Serving" attribute="nowserving" default="Now Serving" description="Serving prompt label" editcontrol="TextBox" />
+    <value name="OSM Title" attribute="osmtitle" default="Order Status" description="Title label" editcontrol="TextBox" />
+    <value name="Wait Time" attribute="waittime" default="Estimated Wait:" description="Estimated wait label" editcontrol="TextBox" />
+    <value name="No Open Orders" attribute="noopenorders" default="No Open Orders" description="No Open Orders message" editcontrol="TextBox" />
+    <value name="Legend Order Opened" attribute="legendorderopened" default="Order Opened" description="Legend description for open orders" editcontrol="TextBox" />
+    <value name="Legend Order Started" attribute="legendorderstarted" default="Order Started" description="Legend description for started orders" editcontrol="TextBox" />
+    <value name="Legend Order Closed" attribute="legendorderclosed" default="Order Ready" description="Legend description for complete orders" editcontrol="TextBox" />
+    <value name="Complete" attribute="complete" default="Complete" description="Complete order label" editcontrol="TextBox" />
+    <value name="Minute Label" attribute="minute" default="Minute" description="Minute label" editcontrol="TextBox" />
+    <value name="Minutes Label" attribute="minutes" default="Minutes" description="Minutes label" editcontrol="TextBox" />
+  </section>
+  <section name="Receipt" path="RECEIPTTEXT">
+    <value name="Location Name" attribute="locationheader" default="Location" description="" editcontrol="TextBox" />
+    <value name="Origin Name" attribute="originheader" default="Origin ID" description="The Origin ID header for receipts." editcontrol="TextBox" />
+    <value name="Cashier" attribute="cashierheader" default="Cashier" description="" editcontrol="TextBox" />
+    <value name="Driver" attribute="driverheader" default="Driver" description="" editcontrol="TextBox" />
+    <value name="Total" attribute="total" default="TOTAL" description="" editcontrol="TextBox" />
+    <value name="Sub Total" attribute="subtotal" default="Subtotal" description="" editcontrol="TextBox" />
+    <value name="Sales Tax" attribute="salestax" default="Sales Tax" description="" editcontrol="TextBox" />
+    <value name="Sales Tax2" attribute="salestax2" default="Sales Tax 2" description="" editcontrol="TextBox" />
+	<value name="Sales Tax3" attribute="salestax3" default="Sales Tax 3" description="" editcontrol="TextBox" />
+	<value name="Sales Tax4" attribute="salestax4" default="Sales Tax 4" description="" editcontrol="TextBox" />
+    <value name="Consolidated Sales Tax" attribute="consolidatedsalestax" default="Sales Tax" description="" editcontrol="TextBox" />
+    <value name="Not Paid" attribute="cashmessage" default="NOT PAID" description="" editcontrol="TextBox" />
+    <value name="RoundUp for Charity label" attribute="roundupcharitylabel" default="Donation for Charity" description="Text shown on receipts when the RoundUp for Charity feature is enabled. Text box allows the addition of the specific charity name. Default is 'Donation for Charity' when custom name is not entered." editcontrol="TextBox" />
+    <value name="Take Out" attribute="takeout" default="Take Out" description="" editcontrol="TextBox" />
+    <value name="Take Out Fee" attribute="takeoutfee" default="Take Out Fee" description="" editcontrol="TextBox" />
+    <value name="Delivery" attribute="delivery" default="Delivery" description="" editcontrol="TextBox" />
+    <value name="Drive Thru" attribute="drivethru" default="Drive Thru" description="" editcontrol="TextBox" />
+    <value name="Dine In" attribute="dinein" default="Dine In" description="" editcontrol="TextBox" />
+    <value name="Calories UOM" attribute="calories" default="cals" description="Calories Unit of Measure" editcontrol="TextBox" />
+    <value name="Calories Label" attribute="calorieslabel" default="Calories" description="Calories Label" editcontrol="TextBox" />
+    <value name="Fat UOM" attribute="totalfat" default="g" description="Fat Unit of Measure" editcontrol="TextBox" />
+    <value name="Fat Label" attribute="totalfatlabel" default="Fat" description="Fat Label" editcontrol="TextBox" />
+    <value name="Saturated Fat UOM" attribute="satfat" default="g" description="Saturated Fat Unit of Measure" editcontrol="TextBox" />
+    <value name="Saturated Fat Label" attribute="satfatlabel" default="Saturated Fat" description="Saturated Fat Label" editcontrol="TextBox" />
+    <value name="Trans Fat UOM" attribute="transfat" default="g" description="Trans Fat Unit of Measure" editcontrol="TextBox" />
+    <value name="Trans Fat Label" attribute="transfatlabel" default="Trans Fat" description="Trans Fat Label" editcontrol="TextBox" />
+    <value name="Carbs UOM" attribute="totalcarbs" default="g" description="Carbs Unit of Measure" editcontrol="TextBox" />
+    <value name="Carbs Label" attribute="totalcarbslabel" default="Carbs" description="Carbs Label" editcontrol="TextBox" />
+    <value name="Fiber UOM" attribute="fiber" default="g" description="Fiber Unit of Measure" editcontrol="TextBox" />
+    <value name="Fiber Label" attribute="fiberlabel" default="Fiber" description="Fiber Label" editcontrol="TextBox" />
+    <value name="Sugars UOM" attribute="sugars" default="g" description="Sugars Unit of Measure" editcontrol="TextBox" />
+    <value name="Sugars Label" attribute="sugarslabel" default="Sugars" description="Sugars Label" editcontrol="TextBox" />
+    <value name="Protein UOM" attribute="protein" default="g" description="Protein Unit of Measure" editcontrol="TextBox" />
+    <value name="Protein Label" attribute="proteinlabel" default="Protein" description="Protein Label" editcontrol="TextBox" />
+    <value name="Cholesterol UOM" attribute="cholesterol" default="mg" description="Cholesterol Unit of Measure" editcontrol="TextBox" />
+    <value name="Cholesterol Label" attribute="cholesterollabel" default="Cholesterol" description="Cholesterol Label" editcontrol="TextBox" />
+    <value name="Sodium UOM" attribute="sodium" default="mg" description="Sodium Unit of Measure" editcontrol="TextBox" />
+    <value name="Sodium Label" attribute="sodiumlabel" default="Sodium" description="Sodium Label" editcontrol="TextBox" />
+    <value name="Loyalty Amount Label" attribute="loyaltyamount" default="" description="The label that shows to the left of the loyalty amount tendered" editcontrol="TextBox" />
+    <value name="Loyalty Tender Message" attribute="tendermessageloyalty" default="{0}" description="Formatting text that wrap any message returned from the loyalty interface. the {0} will be relaced with whatever message or value the loyalty interface returned" editcontrol="TextBox" />
+    <value name="Loyalty Coupon Receipt Text - POS only" attribute="loyaltycouponreceipttext" default="Loyalty Coupon" description="Text for when loyalty handles coupons" editcontrol="TextBox" />
+    <value name="Loyalty Remaining Balance" attribute="loyaltyremainingbalance" default="Remaining Balance" description="The label that shows to the left of the loyalty remaining balance amount" editcontrol="TextBox" />
+    <value name="Item Calories" attribute="itemcalories" default="{0} Calories" description="Used when calories by item are printed. {0} will be replaced with the total calories and is required." editcontrol="TextBox" />
+    <value name="Rounding Adjustment" attribute="roundingadjustment" default="Rounding Adj" description="Used when displaying the price adjustment difference made for unique currency rounding" editcontrol="TextBox" />
+    <value name="Rounding Total" attribute="roundingtotal" default="Rounding Total" description="Used when displaying the adjusted price total made for unique currency rounding" editcontrol="TextBox" />
+    <value name="Pager Text" attribute="pagernumber" default="Pager Number" description="" editcontrol="TextBox" />
+    <value name="Pager Section Text" attribute="pagersection" default="{SEC}-{ROW}-{SEAT}" description="Pager format for the section, row, seat when passed from online ordering" editcontrol="TextBox" />
+  </section>
+
+  <section name="Previous Orders" path="PREVIOUSORDERS">
+    <value name="Pop Out Button Text" attribute="popoutbuttontext" default="My Available Favorites" editcontrol="TextBox" description="Button Text for the Previous Orders Pop Out Button" />
+    <value name="Pop Out Message Text" attribute="popoutmessagetext" default="My Available Favorites" editcontrol="TextBox" description="Message Text for the Previous Orders Pop Out" />
+    <value name="Load Order Button Text" attribute="loadorderbuttontext" default="ORDER" editcontrol="TextBox" description="Button Text for the Previous Orders Load Order Button" />
+    <value name="Add Item Button Text" attribute="additembuttontext" default="ADD" editcontrol="TextBox" description="Button Text for the Previous Orders Add Item Button" />
+    <value name="Remove Item Button Text" attribute="removeitembuttontext" default="REMOVE" editcontrol="TextBox" description="Button Text for the Previous Orders Remove Item Button" />
+    <value name="Text for Total in price line" attribute="total" default="Total: " editcontrol="TextBox" description="Total Text" />
+    <value name="Text for plus tax in price line" attribute="plustax" default=" plus tax" editcontrol="TextBox" description="Plus Tax Text" />
+  </section>
+  
+  <section name="Discount Text" path="DISCOUNT">
+    <value name="CBORD Percent Discount Text" attribute="cbordpercent" default="CBORD Percent Discount" editcontrol="TextBox" description="CBORD text for when a percent discount comes back from UGrydV2" />
+    <value name="CBORD Amount Discount Text" attribute="cbordamount" default="CBORD Amount Discount" editcontrol="TextBox" description="CBORD text for when an amount discount comes back from UGrydV2" />
+	<value name="Promo Code Prompt Text" attribute="promocodeprompt" default="Do you have a promo code?" editcontrol="TextBox" description="Text to display above promo code entry field on payment screen." />
+	<value name="Promo Code Conflict Warning" attribute="promoconflict" default="Discount has been removed because of conflicts with added items. Please adjust your order to try code again." editcontrol="TextBox" description="Text to display when a promo code conflicts with added items." />
+  </section>
+ 
+
+  <section name="Repeat Orders" path="REPEATORDERS">
+    <value name="Prompt Title" attribute="prompttitle" default="How would you like to start?" editcontrol="TextBox" description="" />
+    <value name="Lookup Message" attribute="lookupmessage" default="How would you like to repeat an order?" editcontrol="TextBox" description="" />
+    <value name="Lookup Phone Button" attribute="lookupphonebutton" default="Phone" editcontrol="TextBox" description="" />
+    <value name="Lookup Credit Button" attribute="lookupcreditbutton" default="Credit" editcontrol="TextBox" description="" />
+    <value name="New Order Button" attribute="neworderbutton" default="New Order" editcontrol="TextBox" description="" />
+    <value name="Repeat Order Button" attribute="repeatorderbutton" default="Repeat Order" editcontrol="TextBox" description="" />
+    <value name="Lookup Phone Message" attribute="lookupphonemessage" default="Phone" editcontrol="TextBox" description="" />
+    <value name="Full Menu Message" attribute="fullmenubutton" default="Skip" editcontrol="TextBox" description="" />
+    <value name="Post Ordering Continue" attribute="postorderingcontinue" default="Do not remember" editcontrol="TextBox" description="" />
+    <value name="Cancel Button" attribute="cancelButton" default="Cancel" editcontrol="TextBox" description="" />
+    <value name="Remember Message" attribute="remembermessage" default="Remember This Order" editcontrol="TextBox" description="" />
+  </section>
+
+  <section name="Offline Text" path="OFFLINE">
+    <value name="Offline Text" attribute="offline0" default="" editcontrol="TextBox" description="Optional offline text. The offline asset must contain a txtOffline0 text field for the text to display. " />
+    <value name="Offline Text 2" attribute="offline1" default="" editcontrol="TextBox" description="Optional offline 2 text. The offline asset must contain a txtOffline1 text field for the text to display. " />
+    <value name="Offline TM Ready" attribute="tmofflinemessagetmready" default="This device has reconnected to the Transaction Manager and is ready to go online. Go back online?" editcontrol="TextBox" description="Text to tell POS user that the TM is ready to be connected again." />
+    <value name="Offline Roaming Mode" attribute="tmroamingmessage" default="Running in roaming mode. Not connected to the Transaction Manager." editcontrol="TextBox" description="Text to tell POS user that roaming mode is allowed to try and communicate directly with Licensing." />	  
+	<value name="Offline Roaming Mode - No Mynextep" attribute="tmroamingnomynextep" default="Running in roaming mode. Check internet connection. myNEXTEP/Licensing not connected." editcontrol="TextBox" description="Text to tell POS user that roaming mode is on but it cannot communicate orders up to mynextep due to no connectivity." />
+	<value name="Offline Roaming Mode - Unconfirmed Orders" attribute="tmroamingunconfirmedorders" default="Running in roaming mode. Warning, {0} order(s) have not reached the TM yet." editcontrol="TextBox" description="Text to tell POS user that roaming mode is on but some orders have not been confirmed to have arrived at the TM." /> 
+	<value name="Offline Roaming Mode - Order Upload Failed" attribute="tmroamingorderuploadfailed" default="Roaming order initial upload failed.  It will retry." editcontrol="TextBox" description="A popup message that tells the POS user the last roaming order could not be sent to  myNEXTEP/Licensing." />
+	<value name="Full Offline Mode" attribute="tmofflinemessage" default="Running in full offline mode. Not connected to the Transaction Manager." editcontrol="TextBox" description="Text to tell POS user that POS is fully offline" />
+  </section>
+
+  <section name="Disclaimers" path="DISCLAIMER">
+    <value name="Alcohol" attribute="alcohol" default="" description="" editcontrol="TextBox" />
+    <value name="Employee" attribute="employee" default="" description="" editcontrol="TextBox" />
+  </section>
+
+  <section name="Post Ordering" path="POSTORDERING">
+    <value name="Name" attribute="name" default="" description="" editcontrol="TextBox" />
+    <value name="Name Prompt Header" attribute="namepromptheader" default="Would you like to add your name to the order?" description="" editcontrol="TextBox" />
+    <value name="Pager Message" attribute="pager" default="Enter Your Pager Number" description="" editcontrol="TextBox" />
+  </section>
+
+  <section name="Mobile Closed Prompts" path="CLOSEDPROMPT">
+    <value name="No Available Pickup Times" attribute="noavailablepickuptimes" default="The store is not currently accepting orders" description="Popup display text for when no pick up times are available in mobile." editcontrol="TextBox" />
+    <value name="No Available Pickup Times Button" attribute="noavailablepickuptimesbutton" default="Okay" description="Button on popup display text for when no pick up times are available in mobile." editcontrol="TextBox" />
+    <value name="Store Is Closed(Future Orders)" attribute="message" default="This store is currently closed, would you like to place a future order?" description="Popup for when future orders are on but the store is closed." editcontrol="TextBox" />
+    <value name="Store Is Closed(Future Orders) Button" attribute="placeorder" default="Yes" description="Button on popup for when future orders are on but the store is closed." editcontrol="TextBox" />
+    <value name="Store Is Closed(No Options)" attribute="nooptions" default="The store is currently closed" description="Popup display text for when stores is closed with future orders off." editcontrol="TextBox" />
+    <value name="No Available Pickup Times By Order Type" attribute="noavailablepickuptimescustomtypes" default="The Order Type You Selected Has No Timeslots Available. Please Select a Different Order Type." description="Popup message when filter by order types enabled and a order type is selected and has no pick up times." editcontrol="TextBox" />
+    <value name="No Available Pickup Times Button By Order Type" attribute="noavailablepickuptimescustomtypesbutton" default="Okay" description="Button on popup display text for when no pick up times are available in mobile." editcontrol="TextBox" />
+  </section>
+  
+  <section name="Rewards" path="REWARDS">
+    <value name="Reward Sign Up Popup Message" attribute="signupforrewards" default="Would you like to sign up for rewards?" description="This popup is displayed from mobile when a user logs in and does not have a rewards account attached." editcontrol="TextBox" />
+    <value name="Reward Sign Up Popup Yes" attribute="yessignup" default="YES, SIGN UP" description="This popup is displayed from mobile when a user logs in and does not have a rewards account attached. Navigates to the change account page." editcontrol="TextBox" />
+    <value name="Reward Sign Up Popup No" attribute="noskipsignup" default="NO, SKIP SIGN UP" description="This popup is displayed from mobile when a user logs in and does not have a rewards account attached. Dismisses the popup." editcontrol="TextBox" />
+    <value name="Sign Up Bonus Popup Header" attribute="signupbonusheader" default="HOORAY!" description="This popup is displayed from mobile when a user attaches a rewards account to their user account." editcontrol="TextBox" />
+    <value name="Sign Up Bonus Popup Sub-Header" attribute="signupbonussubheader" default="Sign up was a success." description="This popup is displayed from mobile when a user attaches a rewards account to their user account. This text is displayed underneath the header." editcontrol="TextBox" />
+    <value name="Sign Up Bonus Popup Message" attribute="signupbonusmessage" default="Order now to start earning rewards." description="This popup is displayed from mobile when a user attaches a rewards account to their user account. This text is displayed underneath the sub header." editcontrol="TextBox" />
+    <value name="Sign Up Bonus Popup Amount Type" attribute="signupbonusamounttype" default="POINTS" description="This popup is displayed from mobile when a user attaches a rewards account to their user account. This is the unit of what was rewarded, such as points." editcontrol="TextBox" />
+    <value name="Sign Up Bonus Popup Description" attribute="signupbonusdescription" default="Here's some points to get you started." description="This popup is displayed from mobile when a user attaches a rewards account to their user account. This is displayed underneath the bonus." editcontrol="TextBox" />
+    <value name="Rewards Change Account Attach Error" attribute="rewardschangeaccountattacherror" default="Could not attach entered Rewards Account: {0}." description="Displayed on mobile if the rewards account could not be attached. {0} is the account number." editcontrol="TextBox" />
+    <value name="Rewards Change Account Not Found Error" attribute="rewardschangeaccountnotfounderror" default="Could not find entered Rewards Account: {0}." description="Displayed on mobile if the rewards account could not be found. {0} is the account number." editcontrol="TextBox" />
+    <value name="Rewards Change Account Error" attribute="rewardsaccountgeneralerror" default="Error changing Rewards Account: {0}." description="Displayed on mobile if there was a problem with the rewards account. {0} is the account number." editcontrol="TextBox" />  
+    <value name="Rewards Create Account Attach Error" attribute="rewardscreateaccountattacherror" default="Could not attach entered Rewards Account ({0}). User not created!" description="Displayed on mobile if the rewards account could not be attached. {0} is the account number." editcontrol="TextBox" />  
+    <value name="Rewards Create Account Not Found Error" attribute="rewardscreateaccountnotfounderror" default="Could not find entered Rewards Account ({0}). User not created!" description="Displayed on mobile if the rewards account could not be found. {0} is the account number." editcontrol="TextBox" />  
+  </section>
+  
+  <section name="Mobile Ordering" path="MOBILEORDERING">
+    <value name="NEXTEP Mobile Default Footer" attribute="nextepmobiledefaultfooter" default="{0} Online Ordering" description="Message displayed after the privacy policy on online ordering. {0} will be replaced with the company name and ' Powered By NEXTEP' will be appended." editcontrol="TextBox" />
+  </section>
+
+  <section name="Canada" path="CANADA">
+    <value name="First Nation POS Button" attribute="cafirstnationposbuttontext" default="First Nation" description="The First nation button on the POS payment UI is used to prompt in Ontario, CA for a guest’s First Nation eligibility" editcontrol="TextBox" />
+    <value name="First Nation Name Prompt" attribute="cafirstnationnameprompt" default="Guest Name from Indian Status Card" description="The text to display to the cashier when prompting for a guest’s First Nation status" editcontrol="TextBox" />
+    <value name="First Nation Card Number Prompt" attribute="cafirstnationcardnumberprompt" default="Card Number from Indian Status Card" description="The text to display to the cashier when prompting for a guest’s First Nation status" editcontrol="TextBox" />
+    <value name="First Nation Band Prompt" attribute="cafirstnationbandprompt" default="Band Registry Number From Indian Status Card" description="The text to display to the cashier when prompting for a guest’s Band Registry number" editcontrol="TextBox" />
+  </section>
+  
+  <section name="Allergens &amp; Dietary" path="ALLERGIES">
+    <value name="Eggs" attribute="allergyeggs" default="Eggs" description="The text to display for Eggs allergen." editcontrol="TextBox" />
+    <value name="Fish" attribute="allergyfish" default="Fish" description="The text to display for Fish allergen." editcontrol="TextBox" />
+    <value name="Milk" attribute="allergycowsmilk" default="Milk" description="The text to display for Milk allergen." editcontrol="TextBox" />
+    <value name="Peanuts" attribute="allergypeanuts" default="Peanuts" description="The text to display for Peanuts allergen." editcontrol="TextBox" />
+	<value name="Sesame" attribute="allergysesame" default="Sesame" description="The text to display for Sesame allergen." editcontrol="TextBox" />
+    <value name="Shellfish" attribute="allergyshellfish" default="Shellfish" description="The text to display for Shellfish allergen." editcontrol="TextBox" />
+    <value name="Soy" attribute="allergysoy" default="Soy" description="The text to display for Soy allergen." editcontrol="TextBox" />
+    <value name="Tree Nuts" attribute="allergytreenuts" default="Tree Nuts" description="The text to display for Tree Nuts allergen." editcontrol="TextBox" />
+    <value name="Wheat" attribute="allergywheat" default="Wheat" description="The text to display for Wheat allergen." editcontrol="TextBox" />
+	<value name="Dairy Free" attribute="dietarydairyfree" default="Dairy Free" description="The text to display for Dairy Free dietary preference." editcontrol="TextBox" />
+	<value name="Gluten Free" attribute="dietaryglutenfree" default="Gluten Free" description="The text to display for Gluten Free dietary preference." editcontrol="TextBox" />
+	<value name="Kosher" attribute="dietarykosher" default="Kosher" description="The text to display for Kosher dietary preference." editcontrol="TextBox" />
+	<value name="Low Carb" attribute="dietarylowcarb" default="Low Carb" description="The text to display for Low Carb dietary preference." editcontrol="TextBox" />
+	<value name="Soy Free" attribute="dietarysoyfree" default="Soy Free" description="The text to display for Soy Free dietary preference." editcontrol="TextBox" />
+	<value name="Sugar Free" attribute="dietarysugarfree" default="Sugar Free" description="The text to display for Sugar Free dietary preference." editcontrol="TextBox" />
+	<value name="Vegan" attribute="dietaryvegan" default="Vegan" description="The text to display for Vegan dietary preference." editcontrol="TextBox" />
+	<value name="Vegetarian" attribute="dietaryvegetarian" default="Vegetarian" description="The text to display for Vegetarian dietary preference." editcontrol="TextBox" />
+    <value name="Cart Warning Popup Header" attribute="allergycartwarningheader" default="Warning!" description="Header for allergen cart warning popup." editcontrol="TextBox" />
+    <value name="Cart Warning Popup Message" attribute="allergycartwarningmessage" default="This item contains ingredients that conflict with your preferences. Would you like to continue? " description="Body text for allergen cart warning popup." editcontrol="TextBox" />
+    <value name="Cart Warning Popup Dismiss" attribute="allergycartwarningdismiss" default="Yes, Don't Show Again" description="Button text for hiding cart warning popup." editcontrol="TextBox" />
+    <value name="Cart Warning Popup Yes" attribute="allergycartwarningyes" default="Yes" description="Button text for acknowledging cart warning popup." editcontrol="TextBox" />
+    <value name="Cart Warning Popup No" attribute="allergycartwarningno" default="No" description="Button text for canceling cart warning popup." editcontrol="TextBox" />
+    <value name="Nutrition Header" attribute="nutritionheader" default="Allergen &amp; Dietary Info" description="Top level header above all of allergens &amp; dietary and overlays" editcontrol="TextBox" />
+    <value name="Matched Allergen &amp; Dietary Header" attribute="matchedallergyheader" default="Your allergens &amp; dietary." description="header above the UI for the matched allergens &amp; dietary" editcontrol="TextBox" />
+    <value name="Unmatched Allergen &amp; Dietary Header" attribute="unmatchedallergyheader" default="Item also contains." description="header above the UI for the unmatched allergens &amp; dietary" editcontrol="TextBox" />
+	<value name= "Overlay Header" attribute="overlayheader" default="" description="header above the UI for the overlay icons" editcontrol="TextBox" />
+  </section>
+
+  <section name="Kiosk Offers" path="NEXOFFERS">
+	  <value name="After Splash Loyalty Prompt" attribute="loyaltypromptmsg" default="Swipe your card" description="Prompt that displays after splash asking the guest to swipe their loyalty card to continue." editcontrol="TextBox"/>
+	  <value name="After Splash Loyalty Cancel Button" attribute="loyaltypromptcancel" default="No, thanks" description="Cancel button text on the After Splash Loyalty Prompt." editcontrol="TextBox" />
+  </section>
+
+	<section name="Surveys" path="SURVEYS">
+		<value name="Survey Prompt Header" attribute="surveypromptheader" default="How Are We Doing?" description="This prompt is displayed in Kiosk, Online Ordering and Mobile while in Order Review." editcontrol="TextBox"/>
+		<value name="Survey Prompt Message" attribute="surveypromptmsg" default="Would you like to take a short survey at the end of your order?" description="This text is displayed in Survey Prompt for Kiosk, Online Ordering and Mobile while in Order Review." editcontrol="TextBox" />
+		<value name="Survey Prompt Yes Button" attribute="surveypromptyes" default="Yes" description="Yes button text on the Survey Prompt" editcontrol="TextBox"/>
+		<value name="Survey Prompt No Button" attribute="surveypromptno" default="No" description="No button text on the Survey Prompt" editcontrol="TextBox" />
+		<value name="Don't Ask Again Button" attribute="surveypromptdonotaskagain" default="Don't Ask Again" description="Don't Ask Again button text on the survey prompt (applies to Online Ordering and Mobile only)" editcontrol="TextBox" />
+		<value name="Survey Header Text" attribute="surveyheadertext" default="SURVEY" description="Displayed header text for surveys" editcontrol="TextBox" />
+		<value name="Survey Placeholder Text" attribute="surveyplaceholdertext" default="Comments" description="Displayed placeholder text for survey comment boxes" editcontrol="TextBox" />
+    </section>
+
+	<section name="Accessibility Menu" path="ACCESSIBILITY">
+		<value name="Accessibility Button" attribute="accessibilitybutton" default="Accessibility" description="Accessibility button on the kiosk splash screen" editcontrol="TextBox"/>
+		<value name="Accessibility Slideout Header" attribute="accessibilityheader" default="Accessibility" description="Displayed header text for accessibility slideout" editcontrol="TextBox" />
+		<value name="Accessibility Slideout Message" attribute="accessibilitymsg" default="Please select an option." description="This text is displayed in the accessibility slideout for Kiosk" editcontrol="TextBox" />
+		<value name="Reach Access Mode Button" attribute="reachmodebtn" default="Reach Access Mode" description="Reach Access Mode button on the accessibility slideout" editcontrol="TextBox"/>
+		<value name="Visually Impaired Mode Button" attribute="visuallyimpairedbtn" default="Visually Impaired Mode" description="Visually Impaired Mode button on the accessibility slideout" editcontrol="TextBox" />
+	</section>
+	
+</file>

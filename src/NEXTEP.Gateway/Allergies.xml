@@ -1,0 +1,11 @@
+﻿<ALLERGIES>
+  <ALLERGY name="Eggs" attribute="eggs" />
+  <ALLERGY name="Fish" attribute="fish" />
+  <ALLERGY name="Milk" attribute="cowsmilk" />
+  <ALLERGY name="Peanuts" attribute="peanuts" />
+  <ALLERGY name="Sesame" attribute="sesame" />
+  <ALLERGY name="Shellfish" attribute="shellfish" />
+  <ALLERGY name="Soy" attribute="soy" />
+  <ALLERGY name="Tree Nuts" attribute="treenuts" />
+  <ALLERGY name="Wheat" attribute="wheat" />
+</ALLERGIES>

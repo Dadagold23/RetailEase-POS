@@ -1,0 +1,339 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="author" content="Brett Duncan | Marketing | NEXTEP SYSTEMS" />
+    <meta name="viewport" content="width=device-width initial-scale=1.0 maximum-scale=1.0 user-scalable=yes" />
+
+    <title>Menus: Menu Boards User Guide</title>
+
+    <link type="text/css" rel="stylesheet" href="css/mynextep-user-manual.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/jquery.mmenu.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/addons/jquery.mmenu.dragopen.css" />
+
+    <script type="text/javascript" src="src/js/hammer.min.js"></script>
+
+    <script type="text/javascript" src="src/js/jquery.1.11.min.js"></script>
+    <script type="text/javascript" src="src/js/jquery.mmenu.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.dragopen.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.fixedelements.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            var $menu = $('nav#menu'),
+                $html = $('html, body');
+
+            $menu.mmenu({
+                dragOpen: true
+            });
+
+            $menu.find('li > a').on(
+                'click',
+                function (e) {
+                    var href = $(this).attr('href');
+
+                    //	if the clicked link is linked to an anchor, scroll the page to that anchor
+                    if (href.slice(0, 1) == '#') {
+                        $menu.one(
+                            'closed.mm',
+                            function () {
+                                setTimeout(
+                                    function () {
+                                        $html.animate({
+                                            scrollTop: $(href).offset().top
+                                        });
+                                    }, 10
+                                );
+                            }
+                        );
+                    }
+                }
+            );
+        });
+    </script>
+    <!-- This kills copy text features on the web page -->
+    <script type="text/JavaScript">
+        function killCopy(e) {
+            return false
+        }
+        function reEnable() {
+            return true
+        }
+        document.onselectstart = new Function("return false")
+        if (window.sidebar) {
+            document.onmousedown = killCopy
+            document.onclick = reEnable
+        }
+    </script>
+
+    <!-- This disables right-clicking to access select-all and copy features -->
+    <script type="text/JavaScript">
+        var message = "NoRightClicking";
+        function defeatIE() { if (document.all) { (message); return false; } }
+        function defeatNS(e) {
+            if
+                (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers) { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = defeatNS; }
+        else { document.onmouseup = defeatNS; document.oncontextmenu = defeatIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+</head>
+    <body>
+        <div id="page">
+            <div class="header FixedTop">
+                <a href="#menu"></a>
+                Menus: Menu Boards
+            </div>
+            <div class="subNav_wrapper">
+                <div class="subNav_menu">
+                    <ul>
+                        <li><a href="#section1">Overview</a></li>
+                        <li><a href="#section2">Adding / Editing Menu Boards</a></li>
+                        <li><a href="#section3">Ad 1 / Ad 2</a></li>
+                        <li><a href="#section4">Copying Menu Boards</a></li>
+                        <li><a href="#section5">Changing Items on Menu Boards</a></li>
+                        <li><a href="#section6">Creating a Section</a></li>
+                        <li><a href="#section7">Adding MENUBOARDITEMS</a></li>
+                        <li><a href="#section8">Deleting &amp; Reordering Menu Board Objects</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mainTextWrapper">
+                <!-- Anchor Link -->
+                <h1><a class="anchor" name="section1">Menus: Menu Boards</a></h1>
+
+                <p>Menu boards are generally created by the NEXTEP Creative Team. However there are instances where customers may wish to try and do this by themselves. The main screen of the menu boards tool looks like the above image. All menu boards available for use in the system will be displayed. Each menu board will have options to modify the board in some fashion. </p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menu-boards.jpg" /><span><img class="big" src="images/menu-boards.jpg"  /></span></li>
+                </ul>
+
+                <p>The functionality of the menu boards tool mirrors that of the POS menus and Kiosk menus. Clicking on the numbered menu title links on the left side of the screen will take you to a screen where you can add/delete items from a menu board, or enable/disable items on a menu board. The Edit Board links take you to the properties for that menu, and the copy links allow you to create a new menu using the properties of an existing menu. Additionally, notice how several of the menus have red X’s next to them. Clicking on a red X will delete the menu from the system. Only menus that are not currently in use, and are not referenced by another menu will have a red X and be able to be deleted.</p>
+
+
+                <!-- END SECTION ONE: Overview ===========------------- -->    
+
+                <!-- BEGIN SECTION TWO: Adding / Editing Menu Boards =====----- -->                
+
+                <h2><a class="anchor" name="section2">Adding / Editing Menu Boards</a></h2>
+
+                <p>When you click on Add menu board to create a new menu board, or Edit Board to modify an existing menu board, you will see the following:</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menu-boards-addEdit.jpg" /><span><img class="big" src="images/menu-boards-addEdit.jpg"  /></span></li>
+                </ul>
+
+                <p>Creating a menu board is very similar to creating an item. Notice the smaller navigation bar on the left containing Detail, Ad 1, and Ad 2. When you click on Add Menu Board, you are taken to the Detail screen of the new menu board, which is the first (and often times the only) step in the process of creating a menu board. Begin by entering the information on this screen.</p>
+
+                <p><b>Title</b> – A description of the menu board, this is non-customer facing. This description should enable you to identify the menu board out of the list, for example: Breakfast – Omelet menu, or Lunch – Hamburger menu.</p>
+
+                <p><b>Header</b> – This will display on the top of the menu board, and is usually a general category (Lunch, Dinner, etc.), or other type of informational message (Specials for Today, Combos, etc). This is not very common.</p>
+
+                <p><b>Background</b> – This is used to apply an alternate background.</p>
+
+                <p><b>Template</b> – Templates are designed with a specific layout by the NEXTEP Creative Team. They can include any combination of the following: 1 or more items with section names, 1 or more ads, or a combination of items and ads. An item can be set up to display any combination of the following: item name, description, an image/icon, and nutrition info. Best practice would be, if you are trying to create a board that looks like another one of your boards, go to the detail page for that board, see what template it is using, and select it for the new board.</p>
+
+                <p><b>Day Part</b> – The time of day the board is available to be displayed, use a preexisting Day Part or create another one in the Day Parts menu. Although, it is not recommended to set the Day Part here, it is more efficient to set the Day Part in the DMD section of mynextep.</p>
+
+                <p><b>RSS Feed </b>– Not commonly used, for NEXTEP Personnel only.</p>
+
+                <p>When editing an existing menu board, the same screens are used, however everything will be pre-populated with the settings for the menu board you are editing. </p>
+
+                <!-- END SECTION TWO: Adding / Editing Menu Boards =====----- -->     
+
+                <!-- BEGIN SECTION THREE: Ad 1 / Ad 2==========---- -->                 
+                <h2><a class="anchor" name="section3">Ad 1 / Ad 2</a></h2>
+
+                <p>Ad 1 and Ad 2 screens are not commonly used, unless you have a menu board that runs rotating ads in a placeholder in your menu board template. If this is the case, and you have one or 2 different images that rotate while the rest of your menu board stays static, then the Ad 1 and Ad 2 screens are where those images would be assigned. Simply choose the graphics you wish to rotate, and place them in the playlist.</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menu-boards-ad1ad2.jpg" /><span><img class="big" src="images/menu-boards-ad1ad2.jpg"  /></span></li>
+                </ul>
+
+                <!-- END SECTION THREE: Ad 1 / Ad 2==========---- -->      
+
+                <!-- BEGIN SECTION FOUR: Copying Menu Boards  ========------ -->                 
+                <h2><a class="anchor" name="section4">Copying Menu Boards </a></h2>
+
+                <p>An easy way to create a menu board with the same layout and/or items as another menu board, would be to use the copy function. From the main menu board Screen, click the Copy link on the menu board that you wish to copy from. This functionality works just like copying an item in the items section. When you click on Copy, you are taken to the detail screen of the new menu board, which will be pre-populated with the settings from the menu board that you copied from. Simply change the settings you wish to change, rename the menu board, and click OK. Your new (copied) menu board will appear in the list on the main menu board screen.</p>
+                
+                <!-- END SECTION FOUR: Copying Menu Boards  ========------ --> 
+
+                <!-- BEGIN SECTION FIVE: Changing Items on Menu Boards ==========----- -->                 
+                <h2><a class="anchor" name="section5">Changing Items on Menu Boards</a></h2>
+
+                <p>There are a couple of different ways to change items on menu boards. One way would be to alter the item on the menu board through the item Master. The item Master should be used to switch items on/off, or change prices, or change menu board text. The items are placed on the board by clicking on the menu board’s title from the main menu board screen:</p> 
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menu-boards-changeItem.jpg" /><span><img class="big" src="images/menu-boards-changeItem.jpg"  /></span></li>
+                </ul>
+
+                <p>When you click on the title, you will see a list of items that are currently assigned to that menu board, or a blank list, if no items are currently assigned:</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menu-boards-changeItem-2.jpg" /><span><img class="big" src="images/menu-boards-changeItem-2.jpg"  /></span></li>
+                </ul>
+
+                <p>There are endless combinations of how items may be arranged on menu boards. When looking at the previous screenshot, Notice how there are groups of MENUBOARDITEMS separated by SECTION separators. Each object placed on the menu board will correspond with an object displayed.</p>
+
+                <p>There are 3 types of objects that can be placed on a menu board:</p>
+
+                <p><b>Section</b> – Enables you to split up items into sections by creating a new section header on the board with an arbitrary title.</p>
+
+                <p><b>Blank</b> – Inserts a blank line between two items, this is another way to split up items without grouping them into different sections.</p>
+
+                <p><b>MENUBOARDITEM</b> – Choose an item for the board out of the item Master.
+Additionally, if you wish to work on multiple menu board’s items at the same time, you can navigate through the menu boards using the “Next” and “Prev” buttons. This will save you mouse clicks and page load time by not having to go back to the main menu to select another menu board to work on.</p>
+
+                <!-- END SECTION FIVE: Changing Items on Menu Boards ==========----- --> 
+
+                <!-- BEGIN SECTION SIX: Creating a Section ========------- -->                 
+                <h2><a class="anchor" name="section6">Creating a Section</a></h2>
+
+                <p>On a blank space on the menu board, change the object type to Section:</p>    
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menu-boards-createSection.jpg" /><span><img class="big" src="images/menu-boards-createSection.jpg"  /></span></li>
+                </ul>
+                
+                <p>Then click on the Edit link, it will take you to the properties for the Section object you just created.</p>  
+               
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menuboard-editButton-section.jpg" /><span><img class="big" src="images/menuboard-editButton-section.jpg"  /></span></li>
+                </ul>
+                
+                <p>Enter a section name and section description. Both of these groups of text will be displayed on the menu board if the design and layout include those text fields.</p>    
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menuboard-editButton-section-2.jpg" /><span><img class="big" src="images/menuboard-editButton-section-2.jpg"  /></span></li>
+                </ul>
+                
+                <p>Text entered corresponds with preview image.</p>    
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menu-boards-createSection-4.jpg" /><span><img class="big" src="images/menu-boards-createSection-4.jpg"  /></span></li>
+                </ul>
+                
+                <!-- END SECTION SIX: Creating a Section ========------- --> 
+
+                <!-- BEGIN SECTION SEVEN: Adding MENUBOARDITEMS==============------------ -->                 
+                <h2><a class="anchor" name="section7">Adding MENUBOARDITEMS</a></h2>
+
+                <p>Adding a MENUBOARDITEM works much the same way as adding a section, change the drop-down on an empty item to MENUBOARDITEM, and click on the Edit button.</p> 
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menuboard-addItem.jpg" /><span><img class="big" src="images/menuboard-addItem.jpg"  /></span></li>
+                </ul>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menuboard-addItem-2.jpg" /><span><img class="big" src="images/menuboard-addItem-2.jpg"  /></span></li>
+                </ul>
+                
+                <p>You will be taken to the properties screen for the MENUBOARDITEM.</p>
+                
+                <p>Choose the item you wish to place on the menu board from the item drop-down:</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menuboard-addItem-3.jpg" /><span><img class="big" src="images/menuboard-addItem-3.jpg"  /></span></li>
+                </ul>
+                
+                <p>Select Show Price if you would like the price to be displayed with the item. This is most commonly how menu board items are used, and it is good practice to get in the habit of checking the Show Price box for all items. If an item has no price associated with it, then no price will be displayed.</p>
+                
+                <p>You will also see selections for menu Genie, and Price Level. These are not commonly used features, and in all likelihood, if those options are used, NEXTEP will primarily be maintaining your menus.</p>
+                
+                <p>Once you have finished adding your objects to the menu, you must save or publish. You may work on several menus and then save/publish, or you may save/publish after each menu you work on. Best practice is to save often as you go along. </p>
+                
+                <p>As you can see on the next page, each object in the list corresponds to an object on the menu board.</p>
+                
+                <!-- END SECTION SEVEN: SELECTONE ==============------------ --> 
+
+                <!-- BEGIN SECTION EIGHT: Deleting & Reordering Menu Board Objects ==============------------ -->                 
+                <h2><a class="anchor" name="section8">Deleting &amp; Reordering Menu Board Objects</a></h2>
+
+                <p>To remove an item or section from a menu board, simply change the drop-down box to Delete menu item. You will get a confirmation box, click OK, and the screen will refresh and the item will be gone. Rather than delete objects though, you can switch them off.</p>  
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menuboard-addItem-4.jpg" /><span><img class="big" src="images/menuboard-addItem-4.jpg"  /></span></li>
+                </ul>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menuboard-addItem-5.jpg" /><span><img class="big" src="images/menuboard-addItem-5.jpg"  /></span></li>
+                </ul>
+                
+                <p>Simply toggle the green ON switch to a red OFF switch, and the item will not appear on the menu board. This may be a better option if you wish to add the item back at a later time. </p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menuboard-deleteReorder.jpg" /><span><img class="big" src="images/menuboard-deleteReorder.jpg"  /></span></li>
+                </ul>
+                
+                <p>If you run out of empty spaces and need to add more objects to the menu board, click on Add menu board item at the bottom, this will create additional blank spaces for you to populate, these new spaces will default to MENUBOARDITEM, but can be changed as needed. Additionally, if you wish to rearrange items on the menu, you may click on Reorder By Name, which will sort them alphabetically, or you may drag and drop them to reorder.</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/menuboard-addItem.jpg" /><span><img class="big" src="images/menuboard-addItem.jpg"  /></span></li>
+                </ul>
+
+                <!-- END SECTION EIGHT: Navigation ==============------------ -->
+
+                <!-- END CONTENT AREA ===================================---------------------- -->               
+            </div>
+
+            <div class="footer FixedBottom">
+                Copyright &copy; 2014-2022 <span style="color: #f3a147;">NEXTEP SYSTEMS</span> | Need Support? Call <a href="tel:+1800229933" style="color: #f3a147; text-decoration: none;">866.654.4646</a>
+            </div>
+            <nav id="menu">
+                <ul>
+                    <li><a href="introduction.html">Introduction</a></li>
+                    <li><a href="myDashboard.html">Dashboard</a></li>
+                    <li><a href="myEmployees.html">Employees</a></li>
+                    <li><a href="myInventory.html">Inventory</a></li>
+                    <li><a href="myLocations.html">RevenueCenters</a></li>
+                    <li><a href="myMedia.html">Media</a></li>
+                    <li><a href="myMenus_Items.html">Menus: Items</a></li>
+                    <li><a href="myMenus_POS-Menus.html">Menus: POS Menus</a></li>
+                    <li><a href="myMenus_Kiosks-Online.html">Menus: Kiosk &amp; Online Ordering Menus</a></li>
+                    <li><a href="myMenus_Menu-Boards.html">Menus: Menu Boards</a></li>
+                    <li><a href="myMenus_DMDs.html">Menus: DMDs</a></li>
+                    <li><a href="myMenus_Day-Parts.html">Menus: Day Parts</a></li>
+                    <li><a href="myMenus_Save-Publish.html">Menus: Save &amp; Publish</a></li>
+                    <li><a href="myMenus_Previewing.html">Menus: Previewing</a></li>
+                    <li><a href="myOrderHistory.html">OrderHistory</a></li>
+                    <li><a href="myReports.html">Reports</a></li>
+                    <li><a href="mySupplies.html">Supplies</a></li>
+                    <li><a href="myResources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,18 @@
+﻿<carriers>
+	<carrier name="cingular" domain="cingularme.com" />
+	<carrier name="t-mobile" domain="tmomail.net" />
+	<carrier name="alltel" domain="message.alltel.com">
+	</carrier>
+	<carrier name="nextel" domain="messaging.nextel.com">
+	</carrier>
+	<carrier name="sprint" domain="messaging.sprintpcs.com">
+	</carrier>
+	<carrier name="verizon" domain="vtext.com">
+	</carrier>
+	<carrier name="csouth" domain="csouth1.net">
+	</carrier>
+	<carrier name="boost" domain="myboostmobile.com">
+	</carrier>
+  <carrier name="att" domain="txt.att.net" />
+  <carrier name="us cellular" domain="email.uscc.net" />
+</carriers>

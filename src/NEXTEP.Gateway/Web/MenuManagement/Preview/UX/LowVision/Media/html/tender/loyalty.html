@@ -1,0 +1,26 @@
+﻿<form id="loyalty-form">
+	<div class="form-group table-responsive">
+		<table>
+			<tr data-bind="visible: loaded()">
+				<td>
+					<span data-bind="text: friendlyName" />
+				</td>
+			</tr>
+			<tr data-bind="visible: !loaded()">
+				<td>
+					<input type="text" id="cardNumber" name="cardNumber" class="form-control input-sm required" placeholder="Meal Card Number" data-bind="value: cardNumber" />
+				</td>
+			</tr>
+			<tr data-bind="visible: !loaded() && _iorderfast.ordering.savepaymentvisible()">
+				<td>
+					Save Payment <input type="checkbox" id="saveTender" name="saveTender" data-bind="checked: saveTender" />
+				</td>
+			</tr>
+			<tr data-bind="visible: !loaded() && _iorderfast.ordering.savepaymentvisible()">
+				<td>
+					<input type="text" id="friendlyName" name="friendlyName" class="form-control input-sm" placeholder="Card Name" data-bind="value: friendlyName" />
+				</td>
+			</tr>
+		</table>
+	</div>
+</form>

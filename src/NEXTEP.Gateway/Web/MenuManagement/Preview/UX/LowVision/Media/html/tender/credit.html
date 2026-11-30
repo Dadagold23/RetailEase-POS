@@ -1,0 +1,69 @@
+﻿<form id="credit-form">
+	<div class="form-group table-responsive">
+		<table>
+			<tr data-bind="visible: loaded()">
+				<td colspan="2">
+					<span data-bind="text: friendlyName" class="saved-payment"></span>
+				</td>
+			</tr>
+			<tr data-bind="visible: !loaded()">
+				<td colspan="2">
+					<select id="cardType" name="cardType" class="form-control input-sm required" data-bind="options: acceptedCreditCards, optionsText: 'name', optionsValue: 'code', value: selectedCreditCard, optionsCaption :  'Select a Credit Card Type'"></select>
+				</td>
+			</tr>
+			<tr data-bind="visible: !loaded()">
+				<td colspan="2">
+					<input type="text" id="cardNumber" name="cardNumber" class="form-control input-sm required" placeholder="Card Number" data-bind="value: creditCardNum" />
+				</td>
+			</tr>
+			<tr data-bind="visible: !loaded()">
+				<td>
+					<select id="cardExpMonth" name="cardExpMonth" class="form-control input-sm required" data-bind="options: months, optionsText: 'month', optionsValue: 'month', value: expMonth, optionsCaption :  'Exp Month'" />
+				</td>
+				<td>
+					<select id="cardExpYear" name="cardExpYear" class="form-control input-sm required" data-bind="options: years, optionsText: 'year', optionsValue: 'year', value: expYear, optionsCaption :  'Exp Year'" />
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2">
+					<input type="text" id="cardId" name="cardId" class="form-control input-sm required" placeholder="3 or 4 Digit Card ID" data-bind="value: cardId" />
+				</td>
+			</tr>
+			<!-- Not needed for Compass
+			<tr>
+				<td colspan="2">
+					<input type="text" id="billingAddress" name="billingAddress" class="form-control input-sm required" placeholder="Billing Address" data-bind="value: billingAddress" />
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2">
+					<input type="text" id="billingZip" name="billingZip" class="form-control input-sm required" placeholder="Billing Zip" data-bind="value: billingZip" />
+				</td>
+			</tr>
+			-->
+			<tr data-bind="visible: !loaded() && _iorderfast.ordering.savepaymentvisible()">
+				<td colspan="2">
+					<label class="checkout-label">
+						Save Payment&nbsp;&nbsp;&nbsp;
+					</label><input type="checkbox" id="saveTender" name="saveTender" data-bind="checked: saveTender" />
+				</td>
+			</tr>
+			<tr data-bind="visible: !loaded() && _iorderfast.ordering.savepaymentvisible()">
+				<td colspan="2">
+					<input type="text" id="friendlyName" name="friendlyName" class="form-control input-sm" placeholder="Card Name" data-bind="value: friendlyName" />
+				</td>
+			</tr>
+			<tr data-bind="visible: !loaded() && _iorderfast.ordering.tipenabled && _iorderfast.ordering.savepaymentvisible()">
+				<td colspan="2">
+					<input type="text" id="tipAmount" name="tipAmount" class="form-control input-sm" placeholder="Tip Amount" data-bind="value: _iorderfast.ordering.totals.gratuity, valueUpdate: 'afterkeydown'" />
+				</td>
+			</tr>
+		</table>
+	</div>
+</form>
+<script>
+
+	$(function () {
+		$('#tipAmount').maskMoney();
+	})
+</script>

@@ -1,0 +1,1627 @@
+﻿<div class="modal" id="popup-remove" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="removeLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body">Remove this item?</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-lg btn-default popup-button" onclick="_iorderfast.ordering.confirmRemoveItem(true)" data-dismiss="modal">Yes</button>
+				<button type="button" class="btn btn-lg btn-default popup-button" onclick="_iorderfast.ordering.confirmRemoveItem(false)">No</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-processing" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="processingLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"> </div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-error" tabindex="-1" role="dialog" aria-labelledby="errorLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"> </div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-message" tabindex="-1" role="dialog" aria-labelledby="messageLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"> </div>
+			<div class="modal-footer">
+				<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">Okay</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-future" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="futureLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"> </div>
+			<div class="modal-footer">
+				<button id="yes" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">yes</button>
+				<button id="no" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">no</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-age-verification" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="ageVerification" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="headerText" class="model-header"> </div>
+			<div id="messageText" class="modal-body"> </div>
+			<div class="modal-footer">
+				<button id="over21" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">I
+					am 21</button>
+				<button id="under21" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">I
+					am under 21</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-yes-no" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="yesNo" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"> </div>
+			<div class="modal-footer">
+				<button id="yes" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">yes</button>
+				<button id="no" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">no</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-yes-no-dismiss" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="yesNo" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="headerText" class="model-header"></div>
+			<div id="messageText" class="modal-body"></div>
+			<div class="modal-footer">
+				<button id="dismiss" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">Yes, Don't show Again</button>
+				<button id="yes" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">Yes</button>
+				<button id="no" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">No</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-lookupvideo" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="yesNo" aria-hidden="true">
+	<div class="modal-dialog lookup-video">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"> </div>
+			<div id="videofeedwrapper"></div>
+			<div class="modal-footer">
+				<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">CANCEL</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-lookup" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="yesNo" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"> </div>
+			<div id="modal-image" class="modal-gif"> </div>
+			<div class="modal-footer">
+				<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">CANCEL</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-nutrition" tabindex="-1" role="dialog" aria-labelledby="nutrition" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="nutrition-header">Nutrition Facts</div>
+			<div class="modal-body nutrition">
+				<div class="nutrition-info">
+					<div class="nutrition-amount">
+						<span>Servings</span>
+						<span id="serving"></span>
+					</div>
+				</div>
+				<div class="nutrition-info">
+					<div class="nutrition-amount">
+						<span>Calories</span>
+						<span id="calories"></span>
+					</div>
+				</div>
+				<div class="nutrition-divider">&nbsp;</div>
+				<div class="nutrition-info nutrition-grams">
+					<div class="nutrition-amount">
+						<span>Total Fat</span>
+						<span id="totalFat"></span>
+					</div>
+				</div>
+				<div class="nutrition-info nutrition-grams">
+					<div class="nutrition-amount">
+						<span class="indent">Saturated Fat</span>
+						<span id="satFat"></span>
+					</div>
+				</div>
+				<div class="nutrition-info nutrition-grams">
+					<div class="nutrition-amount">
+						<span class="indent">Trans Fat</span>
+						<span id="tranFat"></span>
+					</div>
+				</div>
+				<div class="nutrition-info nutrition-grams">
+					<div class="nutrition-amount">
+						<span>Cholesterol</span>
+						<span id="cholesterol"></span>
+					</div>
+				</div>
+				<div class="nutrition-info nutrition-grams">
+					<div class="nutrition-amount">
+						<span>Sodium</span>
+						<span id="sodium"></span>
+					</div>
+				</div>
+				<div class="nutrition-info nutrition-grams nutrition-carbs">
+					<div class="nutrition-amount">
+						<span>Total Carbs</span>
+						<span id="totalCarbs"></span>
+					</div>
+				</div>
+				<div class="nutrition-info nutrition-grams">
+					<div class="nutrition-amount">
+						<span class="indent">Sugars</span>
+						<span id="sugars"></span>
+					</div>
+				</div>
+				<div class="nutrition-info nutrition-grams">
+					<div class="nutrition-amount">
+						<span>Protein</span>
+						<span id="protein"></span>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">CLOSE</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-dico" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="dico" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body">Select An Option</div>
+			<div class="modal-footer">
+				<button id="dinein" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">Dine In</button>
+				<button id="takeout" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">Take Out</button>
+				<button id="customtype1" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">custom type 1</button>
+				<button id="customtype2" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">custom type 2</button>
+				<button id="customtype3" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">custom type 3</button>
+				<button id="customtype4" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">custom type 4</button>
+				<button id="customtype5" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">custom type 5</button>
+				<button id="customtype6" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">custom type 6</button>
+				<button id="customtype7" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">custom type 7</button>
+				<button id="customtype8" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">custom type 8</button>
+				<button id="customtype9" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">custom type 9</button>
+				<button id="customtype10" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">custom type 10</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Reason Code PopUps -->
+<div class="modal" id="popup-reasoncode" data-backdrop="static" tabindex="-1" role="dialog" data-keyboard="false">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"></div>
+			<div id="descriptionText" class="modal-body"></div>
+			<div id="reasoncodecontainer">
+				<div id="reasoncodeX" class="reasoncodebutton btn nex-button" onclick="" data-dismiss="modal">reasoncodename</div>
+			</div>
+			<div class="modal-footer">
+				<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">CANCEL</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-reasoncodecount" data-backdrop="static" tabindex="-1" role="dialog" data-keyboard="false">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"></div>
+			<div id="descriptionText" class="modal-body"></div>
+			<div id="reasoncodecountcontainer">
+				<input id="rcQty" type="text" />
+			</div>
+			<div class="modal-footer">
+				<button id="ok" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">OK</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-need-more-time" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="dico" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<svg class="pauseme" viewbox="0 0 32 32">
+				<circle r="16" cx="16" cy="16" /> </svg>
+			<div id="messageText" class="modal-body"> </div>
+			<div class="modal-footer">
+				<button id="yes" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">yes</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-dismissible-message" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="dico" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"> </div>
+			<div class="modal-footer">
+				<button id="dismissibleok" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">Ok</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal large" id="popup-keyboard" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="dico" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"></div>
+			<div id="keyboardContainer" class="noselect">
+				<textarea class="write" rows="6" cols="60" readonly="readonly"></textarea>
+				<ul id="keyboard">
+					<div id="row1">
+						<li class="symbol backtick">
+							<span class="off">`</span>
+							<span class="on">~</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">1</span>
+							<span class="on">!</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">2</span>
+							<span class="on">@</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">3</span>
+							<span class="on">#</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">4</span>
+							<span class="on">$</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">5</span>
+							<span class="on">%</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">6</span>
+							<span class="on">^</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">7</span>
+							<span class="on">&amp;</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">8</span>
+							<span class="on">*</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">9</span>
+							<span class="on">(</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">0</span>
+							<span class="on">)</span>
+						</li>
+						<li class="symbol minus">
+							<span class="off">-</span>
+							<span class="on">_</span>
+						</li>
+						<li class="symbol equals">
+							<span class="off">=</span>
+							<span class="on">+</span>
+						</li>
+						<li class="delete">
+							<em class="fas fa-backspace"></em>
+						</li>
+					</div>
+					<div id="row2">
+						<li class="tab">tab</li>
+						<li class="letter">q</li>
+						<li class="letter">w</li>
+						<li class="letter">e</li>
+						<li class="letter">r</li>
+						<li class="letter">t</li>
+						<li class="letter">y</li>
+						<li class="letter">u</li>
+						<li class="letter">i</li>
+						<li class="letter">o</li>
+						<li class="letter">p</li>
+						<li class="symbol bracket">
+							<span class="off">[</span>
+							<span class="on">{</span>
+						</li>
+						<li class="symbol bracket">
+							<span class="off">]</span>
+							<span class="on">}</span>
+						</li>
+						<li class="symbol back-slash">
+							<span class="off">\</span>
+							<span class="on">|</span>
+						</li>
+					</div>
+					<div id="row3">
+						<li class="capslock">caps lock</li>
+						<li class="letter">a</li>
+						<li class="letter">s</li>
+						<li class="letter">d</li>
+						<li class="letter">f</li>
+						<li class="letter">g</li>
+						<li class="letter">h</li>
+						<li class="letter">j</li>
+						<li class="letter">k</li>
+						<li class="letter">l</li>
+						<li class="symbol colon">
+							<span class="off">;</span>
+							<span class="on">:</span>
+						</li>
+						<li class="symbol apostrophe">
+							<span class="off">'</span>
+							<span class="on">&quot;</span>
+						</li>
+						<li class="return">return</li>
+					</div>
+					<div id="row4">
+						<li class="left-shift shift">shift</li>
+						<li class="letter">z</li>
+						<li class="letter">x</li>
+						<li class="letter">c</li>
+						<li class="letter">v</li>
+						<li class="letter">b</li>
+						<li class="letter">n</li>
+						<li class="letter">m</li>
+						<li class="symbol comma">
+							<span class="off">,</span>
+							<span class="on">&lt;</span>
+						</li>
+						<li class="symbol period">
+							<span class="off">.</span>
+							<span class="on">&gt;</span>
+						</li>
+						<li class="symbol forward-slash">
+							<span class="off">/</span>
+							<span class="on">?</span>
+						</li>
+						<li class="right-shift shift">shift</li>
+					</div>
+					<div id="row5">
+						<li class="space">&nbsp;</li>
+					</div>
+				</ul>
+			</div>
+			<div class="modal-footer">
+				<button id="ok" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">SAVE</button>
+				<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">CANCEL</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal large" id="popup-name" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="dico" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+		<div id="messageText" class="modal-body">Please Enter Your Name</div>
+		<div class="PUnameKeyboard">
+			<div id="keyboardContainer" class="noselect">
+				<textarea class="write" rows="6" cols="60" readonly="readonly"></textarea>
+				<ul id="keyboard">
+					<div id="row2">
+						<li class="tab">tab</li>
+						<li class="letter">q</li>
+						<li class="letter">w</li>
+						<li class="letter">e</li>
+						<li class="letter">r</li>
+						<li class="letter">t</li>
+						<li class="letter">y</li>
+						<li class="letter">u</li>
+						<li class="letter">i</li>
+						<li class="letter">o</li>
+						<li class="letter">p</li>
+						<li class="symbol bracket">
+							<span class="off">[</span>
+							<span class="on">{</span>
+						</li>
+						<li class="symbol bracket">
+							<span class="off">]</span>
+							<span class="on">}</span>
+						</li>
+						<li class="symbol back-slash">
+							<span class="off">\</span>
+							<span class="on">|</span>
+						</li>
+					</div>
+					<div id="row3">
+						<li class="capslock">caps lock</li>
+						<li class="letter">a</li>
+						<li class="letter">s</li>
+						<li class="letter">d</li>
+						<li class="letter">f</li>
+						<li class="letter">g</li>
+						<li class="letter">h</li>
+						<li class="letter">j</li>
+						<li class="letter">k</li>
+						<li class="letter">l</li>
+						<li class="symbol colon">
+							<span class="off">;</span>
+							<span class="on">:</span>
+						</li>
+						<li class="symbol apostrophe">
+							<span class="off">'</span>
+							<span class="on">&quot;</span>
+						</li>
+						<li class="return">return</li>
+					</div>
+					<div id="row4">
+						<li class="left-shift shift">shift</li>
+						<li class="letter">z</li>
+						<li class="letter">x</li>
+						<li class="letter">c</li>
+						<li class="letter">v</li>
+						<li class="letter">b</li>
+						<li class="letter">n</li>
+						<li class="letter">m</li>
+						<li class="symbol comma">
+							<span class="off">,</span>
+							<span class="on">&lt;</span>
+						</li>
+						<li class="symbol period">
+							<span class="off">.</span>
+							<span class="on">&gt;</span>
+						</li>
+						<li class="symbol forward-slash">
+							<span class="off">/</span>
+							<span class="on">?</span>
+						</li>
+						<li class="delete">
+							<em class="fas fa-backspace"></em>
+						</li>
+					</div>
+					<div id="row5">
+						<li class="space">&nbsp;</li>
+					</div>
+				</ul>
+			</div>
+		</div>
+		<div class="PUnameNumpad">
+			<div class="numpadOutput">
+				<input type="hidden" id="maxLength" value="15" />
+				<input type="text" id="pagernum" class="pagerpadTextOut" readonly="readonly" />
+			</div>
+			<ul class="numpadInput" id="numpadInput">
+				<li class="symbol integer">
+					<span>1</span>
+				</li>
+				<li class="symbol integer">
+					<span>2</span>
+				</li>
+				<li class="symbol integer">
+					<span>3</span>
+				</li>
+				<li class="symbol integer firstitem">
+					<span>4</span>
+				</li>
+				<li class="symbol integer">
+					<span>5</span>
+				</li>
+				<li class="symbol integer">
+					<span>6</span>
+				</li>
+				<li class="symbol integer firstitem">
+					<span>7</span>
+				</li>
+				<li class="symbol integer">
+					<span>8</span>
+				</li>
+				<li class="symbol integer">
+					<span>9</span>
+				</li>
+				<li class="symbol firstitem visibilityHidden">First</li>
+				<li class="symbol integer">
+					<span>0</span>
+				</li>
+				<li class="symbol delete">
+					<span class="fas fa-arrow-left"></span>
+				</li>
+			</ul>
+		</div>
+		<div class="modal-footer">
+			<button id="ok" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">SAVE</button>
+			<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">CANCEL</button>
+		</div>
+		</div>
+	</div>
+</div>
+<div class="modal large" id="popup-pager" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="dico" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"></div>
+			<div class="numpadOutput">
+				<input type="hidden" id="maxLength" value="15" />
+				<input type="text" id="pagernum" class="pagerpadTextOut" readonly="readonly" />
+			</div>
+			<ul class="numpadInput" id="numpadInput">
+				<li class="symbol integer">
+					<span>1</span>
+				</li>
+				<li class="symbol integer">
+					<span>2</span>
+				</li>
+				<li class="symbol integer">
+					<span>3</span>
+				</li>
+				<li class="symbol integer firstitem">
+					<span>4</span>
+				</li>
+				<li class="symbol integer">
+					<span>5</span>
+				</li>
+				<li class="symbol integer">
+					<span>6</span>
+				</li>
+				<li class="symbol integer firstitem">
+					<span>7</span>
+				</li>
+				<li class="symbol integer">
+					<span>8</span>
+				</li>
+				<li class="symbol integer">
+					<span>9</span>
+				</li>
+				<li class="symbol firstitem visibilityHidden">First</li>
+				<li class="symbol integer">
+					<span>0</span>
+				</li>
+				<li class="symbol delete">
+					<span class="fas fa-arrow-left"></span>
+				</li>
+			</ul>
+			<div class="modal-footer">
+				<button id="ok" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">SAVE</button>
+				<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">CANCEL</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal large" id="popup-email" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="dico" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body">Please Enter Your Email Address</div>
+			<div id="keyboardContainer" class="noselect">
+				<textarea class="write" rows="6" cols="60" readonly="readonly"></textarea>
+				<ul id="keyboard">
+					<div id="row0">
+						<li class="symbol">
+							<span class="off">.</span>
+							<span class="on">'</span>
+						</li>
+						<li class="symbol">
+							<span class="off">-</span>
+							<span class="on">+</span>
+						</li>
+						<li class="symbol equals">
+							<span class="off">_</span>
+							<span class="on">=</span>
+						</li>
+						<li class="letter">@</li>
+						<li id="emaildomain1" class="letter widekey">@gmail.com</li>
+						<li id="emaildomain2" class="letter widekey">@yahoo.com</li>
+						<li id="emaildomain3" class="letter widekey">@hotmail.com</li>
+						<li class="letter widekey">.com</li>
+					</div>
+					<div id="row1">
+						<li class="symbol backtick">
+							<span class="off">`</span>
+							<span class="on">~</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">1</span>
+							<span class="on">!</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">2</span>
+							<span class="on">@</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">3</span>
+							<span class="on">#</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">4</span>
+							<span class="on">$</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">5</span>
+							<span class="on">%</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">6</span>
+							<span class="on">^</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">7</span>
+							<span class="on">&amp;</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">8</span>
+							<span class="on">*</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">9</span>
+							<span class="on">{</span>
+						</li>
+						<li class="symbol integer">
+							<span class="off">0</span>
+							<span class="on">}</span>
+						</li>
+						<li class="delete">
+							<em class="fas fa-backspace"></em>
+						</li>
+					</div>
+					<div id="row2">
+						<li class="tab">tab</li>
+						<li class="letter">q</li>
+						<li class="letter">w</li>
+						<li class="letter">e</li>
+						<li class="letter">r</li>
+						<li class="letter">t</li>
+						<li class="letter">y</li>
+						<li class="letter">u</li>
+						<li class="letter">i</li>
+						<li class="letter">o</li>
+						<li class="letter">p</li>
+					</div>
+					<div id="row3">
+						<li class="capslock">caps lock</li>
+						<li class="letter">a</li>
+						<li class="letter">s</li>
+						<li class="letter">d</li>
+						<li class="letter">f</li>
+						<li class="letter">g</li>
+						<li class="letter">h</li>
+						<li class="letter">j</li>
+						<li class="letter">k</li>
+						<li class="letter">l</li>
+						<li class="return">return</li>
+					</div>
+					<div id="row4">
+						<li class="left-shift shift">shift</li>
+						<li class="letter">z</li>
+						<li class="letter">x</li>
+						<li class="letter">c</li>
+						<li class="letter">v</li>
+						<li class="letter">b</li>
+						<li class="letter">n</li>
+						<li class="letter">m</li>
+						<li class="right-shift shift">shift</li>
+					</div>
+					<div id="row5">
+						<li class="space">&nbsp;</li>
+					</div>
+				</ul>
+			</div>
+			<div class="modal-footer">
+				<button id="ok" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">SAVE</button>
+				<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">CANCEL</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal large" id="popup-numpad" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="dico" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"></div>
+			<div class="numpadOutput">
+				<input type="hidden" id="maxLength" value="5" />
+				<input type="text" id="pin" class="numpadTextOut" readonly="readonly" />
+			</div>
+			<ul class="numpadInput" id="numpadInput">
+				<li class="symbol">
+					<span>1</span>
+				</li>
+				<li class="symbol">
+					<span>2</span>
+				</li>
+				<li class="symbol">
+					<span>3</span>
+				</li>
+				<li class="symbol firstitem">
+					<span>4</span>
+				</li>
+				<li class="symbol">
+					<span>5</span>
+				</li>
+				<li class="symbol">
+					<span>6</span>
+				</li>
+				<li class="symbol firstitem">
+					<span>7</span>
+				</li>
+				<li class="symbol">
+					<span>8</span>
+				</li>
+				<li class="symbol">
+					<span>9</span>
+				</li>
+				<li class="symbol firstitem visibilityHidden">FIRST</li>
+				<li class="symbol">
+					<span>0</span>
+				</li>
+				<li class="symbol delete">
+					<span class="fas fa-arrow-left">DEL</span>
+				</li>
+			</ul>
+			<div class="modal-footer">
+				<button id="ok" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">SAVE</button>
+				<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">CANCEL</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal large" id="popup-pinpad" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="dico" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"></div>
+			<div class="numpadOutput">
+				<input type="hidden" id="maxLength" value="5" />
+				<input type="password" id="pin" class="numpadTextOut" readonly="readonly" />
+			</div>
+			<ul class="numpadInput" id="numpadInput">
+				<li class="symbol">
+					<span>1</span>
+				</li>
+				<li class="symbol">
+					<span>2</span>
+				</li>
+				<li class="symbol">
+					<span>3</span>
+				</li>
+				<li class="symbol firstitem">
+					<span>4</span>
+				</li>
+				<li class="symbol">
+					<span>5</span>
+				</li>
+				<li class="symbol">
+					<span>6</span>
+				</li>
+				<li class="symbol firstitem">
+					<span>7</span>
+				</li>
+				<li class="symbol">
+					<span>8</span>
+				</li>
+				<li class="symbol">
+					<span>9</span>
+				</li>
+				<li class="symbol firstitem visibilityHidden">FIRST</li>
+				<li class="symbol">
+					<span>0</span>
+				</li>
+				<li class="symbol delete">
+					<span class="fas fa-arrow-left">DEL</span>
+				</li>
+			</ul>
+			<div class="modal-footer">
+				<button id="ok" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">SAVE</button>
+				<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">CANCEL</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal large" id="popup-phonepad" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="dico" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"></div>
+			<div id="descriptionText" class="modal-body"></div>
+			<div class="phonepadOutput">
+				<input type="hidden" name="phonepadOut" class="phonepadTextOut" />
+				<span>(</span><input type="text" id="phone1" class="phonepadPhone1" maxlength="3" readonly="readonly" /><span>)</span>
+				<input type="text" id="phone2" class="phonepadPhone2" maxlength="3" readonly="readonly" /><span>-</span>
+				<input type="text" id="phone3" class="phonepadPhone3" maxlength="4" readonly="readonly" />
+			</div>
+			<ul class="phonepadInput" id="phonepadInput">
+				<li class="symbol">
+					<span>1</span>
+				</li>
+				<li class="symbol">
+					<span>2</span>
+				</li>
+				<li class="symbol">
+					<span>3</span>
+				</li>
+				<li class="symbol firstitem">
+					<span>4</span>
+				</li>
+				<li class="symbol">
+					<span>5</span>
+				</li>
+				<li class="symbol">
+					<span>6</span>
+				</li>
+				<li class="symbol firstitem">
+					<span>7</span>
+				</li>
+				<li class="symbol">
+					<span>8</span>
+				</li>
+				<li class="symbol">
+					<span>9</span>
+				</li>
+				<li class="symbol firstitem phonehidden">&nbsp;</li>
+				<li class="symbol">
+					<span>0</span>
+				</li>
+				<li class="symbol delete">
+					<em class="fas fa-arrow-left"></em>
+				</li>
+			</ul>
+			<div class="modal-footer">
+				<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">CANCEL</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal large" id="popup-upcpad" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="dico" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"></div>
+			<div class="numpadOutput">
+				<input type="hidden" id="maxLength" value="15" />
+				<input type="text" maxlength="15" data-inputmask="'mask': '9:99999:99999:9', 'placeholder' : '_'" id="upcPin" class="numpadTextOut" readonly="readonly" />
+			</div>
+			<ul class="numpadInput" id="numpadInput">
+				<li class="symbol">
+					<span>1</span>
+				</li>
+				<li class="symbol">
+					<span>2</span>
+				</li>
+				<li class="symbol">
+					<span>3</span>
+				</li>
+				<li class="symbol firstitem">
+					<span>4</span>
+				</li>
+				<li class="symbol">
+					<span>5</span>
+				</li>
+				<li class="symbol">
+					<span>6</span>
+				</li>
+				<li class="symbol firstitem">
+					<span>7</span>
+				</li>
+				<li class="symbol">
+					<span>8</span>
+				</li>
+				<li class="symbol">
+					<span>9</span>
+				</li>
+				<li class="symbol firstitem visibilityHidden">First</li>
+				<li class="symbol">
+					<span>0</span>
+				</li>
+				<li class="symbol delete">
+					<span class="fas fa-arrow-left"></span>
+				</li>
+			</ul>
+			<div class="modal-footer">
+				<button id="ok" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">SAVE</button>
+				<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">CANCEL</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-orderOptions" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="onlineOrder" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"> </div>
+			<div class="modal-footer">
+				<button id="newOrder" type="button" class="btn btn-lg btn-block btn-default popup-button" onclick="" data-dismiss="modal">Start
+					a New Order</button>
+				<button id="previousOrder" type="button" class="btn btn-lg btn-block  btn-default popup-button" onclick="" data-dismiss="modal">Lookup
+					a Previous Orders</button>
+				<button id="lookupPin" type="button" class="btn btn-lg btn-block btn-default popup-button" onclick="" data-dismiss="modal">I
+					have an Order Pin</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- Previous Orders Takeover -->
+<div class="modal" id="popup-previousOrders" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="previousItems"
+aria-hidden="true">
+<div class="modal-dialog" role="document">
+	<div class="takeover-container">
+	  <div class="takeover-header">
+			<div id="cancel" class="takeover-close" data-dismiss="modal">Cancel</div>
+		<div id="messageText" class="takeover-title"></div>
+		<div class="takeover-description"></div>
+	  </div>
+	  <div class="takeover-content">
+		<div id="previousItemsPopOut"></div>
+	  </div>
+<!--
+	  <div class="takeover-footer">
+	  </div>
+-->
+	</div>
+</div>
+</div><!-- /Previous Orders Takeover -->
+<div class="modal" id="popup-tip-amount" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="tipAmount" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body">Would you like to add a tip?</div>
+			<div class="tip-wrapper">
+				<button id="btn10" type="button" class="btn btn-lg btn-default popup-button tipbutton" onclick="" data-dismiss="modal">10%</button>
+				<button id="btn15" type="button" class="btn btn-lg btn-default popup-button tipbutton" onclick="" data-dismiss="modal">15%</button>
+				<button id="btn20" type="button" class="btn btn-lg btn-default popup-button tipbutton" onclick="" data-dismiss="modal">20%</button>
+				<button id="btnOther" type="button" class="btn btn-lg btn-default popup-button tipbutton" onclick="" data-dismiss="modal">Other</button>
+			</div>
+			<div class="modal-footer">
+				<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">Cancel</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal large" id="popup-tip-other" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="tipOther" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"></div>
+			<div class="numpadOutput">
+				<div class="nex-button">$</div>
+				<input type="text" id="numpadTextOut" class="numpadTextOut" readonly="readonly" />
+			</div>
+			<ul class="numpadInput" id="numpadInput">
+				<li class="symbol">
+					<span>1</span>
+				</li>
+				<li class="symbol">
+					<span>2</span>
+				</li>
+				<li class="symbol">
+					<span>3</span>
+				</li>
+				<li class="symbol firstitem">
+					<span>4</span>
+				</li>
+				<li class="symbol">
+					<span>5</span>
+				</li>
+				<li class="symbol">
+					<span>6</span>
+				</li>
+				<li class="symbol firstitem">
+					<span>7</span>
+				</li>
+				<li class="symbol">
+					<span>8</span>
+				</li>
+				<li class="symbol">
+					<span>9</span>
+				</li>
+				<li class="symbol firstitem visibilityHidden">
+					<span>.</span>
+				</li>
+				<li class="symbol">
+					<span>0</span>
+				</li>
+				<li class="symbol delete">
+					<em class="fas fa-arrow-left">Del</em>
+				</li>
+			</ul>
+			<div class="modal-footer">
+				<button id="ok" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">SAVE</button>
+				<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">CANCEL</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-nexsignup" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="onlineOrder" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"></div>
+			<div class="modal-footer">
+				<button id="nexsignup-yes" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">yes</button>
+				<button id="nexsignup-signup" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">signup</button>
+				<button id="nexsignup-skip" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">Skip</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-offers" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="onlineOrder" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"></div>
+			<div class="offers">
+				<div id="offer1" class="offer">
+					<input type="checkbox" class="check" checked />
+					<label class="offer-item" onclick="rewardClick(this)">
+						<div id="offerText"></div>
+						<div id="offerAmount"></div>
+						<div id="offerBalance"></div>
+						<div id="offerExp"></div>
+					</label>
+				</div>
+				<div id="noOffer" class="hidden">No Offers Found</div>
+			</div>
+			<div class="modal-footer">
+				<button id="ok" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">OK</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-lookuprewards" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="yesNo" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="messageText" class="modal-body"></div>
+			<div id="descriptionText" class="modal-body"></div>
+			<div id="modal-image" class="modal-gif"></div>
+			<div class="modal-footer">
+				<button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">CANCEL</button>
+			</div>
+			<div class="loader"></div>
+		</div>
+	</div>
+</div>
+<div class="modal" id="popup-charity-yes-no" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="charityYesNo" aria-hidden="true">
+   <div class="modal-dialog">
+       <div class="modal-content">
+           <div id="messageText" class="modal-body">
+					 </div>
+					 <div id="descriptionText">
+						 <div>Current total: <span id="roundUpNoAmountText"></span></div>
+						 <div>Round up to <span id="roundUpYesAmountText"></span>?</div>
+					 </div>
+           <div class="modal-footer">
+							<button id="yes" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">yes</button>
+							<button id="no" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">no</button>
+           </div>
+       </div>
+   </div>
+</div>
+<!-- i-button takeover -->
+<div class="modal" id="popup-ibutton" tabindex="-1" role="dialog" aria-labelledby="messageLabel" aria-hidden="true">
+	<div class="modal-dialog">
+    <div class="takeover-container">
+    <div class="takeover-header">
+			<div id="closeBtn" class="takeover-close"></div>
+      <div id="headerText" class="takeover-title">Menu Item Name</div>
+      <div id="descriptionText" class="takeover-description"></div>
+    </div>
+		<div class="takeover-content">
+		<div id="dietaryContainer" class="DietaryContainer">		
+			<div id="allergyAndOverlayTitle" class="takeover-subtitle">Allergy & Dietary Info</div>
+			<div id="allergenMatchedInfo" class="allergenMatchedInfo">
+				<div id="allergenMatchedTitle" class="takeover-description">Your allergies.</div> <!-- "Your allergies" --alway shows -->
+				<div id="allergenMatchedContainer">
+					<div id="allergenContainer1" class="AllergenContainer">
+						<!-- rendered stuff below -->
+						<!-- <div id="allergyimage1" class="AllergyImage hasAllergy" style="background-image: url('../../../Server/Themes/CLASSIC/media/html/images/allergies/CowsMilk.svg');"></div> -->
+						<!-- <div id="allergytext1" class="AllergyText">Cows Milk</div> -->
+					</div> 					
+				</div>
+			</div>
+			<div id="allergenUnMatchedInfo" class="allergenUnMatchedInfo">
+				<div id="allergenUnMatchedTitle" class="takeover-description">also contains.</div> <!-- "Also Contains" || hidden title div if allergenMatchedInfo is hidden  -->
+				<div id="allergenUnMatchedContainer">
+					<div id="allergenContainer2" class="AllergenContainer">
+						<!-- rendered stuff below -->
+						<!-- <div id="allergyimage2" class="AllergyImage" style="background-image: url('../../../Server/Themes/CLASSIC/media/html/images/allergies/CowsMilk.svg');"></div> -->
+						<!-- <div id="allergytext2" class="AllergyText">Cows Milk</div> -->
+					</div> 					
+				</div>
+			</div>
+			<!--preexisting stuff -->
+			<div id="overlayInfo"  class="overlayInfo">
+				<div id="overlayTitle" class="takeover-description">Dietary (Overlays)</div>  <!-- if exists div allergyAndOverlayTitle, system texteditor with default blank, else do nothing  -->
+				<div id="overlayContainer">
+					<!-- rendered stuff below -->
+					<div id="overlayContainer3" class="OverlayContainer">
+						<div id="overlayimage3" class="OverlayImage"/>
+						<div id="overlaytext3" class="OverlayText"/>
+					</div>
+				</div>
+			</div>
+		</div>
+			<!-- Dynamically hidden/shown if nutrition item(s) exist or not -->
+			<div id="nutritionInfo" class="NutritionsInfoContainer">
+				<div id="nutritontitle" class="takeover-subtitle">Nutrition Facts</div>
+				<div class="nutritionContent">
+					<div id="servingContainer" class="nutritionBox">
+						<div id="serving" class="NutritionsText"></div>
+						<div class="dot-leader"></div>
+						<div id="servingLabel" class="NutritionsLabel"></div>
+					</div>
+					<div id="caloriesContainer" class="nutritionBox">
+						<div class="nutritionSubBox">
+							<div id="calories" class="NutritionsText"></div>
+							<div id="caloriesUOM" class="NutritionsUOM"></div>
+						</div>
+						<div class="dot-leader"></div>
+						<div id="caloriesLabel" class="NutritionsLabel"></div>
+					</div>
+					<div id="totalFatContainer" class="nutritionBox">
+						<div class="nutritionSubBox">
+							<div id="totalFat" class="NutritionsText"></div>
+							<div id="totalFatUOM" class="NutritionsUOM"></div>
+						</div>
+						<div class="dot-leader"></div>
+						<div id="totalFatLabel" class="NutritionsLabel"></div>
+					</div>
+					<div id="satFatContainer" class="nutritionBox nutritionIndent">
+						<div class="nutritionSubBox">
+							<div id="satFat" class="NutritionsText"></div>
+							<div id="satFatUOM" class="NutritionsUOM"></div>
+						</div>
+						<div class="dot-leader"></div>
+						<div id="satFatLabel" class="NutritionsLabel"></div>
+					</div>
+					<div id="transFatContainer" class="nutritionBox nutritionIndent">
+						<div class="nutritionSubBox">
+							<div id="transFat" class="NutritionsText"></div>
+							<div id="transFatUOM" class="NutritionsUOM"></div>
+						</div>
+						<div class="dot-leader"></div>
+						<div id="transFatLabel" class="NutritionsLabel"></div>
+					</div>
+					<div id="cholesterolContainer" class="nutritionBox">
+						<div class="nutritionSubBox">
+							<div id="cholesterol" class="NutritionsText"></div>
+							<div id="cholesterolUOM" class="NutritionsUOM"></div>
+						</div>
+						<div class="dot-leader"></div>
+						<div id="cholesterolLabel" class="NutritionsLabel"></div>
+					</div>
+					<div id="sodiumContainer" class="nutritionBox">
+						<div class="nutritionSubBox">
+							<div id="sodium" class="NutritionsText"></div>
+							<div id="sodiumUOM" class="NutritionsUOM"></div>
+						</div>
+						<div class="dot-leader"></div>
+						<div id="sodiumLabel" class="NutritionsLabel"></div>
+					</div>
+					<div id="totalCarbsContainer" class="nutritionBox">
+						<div class="nutritionSubBox">
+							<div id="totalCarbs" class="NutritionsText"></div>
+							<div id="totalCarbsUOM" class="NutritionsUOM"></div>
+						</div>
+						<div class="dot-leader"></div>
+						<div id="totalCarbsLabel" class="NutritionsLabel"></div>
+					</div>
+					<div id="fiberContainer" class="nutritionBox nutritionIndent">
+						<div class="nutritionSubBox">
+							<div id="fiber" class="NutritionsText"></div>
+							<div id="fiberUOM" class="NutritionsUOM"></div>
+						</div>
+						<div class="dot-leader"></div>
+						<div id="fiberLabel" class="NutritionsLabel"></div>
+					</div>
+					<div id="sugarsContainer" class="nutritionBox nutritionIndent">
+						<div class="nutritionSubBox">
+							<div id="sugars" class="NutritionsText"></div>
+							<div id="sugarsUOM" class="NutritionsUOM"></div>
+						</div>
+						<div class="dot-leader"></div>
+						<div id="sugarsLabel" class="NutritionsLabel"></div>
+					</div>
+					<div id="proteinContainer" class="nutritionBox">
+						<div class="nutritionSubBox">
+							<div id="protein" class="NutritionsText"></div>
+							<div id="proteinUOM" class="NutritionsUOM"></div>
+						</div>
+						<div class="dot-leader"></div>
+						<div id="proteinLabel" class="NutritionsLabel"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Dynamically hidden/shown price is zero or not -->
+		<div class="takeover-footer">
+			<div id="amountText" class="takeover-price"></div>
+			<div id="orderBtn" class="btn btn-takeover">Add to Bag</div>
+		</div>
+	</div>
+  </div>
+</div><!-- /i-button takeover -->
+<div id="pulldownReceipt">
+	<div id="receiptItemTemplate" class="receipt-item-template">
+		<div class="receipt-item">
+			<span id="receiptItemText" class="receipt-item-text"></span>
+			<span class="dot-leader"></span>
+      <span id="receiptItemAmount" class="receipt-item-amount"></span>
+		</div>
+		<span id="receiptMod" class="receipt-mod">
+			<span id="receiptModText" class="receipt-mod-text"></span>
+			<span class="dot-leader"></span>
+      <span id="receiptModAmount" class="receipt-mod-amount"></span>
+		</span>
+	</div>
+</div>
+<!-- Available Tenders -->
+<div class="modal" id="popup-available-tenders" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="onlineOrder" aria-hidden="true">
+    <div class="modal-dialog">
+	<div id="loyalty_container" class="takeover-container loyaltyContainer">
+		<div class="takeover-header tenderTextContainer">
+			<button id="cancel" type="button" class="takeover-close" onclick="" data-dismiss="modal"></button>
+			<div id="messageText" class="takeover-title"></div>
+			<div id="descriptionText" class="takeover-description"></div>
+		</div>
+		<div class="takeover-content">
+          <!-- tender1 will be cloned below and tenderText and tenderAmount will have the values loaded into them -->
+            <div class="tenderContainer">
+              <div id="tender1" class="tender box">
+                <label class="tender-item">
+                  <div id="tenderText"></div>
+                  <div id="tenderDiscount"></div>
+                  <div id="tenderAmount"></div>
+                  <div id="check_select" />
+                </label>
+		<span class="check-circle">
+			<input type="checkbox" class="check">
+		</span> 
+             </div>
+              <div id="noTender" class="hidden">No Tenders Found</div>
+            </div>
+          </div>
+          <div class="takeover-footer">
+			<div id="amountText"></div>
+            <div id="loyalty_buttons">
+            	<button id="okTender" type="button" class="btn btn-takeover" onclick="" data-dismiss="modal">Select</button>
+            </div>
+          </div>
+        </div>
+    </div>
+</div>
+<!-- Menu Discount Verifcation -->
+<div class="modal" id="popup-menudiscount-verification" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="menuDiscountVerification" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div id="messageText" class="modal-body"> </div>
+      <div class="modal-footer">
+        <button id="yesAgree" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">Yes, I agree</button>
+        <button id="noAgree" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">I don't agree</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Kiosk Funding Portal ... Declining Balance -->
+<div class="modal" id="popup-fund-amount" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="fundAmount" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id="messageText" class="modal-body">What amount would you like to add to your account?</div>
+			     <div id="descriptionText" class="modal-body"></div>
+            <div class="row">
+                <div class="col-md-6">
+                    <button id="btn1" type="button" class="btn btn-lg btn-default popup-button fundbutton" onclick="" data-dismiss="modal">5</button>
+                </div>
+                <div class="col-md-6">
+                    <button id="btn2" type="button" class="btn btn-lg btn-default popup-button fundbutton" onclick="" data-dismiss="modal">10</button>
+                </div>
+                <div class="col-md-6">
+                    <button id="btn3" type="button" class="btn btn-lg btn-default popup-button fundbutton" onclick="" data-dismiss="modal">20</button>
+                </div>
+				<div class="col-md-6">
+                    <button id="btn4" type="button" class="btn btn-lg btn-default popup-button fundbutton" onclick="" data-dismiss="modal">30</button>
+                </div>
+                <div class="col-md-6">
+                    <button id="btn5" type="button" class="btn btn-lg btn-default popup-button fundbutton" onclick="" data-dismiss="modal">50</button>
+                </div>
+                <div class="col-md-6">
+                    <button id="btnOtherFund" type="button" class="btn btn-lg btn-default popup-button fundbutton" onclick="" data-dismiss="modal">Other</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal large" id="popup-fund-other" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="fundOther"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id="messageText" class="modal-body"></div>
+            <div>
+                <div id="keyboardContainer">
+                    <div class="numpadContainer noselect">
+                        <div class="numpadOutput"> $
+                            <input type="text" id="numpadTextOut" class="numpadTextOut" readonly="readonly" />
+                        </div>
+                        <div class="numpadWrapper">
+                            <ul class="numpadInput" id="numpadInput">
+                                <li class="symbol">
+                                    <span>1</span>
+                                </li>
+                                <li class="symbol">
+                                    <span>2</span>
+                                </li>
+                                <li class="symbol">
+                                    <span>3</span>
+                                </li>
+                                <li class="symbol firstitem">
+                                    <span>4</span>
+                                </li>
+                                <li class="symbol">
+                                    <span>5</span>
+                                </li>
+                                <li class="symbol">
+                                    <span>6</span>
+                                </li>
+                                <li class="symbol firstitem">
+                                    <span>7</span>
+                                </li>
+                                <li class="symbol">
+                                    <span>8</span>
+                                </li>
+                                <li class="symbol">
+                                    <span>9</span>
+                                </li>
+                                <li class="symbol firstitem visibilityHidden">
+                                    <span>.</span>
+                                </li>
+                                <li class="symbol">
+                                    <span>0</span>
+                                </li>
+                                <li class="symbol delete">
+                                    <i class="fas fa-arrow-left">Del</i>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="ok" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">SAVE</button>
+                    <button id="cancel" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">CANCEL</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- future orders takeover -->
+<div class="modal" id="popup-futureorders" tabindex="-1" role="dialog" aria-labelledby="popup-futureorders" aria-hidden="true">
+<div class="modal-dialog">
+  <div class="takeover-container">
+    <div id="takeover-header" class="takeover-header">
+  		<!-- Title, description, and close button always display-->
+      <div id="closeBtn" class="takeover-close"></div>
+      <div id="headerText" class="takeover-title">Order Ahead</div>
+    </div>
+
+    <div id="takeover-content" class="takeover-content">
+
+	  <div id="selectOrder" class="selectOrder">
+        <div id="selectOrderTitle" class="takeover-subtitle">Select Order Method</div>
+        <div id="selectOrderOpts" class="selectOrderOpts">
+          <div type="button" id="orderTypeBtn" class="orderMethodBtn box"></div> <!-- clone and append -->
+        </div>
+      </div>
+
+		<div id="selectDay" class="selectDay">
+			<div id="selectDayTitle" class="takeover-subtitle">Select Day</div>
+			<div id="selectDayOpts" class="selectDayOpts">
+
+			  <div type="button" id="selectDayBtn" class="selectDayBtn box" > <!-- clone and append -->
+				<span class="FOday">Mon</span>
+				<span class="FOdate">01/01/2021</span>
+			  </div>
+
+			</div>
+      </div>
+		<div id="selectTime" class="selectTime">
+			<div id="selectTimeTitle" class="takeover-subtitle">Select Time</div>
+			<div class="selectTimeContainer">
+
+			  <div id="selectTimeOpts" class="selectTimeOpts">
+				<div type="button" id="selectTimeBtn" class="selectTimeBtn box"></div> <!-- clone and append -->
+			  </div>
+
+			  <div class="selectTimeArrows">
+				<div id="selectTimeArrowUp" type="button" class="upArrow"></div>
+				<div id="selectTimeArrowDown" type="button" class="downArrow"></div>
+			  </div>
+
+			</div>
+      </div>
+    </div>
+
+	<div class="takeover-footer">
+    <div class=""><!--keep empty div here if no content. for spacing--></div>
+		<div id="futureOrdersOkBtn" class="btn btn-takeover">Continue</div>
+	</div>
+  </div>
+</div>
+</div><!-- /future orders takeover -->
+<!-- Scan Items Popup -->
+<div class="modal fade" id="popup-scan-items" data-backdrop="static" tabindex="-1" role="dialog" aria-labelledby="scanItems" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div id="scanItemsHeader" class="MainTitle">Scan Items</div>
+			<div id="scanner-container">
+			</div>
+			<div id="scan-items-message">
+				<span id="scanItemsMessageText" class="scan-items-message-text"></span>
+				<span id="scanItemsMessageError" class="scan-items-message-error"></span>
+			</div>
+			<div class="modal-footer">
+				<button id="done" type="button" class="btn btn-lg btn-default popup-button" onclick="" data-dismiss="modal">Done</button>
+			</div>
+		</div>
+	</div>
+</div><!-- /Scan Items Popup -->
+<!-- Order Details takeover -->
+<div class="modal" id="popup-orderdetails" tabindex="-1" role="dialog" aria-labelledby="popup-orderdetails"
+aria-hidden="true" data-backdrop="true">
+	<div class="modal-dialog">
+    <div class="takeover-container">
+      <div class="takeover-header">
+		<div id="takeover-closeBtn" class="takeover-close" data-dismiss="modal"></div>
+        <div id="takeover-headerText" class="takeover-title">Your Selected Items</div>
+        <div id="takeover-descriptionText" class="takeover-description">Possible content here</div>
+      </div>
+	  <div class="takeover-content">
+		<div id="receipt-item-template" class="receipt-item-template">
+			<div class="receipt-item">
+				<div id="receipt-item-text" class="receipt-item-text">Item title</div>				
+				<div id="receipt-qty-static" class="receipt-qty">Qty <span id="receipt-qty">1</span></div> <!-- note this id is NEW: receipt-qty-static -->
+				
+				<div id="receipt-qty-editable" class="receipt-qty">
+						<div id="receipt-qty-btn-group" class="receipt-qty-btn-group">
+							  <div id="receipt-qty-minusButton" class="receipt-qty-btn receipt-qty-minus-btn qty-button"></div>
+							  <div id="receipt-qty-txtQuantity" class="receipt-qty-btn">3</div>
+							  <div id="receipt-qty-plusButton" class="receipt-qty-btn receipt-qty-plus-btn qty-button"></div>	
+							  <!-- note that receipt-qty-btn will have a related class named .receipt-qty-btn-diabled, to be used
+							  for disabling it when a max quantity has been reached -->
+						</div>							
+				</div>										
+				<div id="receipt-item-amount" class="receipt-item-amount">$ 00.00</div>
+			</div>
+	  		<div id="receipt-mod" class="receipt-mod">
+	  			<div id="receipt-mod-text" class="receipt-mod-text">Modifier</div>
+	  			<div id="receipt-mod-amount" class="receipt-mod-amount">$ 0.00</div>
+	  		</div>
+	  	</div>
+		<!-- Dynamically hidden/shown if nutrition item(s) exist or not -->
+		<div id="nutritionInfo" class="NutritionsInfoContainer">
+		<div id="nutritontitle" class="takeover-subtitle">Nutrition Facts</div>
+		<div class="nutritionContent">
+			<div id="caloriesContainer" class="nutritionBox">
+				<div class="nutritionSubBox">
+					<div id="calories" class="NutritionsText"></div>
+					<div id="caloriesUOM" class="NutritionsUOM"></div>
+				</div>
+				<div class="dot-leader"></div>
+				<div id="caloriesLabel" class="NutritionsLabel"></div>
+			</div>
+
+			<div id="totalFatContainer" class="nutritionBox">
+				<div class="nutritionSubBox">
+					<div id="totalFat" class="NutritionsText"></div>
+					<div id="totalFatUOM" class="NutritionsUOM"></div>
+				</div>
+				<div class="dot-leader"></div>
+				<div id="totalFatLabel" class="NutritionsLabel"></div>
+			</div>
+			<div id="satFatContainer" class="nutritionBox nutritionIndent">
+				<div class="nutritionSubBox">
+					<div id="satFat" class="NutritionsText"></div>
+					<div id="satFatUOM" class="NutritionsUOM"></div>
+				</div>
+				<div class="dot-leader"></div>
+				<div id="satFatLabel" class="NutritionsLabel"></div>
+			</div>
+			<div id="transFatContainer" class="nutritionBox nutritionIndent">
+				<div class="nutritionSubBox">
+					<div id="transFat" class="NutritionsText"></div>
+					<div id="transFatUOM" class="NutritionsUOM"></div>
+				</div>
+				<div class="dot-leader"></div>
+				<div id="transFatLabel" class="NutritionsLabel"></div>
+			</div>
+
+			<div id="cholesterolContainer" class="nutritionBox">
+				<div class="nutritionSubBox">
+					<div id="cholesterol" class="NutritionsText"></div>
+					<div id="cholesterolUOM" class="NutritionsUOM"></div>
+				</div>
+				<div class="dot-leader"></div>
+				<div id="cholesterolLabel" class="NutritionsLabel"></div>
+			</div>
+			<div id="sodiumContainer" class="nutritionBox">
+				<div class="nutritionSubBox">
+					<div id="sodium" class="NutritionsText"></div>
+					<div id="sodiumUOM" class="NutritionsUOM"></div>
+				</div>
+				<div class="dot-leader"></div>
+				<div id="sodiumLabel" class="NutritionsLabel"></div>
+			</div>
+
+			<div id="totalCarbsContainer" class="nutritionBox">
+				<div class="nutritionSubBox">
+					<div id="totalCarbs" class="NutritionsText"></div>
+					<div id="totalCarbsUOM" class="NutritionsUOM"></div>
+				</div>
+				<div class="dot-leader"></div>
+				<div id="totalCarbsLabel" class="NutritionsLabel"></div>
+			</div>
+			<div id="fiberContainer" class="nutritionBox nutritionIndent">
+				<div class="nutritionSubBox">
+					<div id="fiber" class="NutritionsText"></div>
+					<div id="fiberUOM" class="NutritionsUOM"></div>
+				</div>
+				<div class="dot-leader"></div>
+				<div id="fiberLabel" class="NutritionsLabel"></div>
+			</div>
+			<div id="sugarsContainer" class="nutritionBox nutritionIndent">
+				<div class="nutritionSubBox">
+					<div id="sugars" class="NutritionsText"></div>
+					<div id="sugarsUOM" class="NutritionsUOM"></div>
+				</div>
+				<div class="dot-leader"></div>
+				<div id="sugarsLabel" class="NutritionsLabel"></div>
+			</div>
+
+			<div id="proteinContainer" class="nutritionBox">
+				<div class="nutritionSubBox">
+					<div id="protein" class="NutritionsText"></div>
+					<div id="proteinUOM" class="NutritionsUOM"></div>
+				</div>
+				<div class="dot-leader"></div>
+				<div id="proteinLabel" class="NutritionsLabel"></div>
+			</div>
+		</div>
+	</div>
+	</div>
+	<div class="takeover-footer">
+		<!-- total price of all items -->
+		<div id="takeover-price" class="takeover-price">$ 00.00</div>
+		<div id="takeover-orderBtn" class="btn btn-takeover">Checkout</div>
+	  </div>
+  </div>
+</div>
+</div><!-- /Order Details takeover -->
+<!-- ordertime alternate prompt  -->
+<div class="modal fade" id="popup-ordertime-alternate" data-backdrop="static" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div id="messageText" class="modal-body"></div>
+            <div id="descriptionText" class="takeover-description"></div>
+            <div class="modal-footer">
+                <button id="ordertime-alternate-new" type="button" class="btn btn-lg popup-button btn-action" onclick="" data-dismiss="modal"></button>          
+                <button id="ordertime-alternate-cancel" type="button" class="btn btn-lg popup-button" onclick="" data-dismiss="modal"></button>
+            </div>            
+        </div>
+    </div>
+</div>
+<!-- ordertime alternate takeover -->
+<div class="modal" id="popup-ordertime-alternate-select" tabindex="-1" role="dialog" aria-labelledby="popup-ordertime-alternate-select" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="takeover-container">
+        <div id="takeover-header" class="takeover-header">
+          <div id="closeBtn" class="takeover-close"></div>
+          <div id="ordertime-alternate-select-header" class="takeover-title">Please select a time.</div>
+        </div>
+    
+        <div id="takeover-content" class="takeover-content">
+          <div class="selectAlt">
+            <div id="ordertime-alternate-select-ordertype-header" class="takeover-subtitle">Order Type</div>
+            <div type="button" id="ordertime-alternate-select-ordertype" class="btn-takeover">Indoor Pick Up</div>
+          </div>
+    
+        <div class="selectAlt">
+            <div id="ordertime-alternate-select-date-header" class="takeover-subtitle">Date</div>
+            <div type="button" id="ordertime-alternate-select-date" class="btn-takeover">Today</div> 
+        </div>
+        
+          <div class="selectAlt">
+            <div id="ordertime-alternate-select-time-header" class="takeover-subtitle">Select Time</div>
+            <div id="selectAltTimeOpts" class="selectAltTimeOpts">    
+                <div type="button" id="selectAltTimeBtn0" class="selectAltTimeBtn box">12:59 PM</div>
+                <!-- clone and append -->
+            </div>
+            </div>
+        </div>
+		<div class="takeover-footer">
+			<div><!--keep empty div here if no content. for spacing--></div>
+			<div id="ordertime-alternate-select-continue" class="btn btn-takeover">Continue</div>
+		</div>
+	</div>
+  </div>
+</div>

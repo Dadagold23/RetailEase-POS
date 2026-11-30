@@ -1,0 +1,17 @@
+﻿@using NEXTEP.Gateway.Areas.DashBoard.Models
+@model OvertimeViewModel
+
+<div class="media">
+    <div class="media-body">
+        <div class="col-xs-12 text-center">
+            <div class="beastieSubHeading"># of overtime hours worked</div>
+            <div class="beastieHeading">
+                @Html.DisplayFor(m => m.CurrentOvertimeHours)
+            </div>
+            <div class="beastieSubHeading">
+                Compared to @Html.DisplayFor(m => m.PreviousOvertimeHours) hours @Model.GetPeriodText()
+            </div>
+        </div>
+    </div>
+</div>
+

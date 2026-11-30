@@ -1,0 +1,63 @@
+﻿@using NEXTEP.Gateway.Areas.DashBoard.Models
+@model TopSellersViewModels
+
+<div class="media" id="TopSellersContainer">
+
+    @if (Model.HasCurrentRows)
+    {
+        <div class="media-body">
+            <div class="col-md-6 text-left">
+                <div class="beastieSubHeading beastieSubHeadingBold">Item</div>
+            </div>
+            <div class="col-md-3 text-right">
+                <div class="beastieSubHeading beastieSubHeadingBold">Quantity</div>
+            </div>
+            <div class="col-md-3 text-right">
+                <div class="beastieSubHeading beastieSubHeadingBold">Revenue</div>
+            </div>
+
+            @foreach (TopSellersViewModel TopSeller in Model.TopSellers.Where(m => m.IsCurrentDay==true))
+            {
+                <div class="col-md-6 text-left overflowText">
+                    @Html.DisplayFor(m => TopSeller.ItemText) 
+                </div>
+                <div class="col-md-3 text-right">
+                    @Html.DisplayFor(m => TopSeller.ItemQuantity)
+                </div>
+                <div class="col-md-3 text-right">
+                    @Html.DisplayFor(m => TopSeller.ItemRevenue)
+                </div>
+            }
+
+            <div class="col-md-12 text-left">
+                <div class="beastieSubHeading beastieSubHeadingBold">Last Week:</div>
+            </div>
+
+            @foreach (TopSellersViewModel TopSeller in Model.TopSellers.Where(m => m.IsCurrentDay == false))
+            {
+                <div class="col-md-6 text-left overflowText">
+                    @Html.DisplayFor(m => TopSeller.ItemText)
+                </div>
+                <div class="col-md-3 text-right">
+                    @Html.DisplayFor(m => TopSeller.ItemQuantity)
+                </div>
+                <div class="col-md-3 text-right">
+                    @Html.DisplayFor(m => TopSeller.ItemRevenue)
+                </div>
+            }
+
+        </div>
+
+    }
+    else
+    {
+        <div class="beastieHeading text-center">
+            No Sales
+        </div>
+    }
+
+    <div class="LPDiv">
+        <strong>Information For: </strong>Today, @DateTime.Now.ToShortDateString() @DateTime.Now.ToShortTimeString()
+    </div>
+
+</div>

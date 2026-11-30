@@ -1,0 +1,70 @@
+﻿<PAYMENTBUTTONS>
+  <!-- These buttons have a flagattribute set to blank... This is because they don't have a flag in the payment profile that controls whether
+  they are enabled or not... So always show them. -->
+  <BUTTON id="SpecialInstructions" defaultcolor="0000FF" textattribute="spealinstructionstext" defaulttext="Special Instructions" flagattribute=""></BUTTON>
+  <BUTTON id="FutureTime" defaultcolor="0000FF" textattribute="futuretimetext" defaulttext="Future Time"  flagattribute=""></BUTTON>
+  <BUTTON id="TaxExempt" defaultcolor="0000FF" textattribute="taxexempttext" defaulttext="Tax Exempt"  flagattribute="discountflag"></BUTTON>
+  <!--<BUTTON id="Gratuity" defaultcolor="0000FF" textattribute="" defaulttext="Gratuity"  flagattribute=""></BUTTON>--><!-- Gratuity is going away. -->
+  <BUTTON id="DeliveryFee" defaultcolor="0000FF" textattribute="deliveryfeetext"  defaulttext="Delivery Fee"  flagattribute=""></BUTTON>
+  <BUTTON id="VoidOrder" defaultcolor="0000FF" textattribute="voidordertext" defaulttext="Void"  flagattribute=""></BUTTON>
+  <BUTTON id="RefundOrder" defaultcolor="0000FF" textattribute="refundordertext" defaulttext="Refund"  flagattribute=""></BUTTON>
+  <BUTTON id="Blank" defaultcolor="0000FF" textattribute="" defaulttext="Blank"  flagattribute=""></BUTTON>
+  <BUTTON id="SelectLane" defaultcolor="0000FF" textattribute="selectlanetext" defaulttext="Select Lane"  flagattribute=""></BUTTON>
+  <BUTTON id="ReopenOrder" defaultcolor="0000FF" textattribute="reopenordertext" defaulttext="Reopen"  flagattribute=""></BUTTON>
+  <BUTTON id="CaFirstNation" defaultcolor="0000FF" textattribute="cafirstnation" defaulttext="CA-First Nation"  flagattribute=""></BUTTON>
+   
+  <!-- These tenders should all have a flag attribute in the PAYMENTPROFILE XML -->
+  <BUTTON id="TenderDiscount" paymenttype="TenderDiscount" defaultcolor="0000FF" textattribute="discounttext" defaulttext="Discount"  flagattribute="discountflag"></BUTTON>
+  <BUTTON id="TenderDiscount1" paymenttype="TenderDiscount" defaultcolor="00FF00" textattribute="discounttext" defaulttext="Discount1"  flagattribute="discountflag"></BUTTON>
+  <BUTTON id="TenderDiscount2" paymenttype="TenderDiscount" defaultcolor="00FFFF" textattribute="discounttext" defaulttext="Discount2"  flagattribute="discountflag"></BUTTON>
+  <BUTTON id="TenderDiscount3" paymenttype="TenderDiscount" defaultcolor="FF0000" textattribute="discounttext" defaulttext="Discount3"  flagattribute="discountflag"></BUTTON>
+  <BUTTON id="TenderDiscount4" paymenttype="TenderDiscount" defaultcolor="FF00FF" textattribute="discounttext" defaulttext="Discount4"  flagattribute="discountflag"></BUTTON>
+  <BUTTON id="TenderDiscount5" paymenttype="TenderDiscount" defaultcolor="FFFF00" textattribute="discounttext" defaulttext="Discount5"  flagattribute="discountflag"></BUTTON>
+
+  <BUTTON id="TenderCounter" defaultcolor="0000FF" textattribute="countertext" defaulttext="Counter"  flagattribute="counterflag"></BUTTON> 
+  <BUTTON id="TenderCredit" defaultcolor="0000FF" textattribute="credittext" defaulttext="Credit"  flagattribute="creditflag"></BUTTON>
+  <BUTTON id="TenderCreditManual" defaultcolor="0000FF" textattribute="manualcredittext" defaulttext="Credit (Manual)"  flagattribute="creditflag"></BUTTON>
+  <BUTTON id="TenderCash" defaultcolor="0000FF" textattribute="cashtext" defaulttext="Cash"  flagattribute="cashflag"></BUTTON>
+  <BUTTON id="TenderLoyalty" defaultcolor="0000FF" textattribute="loyaltytext" defaulttext="Loyalty"  flagattribute="loyaltyflag"></BUTTON>
+  <BUTTON id="TenderLoyalty2" defaultcolor="0000FF" textattribute="loyalty2text" defaulttext="Loyalty (2)"  flagattribute="loyalty2flag"></BUTTON>
+  <BUTTON id="TenderLoyaltyManual" defaultcolor="0000FF" textattribute="loyaltymanualtext" defaulttext="Loyalty Manual" flagattribute="loyaltyflag"></BUTTON>
+  <BUTTON id="TenderLoyalty2Manual" defaultcolor="0000FF" textattribute="loyaltymanual2text" defaulttext="Loyalty Manual (2)" flagattribute="loyalty2flag"></BUTTON>
+  <BUTTON id="TenderEmployee" defaultcolor="0000FF" textattribute="employeetext" defaulttext="Employee"  flagattribute="employeeflag"></BUTTON>
+  <BUTTON id="TenderComp" defaultcolor="0000FF" textattribute="comptext" defaulttext="Comp" flagattribute="compflag"></BUTTON>
+  <BUTTON id="TenderDriver" defaultcolor="0000FF" textattribute="drivertext" defaulttext="Driver"  flagattribute="driverflag"></BUTTON>
+  <BUTTON id="TenderCoupon" defaultcolor="0000FF" textattribute="coupontext" defaulttext="Coupon"  flagattribute="couponflag"></BUTTON>  
+
+	<!-- These tenders are generic... They have a different tag that controls whether or not they show in the PAYMENTPROFILE XML-->
+  <BUTTON id="TenderGeneric1" defaultcolor="0000FF" defaulttext="External (01)"  paymenttype="generictender1"></BUTTON>
+  <BUTTON id="TenderGeneric2" defaultcolor="0000FF" defaulttext="External (02)"  paymenttype="generictender2"></BUTTON>
+  <BUTTON id="TenderGeneric3" defaultcolor="0000FF" defaulttext="External (03)"  paymenttype="generictender3"></BUTTON>
+  <BUTTON id="TenderGeneric4" defaultcolor="0000FF" defaulttext="External (04)"  paymenttype="generictender4"></BUTTON>
+  <BUTTON id="TenderGeneric5" defaultcolor="0000FF" defaulttext="External (05)"  paymenttype="generictender5"></BUTTON>
+  <BUTTON id="TenderGeneric6" defaultcolor="0000FF" defaulttext="External (06)"  paymenttype="generictender6"></BUTTON>
+  <BUTTON id="TenderGeneric7" defaultcolor="0000FF" defaulttext="External (07)"  paymenttype="generictender7"></BUTTON>
+  <BUTTON id="TenderGeneric8" defaultcolor="0000FF" defaulttext="External (08)"  paymenttype="generictender8"></BUTTON>
+  <BUTTON id="TenderGeneric9" defaultcolor="0000FF" defaulttext="External (09)"  paymenttype="generictender9"></BUTTON>
+  <BUTTON id="TenderGeneric10" defaultcolor="0000FF" defaulttext="External (10)"  paymenttype="generictender10"></BUTTON>
+  <BUTTON id="TenderGeneric11" defaultcolor="0000FF" defaulttext="External (11)"  paymenttype="generictender11"></BUTTON>
+  <BUTTON id="TenderGeneric12" defaultcolor="0000FF" defaulttext="External (12)"  paymenttype="generictender12"></BUTTON>
+  <BUTTON id="TenderGeneric13" defaultcolor="0000FF" defaulttext="External (13)"  paymenttype="generictender13"></BUTTON>
+  <BUTTON id="TenderGeneric14" defaultcolor="0000FF" defaulttext="External (14)"  paymenttype="generictender14"></BUTTON>
+  <BUTTON id="TenderGeneric15" defaultcolor="0000FF" defaulttext="External (15)"  paymenttype="generictender15"></BUTTON>
+  <BUTTON id="TenderGeneric16" defaultcolor="0000FF" defaulttext="External (16)"  paymenttype="generictender16"></BUTTON>
+  <BUTTON id="TenderGeneric17" defaultcolor="0000FF" defaulttext="External (17)"  paymenttype="generictender17"></BUTTON>
+  <BUTTON id="TenderGeneric18" defaultcolor="0000FF" defaulttext="External (18)"  paymenttype="generictender18"></BUTTON>
+  <BUTTON id="TenderGeneric19" defaultcolor="0000FF" defaulttext="External (19)"  paymenttype="generictender19"></BUTTON>
+  <BUTTON id="TenderGeneric20" defaultcolor="0000FF" defaulttext="External (20)"  paymenttype="generictender20"></BUTTON>
+  <BUTTON id="TenderGeneric21" defaultcolor="0000FF" defaulttext="External (21)"  paymenttype="generictender21"></BUTTON>
+  <BUTTON id="TenderGeneric22" defaultcolor="0000FF" defaulttext="External (22)"  paymenttype="generictender22"></BUTTON>
+  <BUTTON id="TenderGeneric23" defaultcolor="0000FF" defaulttext="External (23)"  paymenttype="generictender23"></BUTTON>
+  <BUTTON id="TenderGeneric24" defaultcolor="0000FF" defaulttext="External (24)"  paymenttype="generictender24"></BUTTON>
+  <BUTTON id="TenderGeneric25" defaultcolor="0000FF" defaulttext="External (25)"  paymenttype="generictender25"></BUTTON>
+  <BUTTON id="TenderGeneric26" defaultcolor="0000FF" defaulttext="External (26)"  paymenttype="generictender26"></BUTTON>
+  <BUTTON id="TenderGeneric27" defaultcolor="0000FF" defaulttext="External (27)"  paymenttype="generictender27"></BUTTON>
+  <BUTTON id="TenderGeneric28" defaultcolor="0000FF" defaulttext="External (28)"  paymenttype="generictender28"></BUTTON>
+  <BUTTON id="TenderGeneric29" defaultcolor="0000FF" defaulttext="External (29)"  paymenttype="generictender29"></BUTTON>
+  <BUTTON id="TenderGeneric30" defaultcolor="0000FF" defaulttext="External (30)"  paymenttype="generictender30"></BUTTON>
+
+</PAYMENTBUTTONS>
+

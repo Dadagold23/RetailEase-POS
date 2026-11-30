@@ -1,0 +1,208 @@
+﻿/*images that can be custom */
+.masterMenuSelectedStyle
+{
+    background-image: url("Images/menuarrow.png");
+}
+
+.masterMenuHoverStyle
+{
+    background-image: url("Images/menuarrow.png");
+}
+
+#header
+{
+   background-image: url("Images/header.jpg");
+}
+
+#headerContent
+{
+    background-image: url("Images/logo.png");
+    background-position: 0px 0px;
+}
+
+
+/*colors on the master page */
+body
+{
+    background-color:#f4f4f2;
+    color:#000000;
+}
+
+/*hte color for the header container div */
+#header, .nexHeader, #footer, .barColor
+{
+    /* use repeating image, color for now*/
+     background-color: #000000;
+}
+
+
+.nexHeader a, .nexHeader td, .nexHeader span, #footer a, #footer td, #footer span
+{
+    color:#FFFFFF; 
+}
+
+.headerTextColor
+{
+    color:#000000; 
+}
+
+.barColor
+{
+    color:#FFFFFF; 
+}
+
+.copyrightText, #header, #footer, .pathNodes, .linkButton, .menuPageText
+{
+   color:#000000; 
+}
+
+ .editorTitleText
+ {
+     color:#FFFFFF; 
+ }
+
+/*menu text colors */
+.masterMenu, .masterMenuStyle, .masterMenuItemStyle
+{
+     color:#000000;
+}
+
+.masterMenuSelectedStyle, .masterMenuHoverStyle, .masterMenu a:hover, .masterMenuStyle a:hover, .masterMenuItemStyle a:hover, .masterMenuSelectedStyle a:hover, .masterMenuHoverStyle a:hover
+{
+     color:#000000;
+}
+
+
+/* common colors start*/
+.normalButton
+{
+    color:#FFFFFF;
+    background-color:RGB(128, 26, 1);
+    border:2px solid #FFFFFF;
+}
+
+.pageToolbar, .divMenuContainer, .dashBoardSection, .editorContainer, .borderArea, #menuColumn, #mainContentMenu, .editGridTable
+{
+    background-color: #ebebeb;
+}
+
+/* the loading window */
+#loader
+{
+    background-color: #f4f4f2;
+    color:#1b2e4e;
+}
+
+.gridHeader, .editorTitle, .titleBar , .autoListSelected, .reportMenuHeader
+{
+    background-color:#000000;
+    color:#FFFFFF;
+}
+
+
+/*colors on the grids*/
+.gridStyle
+{
+    color:#FFFFFF;
+}
+
+.gridHeader a:link, .gridHeader a:visited, .gridHeader a:active
+{
+    background-color:#000000;
+    color:#FFFFFF;
+}
+
+.gridRowStyleAlt
+{
+    background-color:#f4f4f2;
+    color:#284775;
+}
+
+.gridRowStyle
+{
+    background-color:#ebebeb;
+    color:#284775;
+}
+
+.errorText
+{
+    color:Red;    
+}
+
+.gridWarningRow
+{
+    background-color: Yellow !important;
+    color:#284775;
+}
+
+.RadGrid_NEXTEP .rgHeaderDiv
+{
+	background:#FF0000 0 -8050px repeat-x url('Grid/sprite.png');
+}
+
+.RadGrid_NEXTEP .rgHeader,
+.RadGrid_NEXTEP th.rgResizeCol
+{
+	background:#FF0000 0 -2300px repeat-x url('Grid/sprite.png');
+}
+
+.RadGrid_NEXTEP td.rgPagerCell
+{
+	BACKGROUND-COLOR: #000000;
+}
+
+.RadGrid_NEXTEP .rgPager .rgPagerButton
+{
+	border-color: #000000;
+}
+
+DIV.RadGrid_NEXTEP .rgCommandRow {
+	BACKGROUND-COLOR: #000000;
+}
+
+DIV.RadGrid_NEXTEP TH.rgResizeCol {
+	BACKGROUND-COLOR: #000000;
+}
+
+DIV.RadGrid_NEXTEP .rgHeader {
+    background-color:#000000;
+}
+
+DIV.RadGrid_NEXTEP .rgFooter {
+	BACKGROUND-COLOR: #000000;
+}
+
+.RadUpload .ruBrowse
+{
+    background-color:RGB(128, 26, 1) !important;
+}
+
+.RadUpload .ruRemove
+{
+    color:#000000;
+}
+
+
+ul.rpRootGroup li.rpItem a.rpLink {
+	background-color: #6b6b6b;
+	color: #929292;
+	background-image: none;
+	border-color: white;
+}
+
+ul.rpRootGroup li.rpItem a.rpExpandable {
+	background-color: #000000;
+	color: white;
+}
+
+ul.rpLevel1 li.rpItem a.rpLink {
+	background-color: white;
+	color: #000000;
+	background-image: none;
+	border-color: #000000;
+}
+
+
+ul.rpLevel1 li.rpItem a.rpSelected {
+	color: white;
+}

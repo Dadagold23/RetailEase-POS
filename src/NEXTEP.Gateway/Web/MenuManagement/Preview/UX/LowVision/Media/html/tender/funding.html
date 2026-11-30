@@ -1,0 +1,54 @@
+﻿<form id="credit-form">
+	<div class="form-group table-responsive">
+		<table>
+			<tr data-bind="visible: loaded()">
+				<td colspan="2">
+					<span data-bind="text: friendlyName" class="saved-payment"></span>
+				</td>
+			</tr>
+			<tr data-bind="visible: !loaded()">
+				<td colspan="2">
+					<select id="cardType" name="cardType" class="form-control input-sm required" data-bind="options: acceptedCreditCards, optionsText: 'name', optionsValue: 'code', value: selectedCreditCard, optionsCaption :  'Select a Credit Card Type'" />
+				</td>
+			</tr>
+			<tr data-bind="visible: !loaded()">
+				<td colspan="2">
+					<input type="text" id="cardNumber" name="cardNumber" class="form-control input-sm required" placeholder="Card Number" data-bind="value: creditCardNum" />
+				</td>
+			</tr>
+			<tr data-bind="visible: !loaded()">
+				<td>
+					<select id="cardExpMonth" name="cardExpMonth" class="form-control input-sm required" data-bind="options: months, optionsText: 'month', optionsValue: 'month', value: expMonth, optionsCaption :  'Exp Month'" />
+				</td>
+				<td>
+					<select id="cardExpYear" name="cardExpYear" class="form-control input-sm required" data-bind="options: years, optionsText: 'year', optionsValue: 'year', value: expYear, optionsCaption :  'Exp Year'" />
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2">
+					<input type="text" id="cardId" name="cardId" class="form-control input-sm required" placeholder="3 or 4 Digit Card ID" data-bind="value: cardId" />
+				</td>
+			</tr>
+			<!-- Not needed for Compass -->
+			<!-- <tr>
+				<td colspan="2">
+					<input type="text" id="billingAddress" name="billingAddress" class="form-control input-sm required" placeholder="Billing Address" data-bind="value: billingAddress" />
+				</td>
+			</tr>
+			<tr>
+				<td colspan="2">
+					<input type="text" id="billingZip" name="billingZip" class="form-control input-sm required" placeholder="Billing Zip" data-bind="value: billingZip" />
+				</td>
+			</tr> -->
+		</table>
+	</div>
+	<div>
+		<label class="">
+			How much would you like to add?								
+		</label>
+		<div class="input-group">
+		  <span class="input-group-addon">$</span>
+			<input type="text" id="fundingAmount" name="fundingAmount" class="form-control input-sm required" placeholder="Funding Amount" min="1" />
+		</div>
+	</div>
+</form>

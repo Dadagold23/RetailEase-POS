@@ -1,0 +1,201 @@
+﻿@using NEXTEP.Common.Enumerations
+@using NEXTEP.Gateway.Areas.SoftwareUpdates.Models;
+@using NEXTEP.Gateway.Common.API.SoftwareUpdates
+@model UpdateThreadsModel
+
+@if (Model.ProductId != -1)
+{
+    <div class="RadGrid RadGrid_NEXTEP table-responsive">
+        <!-- header -->
+        <div class="rgHeaderWrapper">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th class="rgHeader su-col-header" style="width:10%">Thread</th>
+                        <th class="rgHeader su-col-header" style="width:8%;text-align:center">Pre-Production</th>
+                        <th class="rgHeader su-col-header" style="width:5%;text-align:center">Default</th>
+                        <th class="rgHeader su-col-header" style="width:20%;text-align:center">Customers / Location Updates</th>
+                        <th class="rgHeader su-col-header hidden-xs hidden-sm" style="width:25%">Folder</th>
+                        <th class="rgHeader su-col-header hidden-xs hidden-sm" style="width:15%;text-align:center">Latest Deployment</th>
+                        <th class="rgHeader su-col-header hidden-xs hidden-sm" style="width:2%;text-align:center"></th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+    <div class="RadGrid RadGrid_NEXTEP su-scrollable-table table-responsive">
+            <table style="width: 100%" class="table">
+                @if (Model.UpdateThreads.Count > 0)
+                {
+                    foreach (UpdateThread thread in Model.UpdateThreads)
+                    {
+                        <tr class="rgRow su-grid-row">
+                            <td style="width:10%"><a href="#" onclick="_softwareUpdates.updateThreads.edit(@thread.ProductId,@thread.ThreadId, '@thread.Name', '@Html.Raw(HttpUtility.JavaScriptStringEncode(thread.ConfigFilePath))');">@thread.Name</a></td>
+                            <td style="width:8%" class="update-thread-check">
+                                @if (!thread.DefaultThread)
+                                {
+                                    if (thread.PreReleaseThread)
+                                    {
+                                        <a href="#" onclick="_softwareUpdates.updateThreads.setAsPreRelease(@thread.ProductId, @thread.ThreadId, false);">
+                                            <span class="glyphicon glyphicon-check"></span>
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <a href="#" onclick="_softwareUpdates.updateThreads.setAsPreRelease(@thread.ProductId, @thread.ThreadId, true);">
+                                            <span class="glyphicon glyphicon-unchecked"></span>
+                                        </a>
+                                    }
+                                }
+                            </td>
+                            <td style="width:5%" class="update-thread-check">
+                                @if (!thread.PreReleaseThread)
+                                {
+                                    if (thread.DefaultThread)
+                                    {
+                                        <span class="glyphicon glyphicon-check"></span>
+                                    }
+                                    else
+                                    {
+                                        <a href="#" onclick="_softwareUpdates.updateThreads.setAsDefault(@thread.ProductId, @thread.ThreadId, '@thread.ProductTypeId');">
+                                            <span class="glyphicon glyphicon-unchecked"></span>
+                                        </a>
+                                    }
+                                }
+                            </td>
+                            <td style="width:20%" class="update-thread-customers hidden-sm hidden-xs">
+                                <button class="normalButton" onclick="_softwareUpdates.loadContent('threadassignment/@thread.ThreadId', '#software-updates-container');">
+                                    <span>@thread.CustomerCount @((thread.CustomerCount == 1) ? "Customer" : "Customers" )</span>
+                                    @if (thread.LocationUpdateCount > 0)
+                                    {
+                                        <span>/ @thread.LocationUpdateCount @((thread.LocationUpdateCount == 1) ? "Location" : "Locations" )</span>
+                                    }
+                                </button>
+                            </td>
+                            <td style="width:20%" class="update-thread-customers visible-sm visible-xs hidden-md hidden-lg">
+                                <button class="normalButton" onclick="_softwareUpdates.loadContent('threadassignment/@thread.ThreadId', '#software-updates-container');">
+                                    <span>Assignment</span>
+                                </button>
+                            </td>
+                            <td style="width:25%" class="hidden-xs hidden-sm">@thread.FilePath</td>
+                            <td style="width:15%;text-align:center" class="hidden-xs hidden-sm">
+                                @if (thread.LatestDeploymentDate != DateTime.MinValue)
+                                {
+                                    <span>@thread.LatestDeploymentDate.ToLongDateString()</span>
+                                }
+                            </td>
+                            <td style="width:2%" class="update-thread-delete hidden-xs hidden-sm">
+
+                                @if ((thread.CustomerCount == 0) &&
+                         (thread.LocationUpdateCount == 0) &&
+                         (thread.PreReleaseCount == 0) &&
+                         (!thread.DefaultThread)) // a thread can only be deleted if it is not assigned to any customers, location, pre-release, and default thread.
+                                {
+                                    <a href="#" onclick="_softwareUpdates.updateThreads.deletePopup(@thread.ThreadId,'@thread.Name');"><img src="../../Images/Delete.png" /></a>
+                                }
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr class="rgRow"><td colspan="5" style="text-align:center">No threads found for this product.</td></tr>
+                }
+            </table>
+    </div>
+    <div>
+        <input type="button" class="normalButton" value="Add Thread" onclick="_softwareUpdates.updateThreads.add(@Model.ProductId, '@Model.ProductType');" />
+    </div>
+}
+else
+{
+    <div class="RadGrid RadGrid_NEXTEP"><table style="width:100%; height:100%"><tr class="rgRow su-grid-row"><td style="text-align:center;vertical-align:top">Please select a product to see the available threads</td></tr></table></div>
+}
+
+<!-- create/update thread popup -->
+<div id="popupUpdateThread" class="modal" tabindex="-1" data-backdrop="static" role="dialog">
+    <div id="edit-thread-container" class="modal-dialog model-sm" role="document">
+        <div class="modal-content">
+            <form id="frmUpdateThread" class="editorContainer">
+            <div class="modal-header">
+                <div class="editorTitle">            
+                    @if (Model.Mode == BaseSoftwareUpdatesModel.EditMode.Create)
+                    {
+                        <span class="editorTitleText">Add Thread</span>
+                    }
+                    else
+                    {
+                        <span class="editorTitleText">Edit Thread</span>
+                    }
+                </div>
+            </div>
+                <div class="modal-body">
+                    <div class="row su-form-row" data-bind="visible: errorMessage().length > 0">
+                        <div class="alert alert-danger" role="alert"><span data-bind="text: errorMessage"></span></div>
+                    </div>
+                    <div class="row su-form-row">
+                        <label class="labelText">Thread Name</label>
+                    </div>
+                    <div class="row su-form-row">
+                        <input id="txtName" name="txtName" type="text" class="form-control dataText" data-bind="value: newName" required />
+                    </div>
+                    <div class="row su-form-row" >
+                        <label for="txtName" class="labelText Red"></label>
+                    </div>
+                    <div class="row su-form-row">
+                        <label class="labelText">Install Configuration Path</label>
+                    </div>
+                    <div class="row su-form-row">
+                        @Html.DropDownListFor(model => model.ConfigPaths,
+                            new SelectList(Model.ConfigPaths),
+                            "Select a Configuration Path", new { @class = "form-control", @data_bind = "value: configPath", @required = "true" })
+                    </div>
+                    <div class="row su-form-row" >
+                        <label for="ConfigPaths" class="labelText Red"></label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnSave" type="button" class="normalButton" data-loading-text="Saving..." onclick="_softwareUpdates.updateThreads.saveThread();">Save</button>
+                    <button id="btnCancel" type="button" class="normalButton" onclick="_softwareUpdates.updateThreads.hideThread();">Cancel</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<!-- delete thread popup -->
+<div id="popupDeleteThread" class="modal" tabindex="-1" data-backdrop="static" role="dialog">
+    <div id="delete-thread-container" class="modal-dialog model-sm" role="document">
+        <div class="modal-content">
+            <form id="frmDeleteThread" class="editorContainer">
+                <div class="modal-header">
+                    <div class="editorTitle">
+                        <span class="editorTitleText">Delete Thread</span>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="row su-form-row" data-bind="visible: errorMessage().length > 0">
+                        <div class="alert alert-danger" role="alert"><span data-bind="text: errorMessage"></span></div>
+                    </div>
+                    <div class="row su-form-row">
+                        <label class="labelText">Are you sure you want to delete the update thread <b><span data-bind="text: newName"></span></b>?</label>
+                    </div>
+                    <div class="row su-form-row">
+                        <input type="checkbox" id="chkDeleteFolder" name="chkDeleteFolder" data-bind="checked: deleteFolder" /><label for="chkDeleteFolder" class="labelText">&nbsp;Delete the update folder</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnYes" type="button" class="normalButton" data-loading-text="Deleting..." onclick="_softwareUpdates.updateThreads.deleteThread();">Yes</button>
+                    <button id="btnNo" type="button" class="normalButton" onclick="_softwareUpdates.updateThreads.hideDeletePopup();">No</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<script>
+    $(document).ready(function () {
+        _softwareUpdates.updateThreads.init();
+    });
+</script>

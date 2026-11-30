@@ -1,0 +1,24 @@
+<div id="scanItems">
+	<div style="visibility: hidden;" id="scan-current-item-prompt" data-bind="text: currentItemPrompt"></div>
+	<div class="running-total-items box">
+		<div class="scan-items-wrapper">
+			<div data-bind="foreach: items" id="scan-items">
+				<div class="scan-item-wrapper">
+					<span id="scan-item-description" data-bind="text: itemDescription"></span>
+					<span id="scan-item-price" data-bind="text: _nex.scanItems.formatCurrency(itemPrice)"></span>
+				</div>
+			</div>
+		</div>
+		<div class="scan-total">
+			<div class="running-total nex-button">
+				<span class="total-label">Total: </span>
+				<span id="scan-item-total" data-bind="text: _nex.scanItems.formatCurrency(itemTotal())"></span>
+				<span class="description-text"> + tax</span>
+				<div id="fakeScan" class="running-total nex-button previewer-only" onclick="_nex.scanItems.addItem('Demo Scan', 10);">Scan Demo
+					(Previewer Only)</div>
+			</div>
+		</div>
+	</div>
+	<div id="scan-to-pay-message">Scan Badge To Pay</div>
+	<!--<div id="ctrl-scanoverride">Enter UPC Number</div>-->
+</div>

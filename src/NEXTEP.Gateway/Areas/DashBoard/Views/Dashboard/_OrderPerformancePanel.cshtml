@@ -1,0 +1,67 @@
+﻿@model NEXTEP.Gateway.Areas.DashBoard.Models.OrderPerformanceViewModel
+        
+<div class="media">
+    <div class="media-body">
+        <div id="pnlMetrics" class="beastieText">
+            <table id="tblLossPrevention">
+                <tr>
+                    <td class="left">
+                    </td>
+                    <td class="top">
+                        CURRENT
+                    </td>
+                    <td class="top">
+                        LAST WEEK
+                    </td>
+                </tr>
+                <tr>
+                    <td class="left">
+                        <span>AVERAGE ORDER TIME (m:ss)</span>                        
+                    </td>
+                    <td class="middle">
+                        @Html.DisplayFor(model => model.AverageTransactionTime) 
+                    </td>
+                    <td class="right">
+                        @Html.DisplayFor(model => model.AverageTransactionTime7)
+                    </td>
+                </tr>
+                <tr>
+                    <td class="left">
+                        <span>AVERAGE FULFILLMENT TIME (m:ss)</span>
+                    </td>
+                    <td class="middle">
+                        @Html.DisplayFor(model => model.AverageFulfillmentTime)
+                    </td>
+                    <td class="right">
+                        @Html.DisplayFor(model => model.AverageFulfillmentTime7)
+                    </td>
+                </tr>
+                <tr>
+                    <td class="left">
+                        <span>NUMBER OF ORDERS</span>
+                    </td>
+                    <td class="middle">
+                        @Html.DisplayFor(model => model.Transactions)
+                    </td>
+                    <td class="right">
+                        @Html.DisplayFor(model => model.Transactions7)
+                    </td>
+                </tr>
+                <tr>
+                    <td class="left">
+                        ON TIME PERCENT
+                    </td>
+                    <td class="middle">
+                       @Html.DisplayFor(model => model.OnTimePercentage)
+                    </td>
+                    <td class="right">
+                       @Html.DisplayFor(model => model.OnTimePercentage7)
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="LPDiv">
+            <strong>Information For: </strong>Today, @DateTime.Now.ToShortDateString() @DateTime.Now.ToShortTimeString()
+        </div>
+    </div>
+</div>

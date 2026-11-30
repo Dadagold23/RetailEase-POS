@@ -1,0 +1,178 @@
+﻿#mysystempanelarea a.normalButton {
+  display: inline-block;
+  padding: 1px 6px;
+  text-decoration: none;
+}
+#mysystempanelarea .control-group {
+  padding: 5px;
+  margin: 5px 0;
+}
+#mysystempanelarea .control-group > label {
+  margin-right: 3px;
+  display: inline-block;
+  vertical-align: middle;
+  padding-bottom: 5px;
+  font-size: 14px;
+  width: 175px;
+  text-align: right;
+  overflow-wrap: break-word;
+}
+#mysystempanelarea .control-group > i.fa {
+  margin-left: 5px;
+  padding: 10px;
+  height: 20px;
+  display: inline-block;
+  vertical-align: middle;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+#mysystempanelarea .control-group input,
+#mysystempanelarea .control-group select,
+#mysystempanelarea .control-group div.checkbox {
+  display: inline-block;
+  margin-left: 3px;
+}
+#mysystempanelarea .control-group ul {
+  display: inline-block;
+  margin: 0 0 0 3px;
+}
+#mysystempanelarea .page-header {
+  border-bottom: 1px #333 solid;
+  margin-bottom: 15px;
+}
+#mysystempanelarea .page-header h1 {
+  margin: 0;
+}
+#mysystempanelarea .checkbox input[type="checkbox"] {
+  display: none;
+  visibility: hidden;
+}
+#mysystempanelarea .checkbox {
+  width: 80px;
+  height: 20px;
+  background: #333;
+  position: relative;
+}
+#mysystempanelarea .checkbox:after {
+  content: 'OFF';
+  color: #f5f5f5;
+  position: absolute;
+  right: 10px;
+  z-index: 0;
+}
+#mysystempanelarea .checkbox:before {
+  content: 'ON';
+  color: #f5f5f5;
+  position: absolute;
+  left: 10px;
+  z-index: 0;
+}
+#mysystempanelarea .checkbox label {
+  display: block;
+  width: 38px;
+  height: 20px;
+  margin-bottom: 0;
+  -webkit-transition: all .4s ease;
+  -moz-transition: all .4s ease;
+  -o-transition: all .4s ease;
+  -ms-transition: all .4s ease;
+  transition: all .4s ease;
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  background: #ce3c3c;
+}
+#mysystempanelarea .checkbox input[type=checkbox]:checked + label {
+  left: 42px;
+  background: #49c057;
+}
+#mysystempanelarea input[type="checkbox"] {
+  width: auto;
+}
+#mysystempanelarea label,
+#mysystempanelarea input,
+#mysystempanelarea button,
+#mysystempanelarea select,
+#mysystempanelarea textarea {
+  font-size: 12px;
+  font-weight: normal;
+  line-height: 18px;
+}
+#mysystempanelarea input,
+#mysystempanelarea button,
+#mysystempanelarea select,
+#mysystempanelarea textarea {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+#mysystempanelarea label {
+  margin-bottom: 5px;
+}
+#mysystempanelarea select,
+#mysystempanelarea textarea,
+#mysystempanelarea input[type="text"],
+#mysystempanelarea input[type="password"],
+#mysystempanelarea input[type="datetime"],
+#mysystempanelarea input[type="datetime-local"],
+#mysystempanelarea input[type="date"],
+#mysystempanelarea input[type="month"],
+#mysystempanelarea input[type="time"],
+#mysystempanelarea input[type="week"],
+#mysystempanelarea input[type="number"],
+#mysystempanelarea input[type="email"],
+#mysystempanelarea input[type="url"],
+#mysystempanelarea input[type="search"],
+#mysystempanelarea input[type="tel"],
+#mysystempanelarea input[type="color"],
+#mysystempanelarea .uneditable-input {
+  display: inline-block;
+  height: 20px;
+  padding: 4px 6px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  line-height: 18px;
+  color: #555555;
+  vertical-align: middle;
+}
+#mysystempanelarea input,
+#mysystempanelarea textarea,
+#mysystempanelarea .uneditable-input {
+  width: 206px;
+}
+#mysystempanelarea textarea {
+  height: auto;
+}
+#mysystempanelarea table .checkbox {
+  height: 25px;
+}
+#mysystempanelarea table .checkbox label {
+  height: 25px;
+}
+#mysystempanelarea table input[type="text"] {
+  margin: 0;
+}
+#mysystempanelarea td,
+#mysystempanelarea th {
+  padding-left: 20px;
+}
+#mysystempanelarea .meridian {
+  height: 30px;
+  margin-bottom: 0;
+}
+#mysystempanelarea .hoursinput {
+  width: 60px;
+}
+#mysystempanelarea input.error {
+  border: 1px solid #ce3c3c;
+  box-shadow: 0 0 1em #ce3c3c;
+}
+#mysystempanelarea .alert {
+  padding: 5px;
+  border-radius: 5px;
+  margin: 5px 0;
+}
+#mysystempanelarea .alert p {
+  margin: 0;
+}
+/*# sourceMappingURL=mySystem.css.map */

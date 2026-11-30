@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<field-map>
+  <field source='Name' destination='name' />
+  <field source='NAME' destination='name' />
+  <field source='name' destination='name' />
+  
+  <field source='Number' destination='num' />
+  <field source='NUMBER' destination='num' />
+  <field source='number' destination='num' />
+  
+  <field source='Pin' destination='pin' />
+  <field source='PIN' destination='pin' />
+  <field source='pin' destination='pin' />
+  
+  <field source='Notes' destination='notes' />
+  <field source='NOTES' destination='notes' />
+  <field source='notes' destination='notes' />
+  
+  <field source='Email' destination='email' />
+  <field source='EMAIL' destination='email' />
+  <field source='email' destination='email' />
+  
+  <field source='Status' destination='status' />
+  <field source='STATUS' destination='status' />
+  <field source='status' destination='status' />
+
+</field-map>

@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<siteMap xmlns="http://schemas.microsoft.com/AspNet/SiteMap-File-1.0" >
+	<siteMapNode url="Default.aspx" title="Home" description="" permission=""  >
+
+		<siteMapNode url="~/Web/AccountManagement/Menu.aspx" title="Accounts"  description="" permission="Accounts_Access">
+      <siteMapNode url="~/Web/AccountManagement/GuestAccounts.aspx" title="Guest Accounts"  description="" permission="Accounts_Access" />
+      <siteMapNode url="~/Web/AccountManagement/ChargeableAccountTypes.aspx" title="Chargeable Accounts Types"  description="" permission="Accounts_ChargeableAccountMaintenance" />
+      <siteMapNode url="~/Web/AccountManagement/GuestAccountsImport.aspx" title="Guest Account Import"  description="" permission="Accounts_Import" />
+      <siteMapNode url="~/Web/AccountManagement/ViewVouchers.aspx" title="View Vouchers"  description="" permission="Accounts_ViewVouchers" />
+    </siteMapNode>
+
+    <siteMapNode url="~/Web/Account/Approvals.aspx" title="Approvals"  description="" permission="" />
+
+		<siteMapNode url="~/Web/MenuManagement/Preview/PreviewLocations.aspx" title="Previews"  description="" permission="Previews_Access" />
+    <siteMapNode url="~/Web/WebDashboard/Default.aspx" title="Dashboard"  description="" permission="Dashboard_Access"/>		
+
+		<siteMapNode url="~/Web/LaborManagement/Menu.aspx" title="Employees"  description="" permission="LaborManagement_EmployeeMaintenance,LaborManagement_SecurityRolesandCapabilities, LaborManagement_Positions,LaborManagement_Scheduling,LaborManagement_TimeEntry,LaborManagement_OvertimeRules" >
+			<siteMapNode url="~/Web/LaborManagement/Employees.aspx" title="Employees"  description="" permission="LaborManagement_EmployeeMaintenance" />
+			<siteMapNode url="~/Web/LaborManagement/EmployeeSecurity.aspx" title="Security"  description="" permission="LaborManagement_SecurityRolesandCapabilities" />
+			<siteMapNode url="~/Web/LaborManagement/Positions.aspx" title="Positions"  description="" permission="LaborManagement_Positions" />
+			<siteMapNode url="~/Web/LaborManagement/EmployeeSchedule.aspx" title="Scheduling"  description="" permission="LaborManagement_Scheduling" />
+			<siteMapNode url="~/Web/LaborManagement/ClockInOut.aspx" title="Time Entry"  description="" permission="LaborManagement_TimeEntry" />
+			<siteMapNode url="~/Web/LaborManagement/Overtime.aspx" title="Overtime Rules"  description="" permission="LaborManagement_OvertimeRules" />
+		</siteMapNode>
+
+		<siteMapNode url="~/Web/InventoryManagement/Menu.aspx" title="Inventory" description="" permission="InventoryManagement_Access" >
+			<siteMapNode url="~/Web/InventoryManagement/InventoryClasses.aspx" title="Inventory Classes" permission="InventoryManagement_Access" />
+			<siteMapNode url="~/Web/InventoryManagement/ReceiveInventory.aspx" title="Receive Inventory" permission="InventoryManagement_Access" />
+			<siteMapNode url="~/Web/InventoryManagement/ReconcileInventory.aspx" title="Reconcile Inventory" permission="InventoryManagement_Access" />
+			<siteMapNode url="~/Web/InventoryManagement/InventoryException.aspx" title="Inventory Exception" permission="InventoryManagement_Access" />
+			<siteMapNode url="~/Web/InventoryManagement/EditInventory.aspx" title="Edit Inventory" permission="InventoryManagement_Access" />
+			<siteMapNode url="~/Web/InventoryManagement/OrderInventory.aspx" title="Order Inventory" permission="InventoryManagement_Access" />
+			<siteMapNode url="~/Web/InventoryManagement/PurchaseOrders.aspx" title="Purchase Orders" permission="InventoryManagement_Access" />
+		
+    </siteMapNode>
+
+		<siteMapNode url="~/Web/LocationMaintenance/RevenueCenter.aspx" title="RevenueCenters" description="" permission="LocationMaintenance_Access">
+			<siteMapNode url="~/Web/LocationMaintenance/LocationMaintenance.aspx" title="Revenue Center" description="" permission="LocationMaintenance_Access" />
+			<siteMapNode url="~/Web/LocationMaintenance/DrawerManagement.aspx" title="Drawer Management" description="" permission="LocationMaintenance_Access" />
+			<siteMapNode url="~/Web/LocationMaintenance/LogBook.aspx" title="Log Book" description="" permission="LocationMaintenance_Access" />
+			<siteMapNode url="~/Web/LocationMaintenance/MenuImagesManagement.aspx" title="Menu Images" description="" permission="LocationMaintenance_Access" />
+			<siteMapNode url="~/Web/LocationMaintenance/SurveysManagement.aspx" title="Surveys" description="" permission="LocationMaintenance_Access" >
+				<siteMapNode url="~/Web/LocationMaintenance/CreateSurvey.aspx" title="Create Survey" description="" permission="LocationMaintenance_Access" />
+			</siteMapNode>
+		</siteMapNode>
+    
+		<siteMapNode url="~/Web/MediaManagement/Default.aspx" title="Media"  description="" permission="MediaManagement_Access"/>
+
+		<siteMapNode url="~/Web/MenuManagement/Menu.aspx" title="Menus"  description="" permission="MenuManagement_Access,MenuManagement_PriceManagement" renderaction="Menu">
+
+      <siteMapNode url="~/Web/MenuManagement/Menus.aspx" title="Kiosk Menus"  description="" permission="MenuManagement_Access"/>
+			<siteMapNode url="~/Web/MenuManagement/EOSMenus.aspx" title="POS Menus"  description="" permission="MenuManagement_Access"/>
+			<siteMapNode url="~/Web/MenuManagement/Items.aspx" title="Items" description="" permission="MenuManagement_Access"/>
+      <siteMapNode url="~/Web/MenuManagement/ThirdPartyMenuSyncSetup.aspx" title="Third Party Menu Sync"  description="" permission="MenuManagement_ThirdPartyMenuSync"/>
+      <siteMapNode url="~/Web/MenuManagement/ThirdPartyMenuSyncHistory.aspx" title="Third Party Menu Sync History"  description="" permission="MenuManagement_ThirdPartyMenuSync"/>
+	  <siteMapNode url="~/Web/MenuManagement/ThirdPartyMenuSyncDetails.aspx" title="Third Party Menu Sync History Details" description="" permission="MenuManagement_ThirdPartyMenuSync"/>
+      <siteMapNode url="~/Web/MenuManagement/ComboManagement.aspx" title="Combo Management" description="" permission="MenuManagement_Access"/>
+      <siteMapNode url="~/Web/MenuManagement/MenuBoards.aspx" title="Menu Boards"  description="" permission="MenuManagement_Access"/>
+			<siteMapNode url="~/Web/MenuManagement/DMD.aspx" title="DMD"  description="" permission="MenuManagement_Access"/>
+			<siteMapNode url="~/Web/MenuManagement/DayParts.aspx" title="Day Parts" description="" permission="MenuManagement_Access"/>
+			<siteMapNode url="~/Web/MenuManagement/ImportUtility.aspx" title="Import Utility" description="" permission="MenuManagement_Access"/>
+      <siteMapNode url="~/Web/MenuManagement/Languages.aspx" title="Languages" description="" permission="MenuManagement_Access"/>
+			<siteMapNode url="~/Web/MenuManagement/Publish.aspx" title="Publish" description="" permission="MenuManagement_Access"/>
+			<siteMapNode url="~/Web/MenuManagement/OrderInfo.aspx" title="Order Info" description="" permission="MenuManagement_Access"/>
+			<siteMapNode url="~/Web/PriceManagement/Items.aspx" title="Pricing" description="" permission="MenuManagement_PriceManagement" />
+      
+      <siteMapNode url="~/Web/MenuManagement/SavedMenus.aspx" title="saved Menus" description="" permission="MenuManagement_Access"/>
+    </siteMapNode>
+
+		<siteMapNode url="~/Web/CustomerMaintenance/Audit.aspx" title="Audit History"  description="" permission="CustomerMaintenance_Access" internal="true">
+			<siteMapNode url="~/Web/CustomerMaintenance/Compare/ConfigurationXml.aspx" title="ConfigurationXml" description="" permission="CustomerMaintenance_Access" />
+			
+		</siteMapNode>
+
+    <siteMapNode url="~/Web/Universe/Dashboard.aspx" title="Universal Dashboard"  description="" permission="Dashboard_Universal" internal="true" />
+    
+    <siteMapNode url="~/Web/PromotionManagement/Default.aspx" title="Promotions"  description="" permission="Promotions_Access" >
+			<siteMapNode url="~/Web/PromotionManagement/AdvancedPublish.aspx" title="Advanced Publish" description="" permission="Promotions_AdvancedPublish" />
+			<siteMapNode url="~/Web/PromotionManagement/Discounts.aspx" title="Discounts" description="" permission="Promotions_Discounts">
+				<siteMapNode url="~/Web/PromotionManagement/DiscountEdit.aspx" title="Edit Discount" description="" permission="Promotions_Discounts" />
+			</siteMapNode>
+			<siteMapNode url="~/Web/PromotionManagement/Promotions.aspx" title="Promotions" description="" permission="Promotions_Promotions">
+				<siteMapNode url="~/Web/PromotionManagement/PromotionEdit.aspx" title="Edit Promotion" description="" permission="Promotions_Promotions">
+					<siteMapNode url="~/Web/PromotionManagement/Availability.aspx" title="Availability Options" description="" permission="Promotions_Promotions"/>
+				</siteMapNode>
+			</siteMapNode>
+      <siteMapNode url="~/Web/PromotionManagement/Coupons.aspx" title="Coupons" description="" permission="Promotions_Coupons">
+        <siteMapNode url="~/Web/PromotionManagement/CouponGenerate.aspx" title="Generate" description="" permission="Promotions_Coupons" />
+        <siteMapNode url="~/Web/PromotionManagement/CouponHistory.aspx" title="History" description="" permission="Promotions_Coupons" />
+      </siteMapNode>
+		</siteMapNode>
+
+		<siteMapNode url="~/Web/MenuManagement/Default.aspx" title="CorporateItems"  description="" permission="MenuManagement_CorporateItems" >
+      <siteMapNode url="~/Web/MenuManagement/Items.aspx?corp=true" title="Items" description="" permission="MenuManagement_CorporateItems">
+          <siteMapNode url="~/Web/MenuManagement/ImportUtility.aspx?corp=true" title="Import Utility" description="" permission="MenuManagement_CorporateItems"/>
+      </siteMapNode>
+      <siteMapNode url="~/Web/MenuManagement/ComboManagement.aspx?corp=true" title="Combo Management" description="" permission="MenuManagement_CorporateItems"/>
+    </siteMapNode>
+
+		<siteMapNode url="~/Web/OrderManagement/Default.aspx" title="OrderHistory"  description="" permission="OrderManagement_Access"/>
+
+		<siteMapNode url="~/Web/Reporting/Default.aspx" title="Reports" description="" permission="Reporting_Access">
+			<siteMapNode url="~/Web/Reporting/ViewReport.aspx" title="View Report"  description="" permission="Reporting_Access"/>
+		</siteMapNode>
+
+    <siteMapNode url="~/Web/mySystem/Default.aspx" title="System"  description="" permission="MySystem_Access">
+      <siteMapNode url="~/Web/SystemManagement/Shared/OMSJobs.aspx?destination=OMS&amp;mySystem=true" title="OMS Order Routing"  description="" permission="MySystem_OmsOrderRouting" >
+      </siteMapNode>
+      <siteMapNode url="~/Web/SystemManagement/Shared/OMSJobs.aspx?destination=OSM&amp;mySystem=true" title="OSM Order Routing"  description="" permission="MySystem_OsmOrderRouting" >
+      </siteMapNode>
+      <siteMapNode url="~/Web/SystemManagement/Shared/KioskTextEditor.aspx?mySystem=true" title="System Text Editor" description="" permission="MySystem_SystemTextEditor" />
+      <siteMapNode url="~/Web/SystemManagement/Shared/PrintJob.aspx?mySystem=true" title="Print Job"  description="" permission="MySystem_PrintJobs" />
+      <siteMapNode url="~/Web/SystemManagement/Shared/PrintJobs.aspx?mySystem=true" title="Print Jobs"  description="" permission="MySystem_PrintJobs" />
+      <siteMapNode url="~/Web/SystemManagement/Shared/OrderTypeEditor.aspx?mySystem=true" title="Order Type Editor"  description="" permission="MySystem_OrderTypeEditor" />
+      <siteMapNode url="~/Web/SystemManagement/Shared/PaymentButton/PaymentButtonLayout.aspx?mySystem=true" title="POS Button Layout"  description="" permission="MySystem_PosButtonLayout" />
+      <siteMapNode url="~/Web/SystemManagement/Shared/TenderEditor.aspx?mySystem=true" title="Tender Editor"  description="" permission="MySystem_TenderEditor" />
+    </siteMapNode>
+
+		<siteMapNode url="~/Web/Supplies/Default.aspx" title="Supplies"  description="" permission="Supplies_Access"/>
+		<siteMapNode url="~/Web/Support/Default.aspx" title="Support"  description="" permission="" internal="true" />
+		<siteMapNode url="~/Web/CustomerResources/Default.aspx" title="Resources"  description="" permission="Resources_Access">
+		</siteMapNode>
+
+
+    <siteMapNode url="~/Web/myMessages/MyMessage.aspx" title="Messages"  description="" permission="" >
+    </siteMapNode>
+    
+		<siteMapNode url="~/Web/CustomerMaintenance/Sales/SalesAdmin.aspx" title="Sales Admin" description="" permission="CustomerMaintenance_LocationSales" internal="true" />
+    <siteMapNode url="~/Web/CustomerMaintenance/Sales/SalesDashboard.aspx" title="Sales Dashboard" description="" permission="CustomerMaintenance_LocationSales" internal="true" />
+
+    <siteMapNode url="~/Web/NextepForms/WorkAuthorization.aspx" title="Work Authorization"  description="" permission="WorkAuthorizationForm_Access" internal="true" />
+	<siteMapNode url="~/Web/NextepForms/SupportRequest.aspx" title="Support"  description="" permission="Support_Access" />
+	<siteMapNode url="~/Web/NextepForms/TrainingRequest.aspx" title="Training"  description="" permission="TrainingMaterials_Access" />
+
+		<siteMapNode url="~/Web/CustomerMaintenance/Notifications.aspx" title="Notification Management" description="" permission="CustomerMaintenance_Access" internal="true" />
+		<siteMapNode url="~/Web/CustomerMaintenance/CustomerMaps/CustomerMap.aspx" title="Customer Map"  description="" permission="CustomerMaintenance_Access" internal="true" />
+    <siteMapNode url="~/Web/CustomerMaintenance/DatabaseMaintenance.aspx" title="Database Maintenance" description="" permission="CustomerMaintenance_Access" internal="true" />
+
+		<siteMapNode url="~/Web/CustomerMaintenance/Users.aspx?search=1" title="Full User Search"  description="" permission="CustomerMaintenance_Access" internal="true">
+			<siteMapNode url="~/Web/CustomerMaintenance/UserRoles.aspx?search=1" title="User Roles" description="" permission="CustomerMaintenance_Access"/>
+			<siteMapNode url="~/Web/CustomerMaintenance/UserLocations.aspx?search=1" title="User Revenue Centers" description="" permission="CustomerMaintenance_Access"/>
+		</siteMapNode>
+
+		<siteMapNode url="~/Web/CustomerMaintenance/Default.aspx" title="Customer Maintenance"  description="" permission="CustomerMaintenance_Access" internal="true">
+			<siteMapNode url="~/Web/CustomerMaintenance/Menu.aspx" title="Menu"  description="" permission="CustomerMaintenance_Access">
+				<siteMapNode url="~/Web/CustomerMaintenance/Settings.aspx" title="Settings"  description="" permission="CustomerMaintenance_Access"/>
+				<siteMapNode url="~/Web/CustomerMaintenance/Locations.aspx" title="Revenue Centers" description="" permission="CustomerMaintenance_Access"/>
+				<siteMapNode url="~/Web/CustomerMaintenance/ThemeMaintenance.aspx" title="Themes" description="" permission="CustomerMaintenance_Access"/>
+				<siteMapNode url="~/Web/CustomerMaintenance/Reports.aspx" title="Reports" description="" permission="CustomerMaintenance_Access"/>
+        
+				<siteMapNode url="~/Web/CustomerMaintenance/SecurityProfiles.aspx" title="Security Profiles" description="" permission="CustomerMaintenance_Access">
+					<siteMapNode url="~/Web/CustomerMaintenance/UserRoles.aspx?s=true" title="Security Profile Roles" description="" permission="CustomerMaintenance_Access"/>
+					<siteMapNode url="~/Web/CustomerMaintenance/ReportExceptions.aspx" title="Report Exceptions" permission="CustomerMaintenance_Access"/>
+				</siteMapNode>
+
+        <siteMapNode url="~/Web/CustomerMaintenance/LicenseKeyGenerator.aspx" title="License Key Generator" description="" permission="LicenseKeyMaintenance" />
+        <siteMapNode url="~/Web/CustomerMaintenance/LicenseKeyMaintenance.aspx" title ="License Key Maintenance" description="" permission="LicenseKeyMaintenance" />
+        
+				<siteMapNode url="~/Web/CustomerMaintenance/Users.aspx" title="Users" description="" permission="CustomerMaintenance_Access">
+					<siteMapNode url="~/Web/CustomerMaintenance/UserRoles.aspx" title="User Roles" description="" permission="CustomerMaintenance_Access"/>
+					<siteMapNode url="~/Web/CustomerMaintenance/UserLocations.aspx" title="User Revenue Centers" description="" permission="CustomerMaintenance_Access"/>
+					<siteMapNode url="~/Web/CustomerMaintenance/UserAlerts.aspx" title="User Alerts" description="" permission="CustomerMaintenance_Access"/>
+				</siteMapNode>
+				<siteMapNode url="~/Web/CustomerMaintenance/TrainingMaterials.aspx" title="Training" description="" permission="CustomerMaintenance_Access"/>
+				<siteMapNode url="~/Web/CustomerMaintenance/CorporateItems.aspx" title="Corporate Items" description="" permission="CustomerMaintenance_Access"/>
+        
+        <siteMapNode url="~/Web/CustomerMaintenance/MobileApps.aspx" title="Mobile Apps" description="" permission="CustomerMaintenance_Access"/>
+			</siteMapNode>
+      <siteMapNode url="~/Web/CustomerMaintenance/PasswordPolicies.aspx" title="Password Policies"  description="" permission="CustomerMaintenance_Access"/>
+
+    </siteMapNode>
+
+		<siteMapNode url="~/Web/SystemManagement/Menu.aspx" title="System Management"  description="" permission="SystemManagement_Access" >
+			<siteMapNode url="~/Web/SystemManagement/Users.aspx" title="Users"  description="" permission="SystemManagement_Access" >
+				<siteMapNode url="~/Web/SystemManagement/Train.aspx" title="Train"  description="" permission="SystemManagement_Access" />
+			</siteMapNode>
+			<siteMapNode url="~/Web/SystemManagement/Publish.aspx" title="Publish" description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/AddUser.aspx" title="Add User"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/Deli/GeneralDeli.aspx" title="General"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/Deli/ReceiptDeli.aspx" title="Receipt"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/SelfOrder/AdvanceOrdering.aspx" title="Advance Ordering"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/SelfOrder/General.aspx" title="General"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/SelfOrder/Language.aspx" title="Language"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/SelfOrder/OnlineOrdering.aspx" title="Online Ordering"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/SelfOrder/OrderGovernor.aspx" title="Order Governor"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/SelfOrder/OrderManagement.aspx" title="Order Management"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/SelfOrder/Receipt.aspx" title="Receipt"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/SelfOrder/SalesTax.aspx" title="Sales Tax"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/SelfOrder/Tenders.aspx" title="Tenders"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/Shared/StoreInfo.aspx" title="Store Info"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/Shared/UserInterface.aspx" title="User Interface"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/Shared/PrintJob.aspx" title="Print Job"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/Shared/PrintJobs.aspx" title="Print Jobs"  description="" permission="SystemManagement_Access" />
+      <siteMapNode url="~/Web/SystemManagement/Shared/TenderEditor.aspx" title="Tender Editor"  description="" permission="SystemManagement_Access" />
+      <siteMapNode url="~/Web/SystemManagement/Shared/OrderTypeEditor.aspx" title="Order Type Editor"  description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/Shared/KioskTextEditor.aspx" title="System Text Editor" description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/Shared/CopyConfiguration.aspx" title="Copy Configuration" description="" permission="SystemManagement_Access" />
+			<siteMapNode url="~/Web/SystemManagement/SystemSettings.aspx" title="System Settings" description="" permission="SystemManagement_Access" />
+      <siteMapNode url="~/Web/SystemManagement/SystemSettingsMulti.aspx" title="Multi-Revenue Center Setting" description="" permission="SystemManagement_Access" />
+      <siteMapNode url="~/Web/SystemManagement/Shared/PaymentButton/PaymentButtonLayout.aspx" title="POS Button Layout"  description="" permission="SystemManagement_Access" />
+      <siteMapNode url="~/Web/SystemManagement/Shared/OMSJobs.aspx?destination=OMS" title="OMS Order Routing"  description="" permission="SystemManagement_Access" >
+			</siteMapNode>
+			<siteMapNode url="~/Web/SystemManagement/Shared/OMSJobs.aspx?destination=OSM" title="OSM Order Routing"  description="" permission="SystemManagement_Access" >
+			</siteMapNode>
+
+		</siteMapNode>
+
+    <siteMapNode url="~/Web/WhitelistManagement/Whitelist.aspx" title="Whitelist"  description="" permission="WhitelistManagement_Access" internal="true" >
+    </siteMapNode>
+
+    <siteMapNode url="https://www.surveymonkey.com/r/NEXTEPSuggestionBox" title="Suggestion Box"  description="" permission="" internal="true" >
+    </siteMapNode>
+
+    <siteMapNode url="~/Web/SoftwareUpdatesManagement/default.aspx" title="Software Updates Management" description="" permission="" interal="true"></siteMapNode>
+	</siteMapNode>
+</siteMap>

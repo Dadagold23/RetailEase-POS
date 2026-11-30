@@ -1,0 +1,182 @@
+/*styles for main login panel*/
+.loginButton
+{
+    background-color: #FFFBFF;
+    border-color: #CCCCCC;
+    border-style: solid;
+    border-width: 1px;
+    font-family: 'Roboto', Arial, Sans-Serif;
+    font-size: 12px;
+    color: #284775
+}
+	
+#login
+{
+    width: 540px;
+    height: 400px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    margin-left: -300px;
+    margin-top: -230px;
+    padding: 30px;
+}
+
+#LoginLogo {
+	 background-image: url("../Images/Login_Window_top.png");
+	 background-color: transparent;
+	background-repeat: no-repeat;
+	background-position: center;
+	height: 68px;
+	margin: 0;
+	padding: 0;
+}
+
+#LoginPanel {
+	height: 170px;
+	background-image: url("../Images/Login_Window_bottom.png");
+    background-repeat: no-repeat;
+	background-position: center;
+	margin: 0;
+	padding: 140px 30px 30px 30px;
+}
+
+/*.logincenter:hover {
+
+}
+
+.logincenter:hover::after {
+    background: #00265b;
+    border-radius: 5px;
+    color: #fff;
+    content: 'Welcome to myNextep';
+    padding: 5px 15px;
+    position: absolute;
+    z-index: 98;
+    width: 220px;
+    top: -50px;
+    left: 50%;
+    margin-left: -125px;
+	text-align: center;
+}*/
+
+#frmLogin{
+
+}
+
+
+/*#pnlChangePassword {
+	margin-top: 100px;
+	margin-left: 20px;
+}*/
+
+
+.logincopyright
+{
+    height: 15px;
+    text-align: center;
+    color: #000;
+}
+
+.cellalignright
+{
+    text-align: right;
+}
+
+.cellalignleft
+{
+    text-align: left;
+}
+
+h3 {
+	margin: 0;
+	text-align: center;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 1030;
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  opacity: 0;
+  filter: alpha(opacity=0);
+  visibility: visible;
+}
+
+.tooltip.in {
+  opacity: 0.8;
+  filter: alpha(opacity=80);
+}
+
+.tooltip.top {
+  padding: 5px 0;
+  margin-top: -3px;
+}
+
+.tooltip.right {
+  padding: 0 5px;
+  margin-left: 3px;
+}
+
+.tooltip.bottom {
+  padding: 5px 0;
+  margin-top: 3px;
+}
+
+.tooltip.left {
+  padding: 0 5px;
+  margin-left: -3px;
+}
+
+.tooltip-inner {
+  max-width: 200px;
+  padding: 10px;
+  color: #ffffff;
+  text-align: center;
+  text-decoration: none;
+  background-color: #284775;
+  -webkit-border-radius: 4px;
+     -moz-border-radius: 4px;
+          border-radius: 4px;
+}
+
+.tooltip-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+}
+
+.tooltip.top .tooltip-arrow {
+  bottom: 0;
+  left: 50%;
+  margin-left: -5px;
+  border-top-color: #284775;
+  border-width: 5px 5px 0;
+}
+
+.tooltip.right .tooltip-arrow {
+  top: 50%;
+  left: 0;
+  margin-top: -5px;
+  border-right-color: #284775;
+  border-width: 5px 5px 5px 0;
+}
+
+.tooltip.left .tooltip-arrow {
+  top: 50%;
+  right: 0;
+  margin-top: -5px;
+  border-left-color: #284775;
+  border-width: 5px 0 5px 5px;
+}
+
+.tooltip.bottom .tooltip-arrow {
+  top: 0;
+  left: 50%;
+  margin-left: -5px;
+  border-bottom-color: #284775;
+  border-width: 0 5px 5px;
+}

@@ -1,0 +1,363 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="author" content="Brett Duncan | Marketing | NEXTEP SYSTEMS" />
+    <meta name="viewport" content="width=device-width initial-scale=1.0 maximum-scale=1.0 user-scalable=yes" />
+
+    <title>Menus: Items User Guide</title>
+
+    <link type="text/css" rel="stylesheet" href="css/mynextep-user-manual.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/jquery.mmenu.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/addons/jquery.mmenu.dragopen.css" />
+
+    <script type="text/javascript" src="src/js/hammer.min.js"></script>
+
+    <script type="text/javascript" src="src/js/jquery.1.11.min.js"></script>
+    <script type="text/javascript" src="src/js/jquery.mmenu.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.dragopen.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.fixedelements.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            var $menu = $('nav#menu'),
+                $html = $('html, body');
+
+            $menu.mmenu({
+                dragOpen: true
+            });
+
+            $menu.find('li > a').on(
+                'click',
+                function (e) {
+                    var href = $(this).attr('href');
+
+                    //	if the clicked link is linked to an anchor, scroll the page to that anchor
+                    if (href.slice(0, 1) == '#') {
+                        $menu.one(
+                            'closed.mm',
+                            function () {
+                                setTimeout(
+                                    function () {
+                                        $html.animate({
+                                            scrollTop: $(href).offset().top
+                                        });
+                                    }, 10
+                                );
+                            }
+                        );
+                    }
+                }
+            );
+        });
+    </script>
+    <!-- This kills copy text features on the web page -->
+    <script type="text/JavaScript">
+        function killCopy(e) {
+            return false
+        }
+        function reEnable() {
+            return true
+        }
+        document.onselectstart = new Function("return false")
+        if (window.sidebar) {
+            document.onmousedown = killCopy
+            document.onclick = reEnable
+        }
+    </script>
+
+    <!-- This disables right-clicking to access select-all and copy features -->
+    <script type="text/JavaScript">
+        var message = "NoRightClicking";
+        function defeatIE() { if (document.all) { (message); return false; } }
+        function defeatNS(e) {
+            if
+                (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers) { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = defeatNS; }
+        else { document.onmouseup = defeatNS; document.oncontextmenu = defeatIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+</head>
+    <body>
+        <div id="page">
+            <div class="header FixedTop">
+                <a href="#menu"></a>
+                Menus: Items
+            </div>
+            <div class="subNav_wrapper">
+                <div class="subNav_menu">
+                    <ul>
+                        <li><a href="#section1">Overview</a></li>
+                        <li><a href="#section2">Create Items</a></li>
+                        <li><a href="#section3">Details</a></li>
+                        <li><a href="#section4">Recipe</a></li>
+                        <li><a href="#section5">Upsell</a></li>
+                        <li><a href="#section6">Attributes</a></li>
+                        <li><a href="#section7">UPC Codes</a></li>
+                        <li><a href="#section8">Nutrition</a></li>
+                        <li><a href="#section9">Inventory</a></li>
+                        <li><a href="#section10">Price Management</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mainTextWrapper">
+                <!-- Anchor Link -->
+                <h1><a class="anchor" name="section1">Menus: Items</a></h1>
+
+                <p>An overview of Item functions are located under the Menus Tab. Under normal circumstances, only one person at a time may be logged into the system and making changes. If multiple people try to sign in and make changes at the same time, they will overwrite each other’s data or changes. Click on “Items”.</p>
+
+                <p>From this view, there are several Functions available. You can enable or disable items by toggling the on/off switch to green/red. You can change prices by highlighting the value in the price field for the item, and then typing in a new value. You can also search for items by keyword, POSID, price, or category. From the main items screen, you can also bring up the previewer, publish your work to the system, or save your work to publish at a later time. The save function updates the previewer so that you can preview any changes made before you publish, to ensure accuracy.</p>
+
+                <!-- END SECTION ONE: Menus: Items Overview ===========------------- -->    
+
+                <!-- BEGIN SECTION TWO: Create Items =============--------------------- -->                
+
+                <h2><a class="anchor" name="section2">Create Items</a></h2>
+
+                <p>To add new items, click on “Add item”.</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myMenus-10.jpg" /><span><img class="big" src="images/myMenus-10.jpg"  /></span></li>
+                </ul>
+
+                <p>This brings up a blank screen for the creation of a new item. Note that there is a now a smaller navigation bar on the left containing text, details, recipe, etc. The text field is the first screen displayed when you click on “Add item”, or when you click on an item to modify it. There are several values on the text screen:</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/1-create-items-screen.jpg" /><span><img class="big" src="images/1-create-items-screen.jpg"  /></span></li>
+                </ul>
+
+                <p><b>Button Text</b> – This is the text that will show up on a kiosk when the item is placed on a menu. It is also the default field that the search function looks for..</p>
+
+                <p><b>POS Text</b> – This is the text that will show up on a POS menu when an item is placed on a menu. This is optional, as the POS Text will default to the Button Text when not entered.</p>
+
+                <p><b>Menu Board Text</b> – This is the text that will be displayed on a menu board when an item is added to a menu board. </p>
+
+                <p><b>Receipt Text</b> – This is the text that will be printed on a POS, kiosk, or online/mobile ordering receipt that is given to the customer.</p>
+
+                <p><b>Kitchen Text</b> – This is the text that will be printed on a kitchen printer that will be read by the kitchen staff as the food is being prepared.</p>
+
+                <p><b>Description</b> – A description of the item. This does not necessarily have to be filled in, but whatever information entered here will be displayed on the menu board or kiosk menu depending on the options purchased..</p>
+
+                <p><b>Menu Board Description</b> – Specifically for menu boards, any text entered here will override any text in the description field and be displayed on the menu board.</p>
+
+                <p>When initially populating these fields, whatever text you enter into the Button Text field will be copied into the other text fields. Additionally, Receipt Text and Kitchen Text fields are limited to 25 characters, so those may need to be abbreviated.</p>
+
+                <!-- END SECTION TWO: Create Items ===============----------------- -->    
+
+                <!-- BEGIN SECTION THREE: Details ===================------------- -->                 
+                <h2><a class="anchor" name="section3">Details</a></h2>
+
+                <p>This screen contains many values necessary for the item to behave correctly in the system.</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myMenus-11.jpg" /><span><img class="big" src="images/myMenus-11.jpg"  /></span></li>
+                </ul>
+
+                <p><b>POSID</b> – This is the primary (unique) identifier of the item. This identifier is used when placing the item on a menu, and can be searched when searching for an item in the system. The initial numbering convention is created by the NEXTEP Creative Team. After the initial build, it is up to the customer to follow and maintain that numbering system. A POSID can be any combination of up to 16 numbers and/or letters. The best practice is to group similar items into ranges, for example, condiments might be created in one range of numbers while entrées might use another set of numbers:</p>
+
+                <p>101 – ketchup		201 – hamburgers<br>
+                    102 – mustard		202 - hot dogs<br>
+                    103 – relish		203 – pizza</p>
+
+                <p>Another common practice is to append –X to denote the item as an “extra” item and –NO to indicate a “no” item. Example:</p>
+
+                <p>101-X – extra ketchup		101-NO – no ketchup<br>
+                    102-X – extra mustard		102-NO – no mustard<br>
+                    103-X – extra relish		103-NO – no relish</p>
+
+                <p>If the NEXTEP system is interfacing to another POS system such as InfoGenesis, Micros, Halo, etc., then the NEXTEP POSID absolutely MUST match the POSID in the system being interfaced to.</p>
+
+                <p><b>Price</b> – The price of the item</p>
+
+                <p><b>Image</b> – The image that will be assigned to the item when used on a kiosk menu.</p>
+
+                <p><b>Menu Board Image</b> – The image that will be assigned to the item when used on a menu board.</p>
+
+                <p><b>Coupon</b> – Coupon images can be kept on file in the system. If there is a coupon image selected for an item, a coupon will be printed along with the receipt when the item is selected.</p>
+
+                <p><b>Item Type</b> – This can be set to item or Modifier. An item is considered something that you sell, such as a sandwich, pizza, pasta, etc. A modifier would be something that modifies that item when it is being ordered. For instance, most condiments and sauces are considered modifiers unless they are sold on their own, in which case they would be items. The same can be said for toppings, which are also considered modifiers unless they are sold separately.</p>
+
+                <p>Generally, a modifier will be a free item or have a zero price, such as lettuce, tomatoes or ketchup on a hamburger. However, there are plenty of instances where a modifier could carry a price, such as when adding extra bacon or extra cheese. It is possible for an item like bacon to exist in the system twice, as both an item and as a modifier. You may be able to sell bacon on its own as an item, or have it added to a sandwich as a priced modifier.</p>
+
+                <p>Distinguishing between an item and a modifier is important, as the kiosk menus and kitchen receipts will not behave correctly unless the items are correctly classified.</p>
+
+                <p><b>Day Part</b> – The time of day that the item is usable/selectable/order-able (see Day Parts section for further explanation of this).</p>
+
+                <p><b>Build Group</b> – Controls the order in which modifiers are displayed on receipts. This is useful if you want modifiers to show up in a certain order on the receipt. For instance, if a sandwich is toasted, you may want that info to be displayed closer to the top of the receipt, so that toppings with adverse reactions to heat can be placed on the sandwich after it has gone through the toaster.</p>
+
+                <p><b>Category</b> – This is used primarily for reporting purposes. Categories can be created and assigned to items to classify them for the “Total Sales by Category” report and the “items Sold by Category” report (see Reports section for further info). Classifying items into categories can also assist with inventory forecasting.</p>
+
+                <p><b>Prep Time</b> – Used to calculate how long a customer’s wait time for their order may be. There is a smart “Prep Time” feature available that will calculate a customer’s expected wait time using real time fulfillment data. The system can average a number of orders together to create an expected wait time for the customer when they place their order. Any times entered into this field will factor into those wait times.</p>
+
+                <p><b>Upsell</b> – Flags the item as an upsell item, used primarily for reporting and on the dashboard.</p>
+
+                <p><b>Alcohol</b> – Flags the item as an alcohol item which is used to limit alcohol purchases in a single order, to hide alcohol menus from certain devices, or for sales tax purposes.</p>
+
+                <p><b>Employee Only</b> – Custom development required. This grants the ability to have employees order from the kiosk/POS and receive employee-only pricing.</p>
+
+                <p><b>Unit</b> – This is used for reporting purposes.</p>
+
+                <p><b>Discount</b> – This is used for reporting purposes.</p>
+
+                <p><b>Lookup Only</b> – Flags the item as an item that is not used on a menu, such as a UPC item. Correctly flagging these items will improve system startup times and overall performance.</p>
+
+                <p><b>Prev / Next</b>Prev / Next – This functionality is available all over mynextep.net. It basically lets you switch back and forth between items or menus or other screens without having to click “OK” and reload multiple pages. This can be a huge time saving feature.</p>
+
+
+                <!-- END SECTION THREE: Details ==============-------------- -->    
+
+                <!-- BEGIN SECTION FOUR: Recipe ========-------------- -->                 
+                <h2><a class="anchor" name="section4">Recipe</a></h2>
+
+                <p>The Recipe function gives you the ability to program ingredients into an item. This is useful in a couple of different ways, primarily for inventory control. When inventory is being tracked, you can program in exactly how much of a product is used in the creation of an item and have it automatically deducted or counted in inventory numbers when the item is ordered.</p>                
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myMenus-13.jpg" /><span><img class="big" src="images/myMenus-13.jpg"  /></span></li>
+                </ul>
+
+                <p>The second use for the recipe feature is in building menus. Many restaurant concepts have a “Build Your Own (BYO)” function that will allow a customer to build their own sandwich, pizza, salad, etc. By pre-programming ingredients into an item, those items can show up preselected on a menu as suggested toppings. </p>
+
+                <!-- END SECTION FOUR: Recipe ========-------------- --> 
+
+                <!-- BEGIN SECTION FIVE: Upsell =============---------- -->                 
+                <h2><a class="anchor" name="section5">Upsell</a></h2>
+
+                <p>This functionality is used on POS, kiosk &amp; online/mobile ordering menus. An upsell item can be attached to another item, which prompts an upsell opportunity on the POS or the kiosk menu when the item is selected. An example of this feature: A customer orders a certain type of meat from the system, and an accompanying cheese could be attached to that meat item, which would prompt a pop-up asking the customer if they would like to purchase the cheese as well giving them a yes/no option.</p>                
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myMenus-14.jpg" /><span><img class="big" src="images/myMenus-14.jpg"  /></span></li>
+                </ul>
+
+                <!-- END SECTION FIVE: Upsell =============---------- -->
+
+                <!-- BEGIN SECTION SIX: Attributes ========--------------------- -->                 
+                <h2><a class="anchor" name="section6">Attributes</a></h2>
+
+                <p>Many tasks are accomplished by adding certain attributes to items. These attributes may tell the system how to handle certain situations, when to print receipts, or let the system know to treat certain items differently.</p>                
+
+                <!-- END SECTION SIX: Attributes ========--------------------- -->
+
+                <!-- BEGIN SECTION SEVEN: UPC Codes ==============------------ -->                 
+                <h2><a class="anchor" name="section7">UPC Codes</a></h2>
+
+                <p>This is where you enter any UPC or SKU codes associated with an item. This functionality is used on Self-Order or Self-Checkout Kiosks. Most of the time, an item will only have one UPC code associated with it. However, there are instances where there may be multiple UPCs for an item.</p>  
+
+                <p>One such example is for promotional packaging. A 9-ounce bag of Doritos may have standard packaging, Super Bowl packaging, holiday packaging, or other promotional packaging, all with different UPC codes. However, the price of the item remains the same. This feature enables you to roll all of those UPCs into one item with one price instead of having to enter multiple items into the system.</p>
+                
+                <p>Another example for multiple UPCs would be prepackaged foods such as sandwiches, sushi, or snack cups. These items may have different flavors or ingredients or styles available, but could all be priced the same using multiple UPCs. A snack cup item could be created at a fixed price, and different flavors or mixtures could be added in under separate UPCs.</p>
+
+                <p>Bottled soda is another good example of using multiple UPCs attached to an item. The system gives you the ability to create a single item called Bottled Soda, and then attach all UPCs to that item, assuming you are going to be charging the same price for all bottled soda.</p>
+
+                <!-- END SECTION SEVEN: UPC Codes ==============------------ --> 
+
+                <!-- BEGIN SECTION EIGHT: Nutrition ==============------------ -->                 
+                <h2><a class="anchor" name="section8">Nutrition</a></h2>
+
+                <p>Nutritional information is required to be displayed on certain products in certain areas. This functionality allows you to input the nutritional information for an item, and then have it displayed on a menu board or kiosk menu. Many customers like to see this information as well to track diet, caloric intake, and amounts of commonly tracked nutritional values. <i>**This option must be purchased as a separate module.</i></p>  
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myMenus-15.jpg" /><span><img class="big" src="images/myMenus-15.jpg"  /></span></li>
+                </ul> 
+
+                <!-- END SECTION EIGHT: Nutrition ==============------------ -->
+
+                <!-- BEGIN SECTION NINE: Inventory ===========-------------- -->                 
+                <h2><a class="anchor" name="section9">Inventory</a></h2>
+
+                <p>This screen allows you to assign an item to an inventory class, and select what quantity to subtract from inventory when that item is selected/ordered (See Inventory section for further details).</p>  
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myMenus-16.jpg" /><span><img class="big" src="images/myMenus-16.jpg"  /></span></li>
+                </ul>     
+                
+                <p><b>Copying Items</b> – When entering multiple items with similar attributes, it may be desirable to copy an item and simply change the Text, POS ID and Price, rather than enter a number of items from scratch. This functionality can be found on the main items screen. Simply search for the item you wish to copy, click on the “Copy” link next to it, and the system will take you to a screen that is pre-populated with all of the information for that item. </p>
+                
+                <p>Please note that when you click “Copy”, you are not editing or doing anything with the actual item that you are copying from, rather you are creating a new item and editing its properties.</p>
+
+                <!-- END SECTION NINE: Inventory ===========-------------- -->
+
+                <!-- BEGIN SECTION TEN: Price Management ===-------------- -->
+                
+                <h2><a class="anchor" name="section10">Price Management</a></h2>
+
+                <p>From the Menus main screen, click on “Price Management”, underneath items.</p>  
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/Price_Management.JPG" /><span><img class="big" src="images/Price_Management.JPG"  /></span></li>
+                </ul>
+                
+                <p>Price management is very similar to working in the item master, however in price management, only a few tasks are able to be performed. In price management, you can only search for items, change prices, and switch items on and off.</p>
+                
+                <p>This module is also available separately from the item master, and access can be given to employees so that they have the ability to change prices and enable/disable items without having access to the other item properties.</p>
+                
+                <p>Price management functions are also included in the iNEXTEP iPhone app.</p>
+                
+                <p>Under normal circumstances, only one person at a time may be logged into the system and making changes. If multiple people try to sign in and make changes at the same time, they will overwrite each other’s data or changes. This is not the case when using price management, however.</p>
+                
+                <p>With price management, there is no need to publish. Simply clicking on save will update the system. This is the only way that two people can work in the system at the same time. One person might be able to work on menus and one person may be able to work on pricing. </p>
+                
+                <!-- END SECTION TEN: Price Management =====-------------- -->
+
+                <!-- END CONTENT AREA ===================================---------------------- -->               
+            </div>
+
+            <div class="footer FixedBottom">
+                Copyright &copy; 2014-2022 <span style="color: #f3a147;">NEXTEP SYSTEMS</span> | Need Support? Call <a href="tel:+1800229933" style="color: #f3a147; text-decoration: none;">866.654.4646</a>
+            </div>
+            <nav id="menu">
+                <ul>
+                    <li><a href="introduction.html">Introduction</a></li>
+                    <li><a href="myDashboard.html">Dashboard</a></li>
+                    <li><a href="myEmployees.html">Employees</a></li>
+                    <li><a href="myInventory.html">Inventory</a></li>
+                    <li><a href="myLocations.html">RevenueCenters</a></li>
+                    <li><a href="myMedia.html">Media</a></li>
+                    <li><a href="myMenus_Items.html">Menus: Items</a></li>
+                    <li><a href="myMenus_POS-Menus.html">Menus: POS Menus</a></li>
+                    <li><a href="myMenus_Kiosks-Online.html">Menus: Kiosk &amp; Online Ordering Menus</a></li>
+                    <li><a href="myMenus_Menu-Boards.html">Menus: Menu Boards</a></li>
+                    <li><a href="myMenus_DMDs.html">Menus: DMDs</a></li>
+                    <li><a href="myMenus_Day-Parts.html">Menus: Day Parts</a></li>
+                    <li><a href="myMenus_Save-Publish.html">Menus: Save &amp; Publish</a></li>
+                    <li><a href="myMenus_Previewing.html">Menus: Previewing</a></li>
+                    <li><a href="myOrderHistory.html">OrderHistory</a></li>
+                    <li><a href="myReports.html">Reports</a></li>
+                    <li><a href="mySupplies.html">Supplies</a></li>
+                    <li><a href="myResources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

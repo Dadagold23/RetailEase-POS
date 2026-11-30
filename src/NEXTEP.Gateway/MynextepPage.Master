@@ -1,0 +1,584 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MynextepPage.Master.cs" Inherits="NEXTEP.Gateway.MynextepPage" %>
+
+<%@ Register Assembly="NEXTEP.Gateway" Namespace="NEXTEP.Gateway.WebControls" TagPrefix="cc1" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="AjaxControlToolkit" %>
+<%@ Register Assembly="Telerik.Web.UI" Namespace="Telerik.Web.UI" TagPrefix="telerik" %>
+<%@ Register Src="WebControls/NotificationPrompt.ascx" TagName="NotificationPrompt" TagPrefix="uc1" %>
+<%@ Register Src="WebControls/CompanyDropdown.ascx" TagName="CompanyDropdown" TagPrefix="uc1" %>
+<%@ Register Src="WebControls/LocationDropdown.ascx" TagName="LocationDropdown" TagPrefix="uc1" %>
+<%@ Register Src="WebControls/LocationSupportLevel.ascx" TagName="LocationSupportLevel" TagPrefix="uc1" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+	<meta http-equiv="X-UA-Compatible" content="IE=9,chrome=1" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta id="pageLocation" name="pageLocation" content="" runat="server" />
+    <link href="/Images/Icons/apple-touch-icon-120x120.png" rel="apple-touch-icon" />
+    <link href="/Images/Icons/apple-touch-icon-152x152.png" rel="apple-touch-icon" sizes="152x152" />
+    <link href="/Images/Icons/apple-touch-icon-167x167.png" rel="apple-touch-icon" sizes="167x167" />
+    <link href="/Images/Icons/apple-touch-icon-180x180.png" rel="apple-touch-icon" sizes="180x180" />
+    <link href="/Images/Icons/icon-hires.png" rel="icon" sizes="192x192" />
+    <link href="/Images/Icons/icon-normal.png" rel="icon" sizes="128x128" />
+
+	<title>nextep</title>
+	<asp:Literal ID="defaultScriptAndStyles" runat="server"></asp:Literal>
+
+	<asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+
+
+</head>
+<body>
+	<form id="formMain" runat="server" defaultbutton="btnNone">
+		<asp:Button runat="server" ID="btnNone" UseSubmitBehavior="false" OnClientClick="return false" Style="display: none" />
+
+		<telerik:RadScriptManager ID="RadScriptManager1" runat="server" EnablePageMethods="true" OnAsyncPostBackError="RadScriptManager1_AsyncPostBackError" AsyncPostBackErrorMessage="Sorry, there was an error, please try aggain.">
+		</telerik:RadScriptManager>
+
+
+		<script type="text/javascript" lang="javascript">
+		    try {
+				/*global ajax handlers*/
+				Sys.WebForms.PageRequestManager.getInstance().add_beginRequest(beginRequestHandler);
+				Sys.WebForms.PageRequestManager.getInstance().add_endRequest(endRequestHandler)
+			}
+			catch (e) { }
+
+			function getRootPath() {
+				return window.location.href.substring(0, window.location.href.indexOf('/Web/'));
+			}
+
+			function getFolder() {
+				var rootPath = getRootPath() + '/';
+				var folder = window.location.href.replace(rootPath, '').split('/')[1];
+				return folder;
+			}
+
+            function getPage() {
+				var rootPath = getRootPath();
+				var path = window.location.protocol + "//" + window.location.host + window.location.pathname;
+                var page = path.replace(rootPath, '').split('/')[3];
+                return page;
+            }
+
+            var refreshMenusDelayExpired = function () {
+                try {
+                    if (localStorage.getItem('RefreshMenusWaitTime')) {
+                        localStorage.removeItem('RefreshMenusWaitTime');
+                    }
+                } catch (exception) {
+                    console.log(exception);
+                }
+
+                if (getFolder() == 'MenuManagement'
+                    || (getFolder() == "CustomerMaintenance" && getPage() == "Audit.aspx" && window.location.search.includes("tableName=LocationMenus"))
+                    || (getFolder() == "PriceManagement" && getPage() == "Items.aspx" && window.location.search.includes("tableName=LocationMenus"))
+                ) {
+                    window.location.href = getRootPath() + "/Web/MenuManagement/Menu.aspx?needRefresh=1";
+                }
+            };
+
+			var lockDelayExpired = function (username) {
+				let name = username;
+				if (!name) {
+                    try {
+						if (localStorage.getItem('LockOutUser')) {
+							name = localStorage.getItem('LockOutUser');
+                            localStorage.removeItem('LockOutUser');
+                        }
+                    } catch (exception) {
+                        console.log(exception);
+                    }
+				}
+			    toastr.error("Your Delay has expired. You are now being locked out of the menu by " + name);
+			    setTimeout(function () {
+			        try {
+			            if (localStorage.getItem('LockOutTime')) {
+			                localStorage.removeItem('LockOutTime');
+			            }
+			        } catch (exception) {
+			            console.log(exception);
+                    }
+
+                    window.location.href = getRootPath() + "/Web/MenuManagement/Menu.aspx?needRefresh=1";
+			    }, 5000);
+			};
+
+			var lockDelayExpiredForOwner = function () {
+			    toastr.success("The Menus are now locked.");
+			   
+                setTimeout(function () {
+                    try {
+                        if (localStorage.getItem('LockOutTimeOwner')) {
+                            localStorage.removeItem('LockOutTimeOwner');
+                        }
+                    } catch (exception) {
+                        console.log(exception);
+                    }
+
+                    window.location.href = getRootPath() + "/Web/MenuManagement/Menu.aspx?needRefresh=1";
+                }, 5000);
+			};
+
+			$(function () {
+
+				var timeoutID;
+                var timeoutIDForRefreshMenus;
+
+			    if ($.connection) {
+
+                    // Just incase we add other SignalR hubs later on.
+			        if ($.connection.lockOutHub) {
+			            // Declare a proxy to reference the hub.
+			            var lockout = $.connection.lockOutHub;
+
+			            lockout.client.broadcastLockoutMessage = function (name, message, delay, isDelaySeconds) {
+			                var encodedMsg = $('<div />').text(message).html();
+
+							toastr.warning(message);
+                            localStorage.setItem('LockOutUser', name);
+
+			                $("#lockingAlert").show();
+			                $('#lockingAlertMessage').empty();
+			                $('#lockingAlertMessage').append(encodedMsg);
+
+			                if (delay == 0) {
+			                    setTimeout(function () {
+			                                toastr.error("You are now being locked out of the menu by " + name + ".");
+			                        setTimeout(function () {
+                                        window.location.href = getRootPath() + "/Web/MenuManagement/Menu.aspx?needRefresh=1";
+			                        }, 5000);
+			                    }, 5000);
+			                }
+			                else {
+			                    var seconds = 0;
+			                    var milliseconds = 0;
+
+			                    if (!isDelaySeconds) {
+			                        seconds = (delay * 60);
+			                        milliseconds = (seconds * 1000);
+			                    }
+			                    else {
+			                        milliseconds = (delay * 1000);
+			                    }
+
+			                    localStorage.setItem('LockOutTime', ((new Date()).getTime() + milliseconds));
+
+			                    if (timeoutID != undefined) {
+			                        window.clearTimeout(timeoutID);
+			                    }
+
+			                    timeoutID = window.setTimeout(function () {
+			                        lockDelayExpired(name);
+			                    }, milliseconds);
+			                }
+			            };
+
+			            lockout.client.broadcastUnLockMessage = function (name, message, delay) {
+			                var encodedMsg = $('<div />').text(message).html();
+
+			                toastr.success(message);
+
+			                setTimeout(function () {
+                                window.location.href = getRootPath() + "/Web/MenuManagement/Menu.aspx?needRefresh=1";
+			                }, 5000);
+			            };
+
+			            lockout.client.broadcastLockoutPublishMessage = function (name, message) {
+			                var encodedMsg = $('<div />').text(message).html();
+
+			                toastr.success(message);
+
+			                setTimeout(function () {
+			                    location.reload();
+			                }, 5000);
+			            };
+
+			            lockout.client.broadcastLockoutMessageForOwner = function (name, message, delay) {
+			                var encodedMsg = $('<div />').text(message).html();
+
+			                toastr.success(message);
+
+			                if (delay == 0) {
+			                    setTimeout(function () {
+									toastr.error("The Menus are now locked.");
+                                    window.location.href = getRootPath() + "/Web/MenuManagement/Menu.aspx?needRefresh=1";
+			                    }, 5000);
+			                }
+			                else {
+			                    var seconds = (delay * 60);
+			                    var milliseconds = (seconds * 1000);
+
+			                    localStorage.setItem('LockOutTimeOwner', ((new Date()).getTime() + milliseconds));
+
+			                    if (timeoutID != undefined) {
+			                        window.clearTimeout(timeoutID);
+			                    }
+
+			                    timeoutID = window.setTimeout(function () {
+			                        lockDelayExpiredForOwner();
+			                    }, milliseconds);
+			                }
+						};
+
+						lockout.client.refreshMenus = function (message, delaySeconds) {
+							if (localStorage.getItem('RefreshMenusWaitTime')) {
+								return;
+                            }
+							toastr.warning(message);
+
+                            var milliseconds = delaySeconds * 1000;
+                            localStorage.setItem('RefreshMenusWaitTime', ((new Date()).getTime() + milliseconds));
+
+                            if (timeoutIDForRefreshMenus != undefined) {
+                                window.clearTimeout(timeoutIDForRefreshMenus);
+                            }
+
+                            timeoutIDForRefreshMenus = window.setTimeout(function () {
+                                refreshMenusDelayExpired();
+                            }, milliseconds);
+						};
+
+                        lockout.client.refreshSystemManagement = function (message) {
+                            toastr.success(message);
+
+                            if (getFolder() == 'SystemManagement' && getPage().indexOf('Menu.aspx') > -1) {
+                                setTimeout(function () {
+                                    window.location.href = getRootPath() + "/Web/SystemManagement/Menu.aspx";
+                                }, 5000);
+                            }
+                        };
+
+                        lockout.client.broadcastSuccessMessage = function (message) {
+                            toastr.success(message);
+						};
+
+                        lockout.client.broadcastWarningMessage = function (message) {
+                            toastr.warning(message);
+						};
+
+                        lockout.client.broadcastErrorMessage = function (message) {
+                            toastr.error(message);
+                        };
+
+			            try {
+			                if (localStorage.getItem('LockOutTime')) {
+			                    var finishTime = localStorage.getItem('LockOutTime');
+			                    var timeLeft = (finishTime - new Date());
+			                    timeoutID = window.setTimeout(function () {
+			                        lockDelayExpired(name);
+			                    }, timeLeft);
+			                }
+
+			                if (localStorage.getItem('LockOutTimeOwner')) {
+			                    var finishTime = localStorage.getItem('LockOutTimeOwner');
+			                    var timeLeft = (finishTime - new Date());
+			                    timeoutID = window.setTimeout(function () {
+			                        lockDelayExpiredForOwner();
+			                    }, timeLeft);
+							}
+
+                            if (localStorage.getItem('RefreshMenusWaitTime')) {
+								var refreshTime = localStorage.getItem('RefreshMenusWaitTime');
+								var timeLeft = (refreshTime - new Date());
+                                timeoutIDForRefreshMenus = window.setTimeout(function () {
+                                    refreshMenusDelayExpired();
+                                }, timeLeft);
+                            }
+			            } catch (e) {
+			                console.log(e);
+			            }
+			        }// $.connection.lockOutHub
+
+			        $.connection.hub.start().done(function () { });
+			    }
+
+			    $("#lockingAlert").hide();
+
+			    window.sessionTimeout = <%= Session.Timeout %>;
+			    window.initialSessionTimeout = <%= Session.Timeout %>;
+
+			    window.resetTimeOut = function() {
+			        window.sessionTimeout = window.initialSessionTimeout;
+			    }
+
+			    setInterval(function CheckSession() {
+			        window.sessionTimeout = window.sessionTimeout - 1;
+
+			        if (window.sessionTimeout <= 0)
+			        {
+			            toastr.error("Your Session has expired");
+
+			            setTimeout(function () {
+			                window.location = "/login.aspx";
+			            }, 5000);
+			        }
+			    }, 60000);
+
+			    Sys.Application.add_load(function () {
+			        window.sessionTimeout = <%= Session.Timeout %>;
+			    });
+			});
+
+        </script>
+
+		<div id="loaderContainer">
+		</div>
+
+		<div class="container" style="padding-left:0 !important; padding-right:0 !important;">
+				<div id="NotificationPnl" >
+                    <div id="lockingAlert" class="alert warning" style="display: none;">
+                        <div class="alert-body">
+                            <button type="button" class="close Dismissible">&times;</button>
+                            <div id="lockingAlertMessage"></div>
+                        </div>
+                    </div>
+					<asp:Repeater ID="TopAlerts" runat="server">
+						<ItemTemplate>
+							<div class="alert <%#DataBinder.Eval(Container.DataItem, "Type") %>" style="display: none;">
+								<div class="alert-body">
+									<button type="button" class="close <%#DataBinder.Eval(Container.DataItem, "Dismissible") %>" value="<%#DataBinder.Eval(Container.DataItem, "NotificationId") %>">&times;</button>
+									<%#DataBinder.Eval(Container.DataItem, "NotificationText") %>
+								</div>
+							</div>
+						</ItemTemplate>
+					</asp:Repeater>
+                    <asp:Repeater ID="CustomerNotificationRepeater" runat="server">
+						<ItemTemplate>
+							<div class="alert <%#DataBinder.Eval(Container.DataItem, "NotificationType") %>" style="display: none;">
+								<div class="alert-body">
+									<button type="button" class="close <%#DataBinder.Eval(Container.DataItem, "CanClose") %>" value="<%#DataBinder.Eval(Container.DataItem, "NotificationId") %>">&times;</button>
+									<%#DataBinder.Eval(Container.DataItem, "NotificationText") %>
+								</div>
+							</div>
+						</ItemTemplate>
+					</asp:Repeater>
+				</div>
+		</div>
+		<div id="header">
+			<div class="container">
+				<!-- Brand and toggle get grouped for better mobile display -->
+				<div class="row" id="headerContent" >
+					<div class="col-sm-12" style="text-align:right; text-wrap:none">
+
+						<div style="width:150px;display:inline-block">&nbsp;</div>
+						<a href="#" id="PageActivityIcon" class="headerText headerTextColor headerTextColorDark"></a>
+						<a href="#" runat="server" id="ShowAlertsBtn" class="headerText headerTextColor headerTextColorDark" title="Show Notifications" clientidmode="Static"></a>
+
+						 <asp:HyperLink NavigateUrl ="~/Web/myMessages/myMessage.aspx" runat="server" ID="urlMyMessage">
+						   <span class="glyphicon glyphicon-envelope" ></span>
+						   </asp:HyperLink>
+						   <asp:Label style ="font-size:12px" runat="server" ID="msgCount"  />&nbsp;
+					  
+                   
+                        
+						<ul style="margin-top: 15px; margin-left: 0; display: inline-block;list-style-type:none ">
+
+							<li class="dropdown" style="display:inline; padding-top:15px">
+
+								<a href="#" class="dropdown-toggle headerText headerTextColor headerTextColorDark" data-toggle="dropdown" role="button" aria-expanded="false">
+									<asp:Label ID="lblLoginName" runat="server" SkinID="header" CssClass="headerTextColor" ClientIDMode="Static"></asp:Label>
+									<span class="glyphicon  glyphicon-cog"></span>
+									<span class="caret headerTextColor headerTextColorDark"></span>
+								</a>
+								<ul class="dropdown-menu dropdown-menu-right" role="menu">
+									<li>
+										<asp:HyperLink ID="lnkLogOut" SkinID="header" runat="server" Text="Log Out" NavigateUrl="~/LogOut.aspx"></asp:HyperLink>
+									</li>
+									<li>
+										<asp:HyperLink ID="lnkChangePassword" SkinID="header" runat="server" Text="My Account" NavigateUrl="~/Web/Account/AccountSettings.aspx" />
+									</li>
+									<li>
+										<asp:HyperLink ID="lnkSoftwareLicensing" SkinID="header" runat="server" Text="Software Maintenance" NavigateUrl="~/Web/Account/SoftwareLicensing.aspx">
+											<asp:Image ID="imgAlert" runat="server" ImageUrl="~/Images/softwarealert.gif" Height="16px" Width="16px" />
+										</asp:HyperLink>
+									</li>
+									<li>
+										<asp:HyperLink ID="lnkUserManual" SkinID="header" runat="server" Target="_blank" NavigateUrl="~/Web/UserManual/introduction.html" Text="User Manual"></asp:HyperLink>
+									</li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+			</div>
+		</div>
+		<asp:Panel ID="pnlHeader" runat="server" CssClass="nexHeader" Visible="false" ClientIDMode="Static"  >
+			<div class="container">
+				<div class="row">
+                 	<div class="col-xs-12" style="text-align:right; vertical-align:middle">
+                        <div class="locationSupport" style="text-wrap:none;width: 50%; text-align: center;">&nbsp;<uc1:LocationSupportLevel ID="lsl" runat="server" /></div>
+						<ul style="list-style: none; display: inline-block; margin-top:5px ">
+							<li class="dropdown headerText headerTextColor" >
+								<a href="#" class="dropdown-toggle headerText headerTextColor"  data-toggle="dropdown" role="button" aria-expanded="false" >
+									<asp:Label ID="Label1" runat="server" SkinID="header" ClientIDMode="Static">Customer&nbsp;</asp:Label>
+									<span class="glyphicon glyphicon-edit"></span>
+									<span class="caret"></span>
+								</a>
+								<ul class="dropdown-menu dropdown-menu-right" role="menu">
+									<li>
+										<asp:HyperLink ID="lnkSystemMan" SkinID="header" runat="server" Text="System Management" NavigateUrl="~/Web/SystemManagement/Menu.aspx" />
+									</li>
+									<li>
+										<asp:HyperLink ID="lnkCusMaint" SkinID="header" runat="server" Text="Customer Maintenance" NavigateUrl="~/Web/CustomerMaintenance/Default.aspx" />
+									</li>
+									<li>
+										<asp:HyperLink ID="lnkMessages" SkinID="header" runat="server" NavigateUrl="~/Web/CustomerMaintenance/Messages.aspx" Text="Messages"></asp:HyperLink>
+									</li>
+									<li>
+										<asp:HyperLink ID="lnkNotifications" SkinID="header" runat="server" NavigateUrl="~/Web/CustomerMaintenance/Notifications.aspx" Text="Notifications"></asp:HyperLink>
+									</li>
+									<li>
+										<asp:hyperlink runat="server" id="lnkReportUsage" skinid="header" text="Report Usage" navigateurl="~/Web/Reporting/ReportUsage.aspx" />
+									</li>
+									<li>
+										<asp:hyperlink runat="server" id="lnkScheduledReportMaintenance" skinid="header" text="Scheduled Reports" navigateurl="~/Web/Reporting/ScheduledReportMaintenance.aspx" />
+									</li>
+									<li>
+										<asp:LinkButton ID="lnkShowTheme" SkinID="header" runat="server" OnClick="lnkShowTheme_Click" Text="Show Theme"></asp:LinkButton>
+									</li>
+                                    <li>
+										<asp:HyperLink ID="lnkSoftwareUpdates" SkinID="header" runat="server" NavigateUrl="~/Web/SoftwareUpdatesManagement/default.aspx" Text="Software Updates"></asp:HyperLink>
+									</li>
+									<li>
+										<asp:HyperLink ID="lnkDashboard" SkinID="header" runat="server" Text="Universal Dashboard" NavigateUrl="~/Web/Universe/Dashboard.aspx" />
+									</li>
+									<li>
+										<asp:HyperLink ID="lnkUsers" SkinID="header" runat="server" NavigateUrl="~/Web/CustomerMaintenance/Users.aspx?search=1" Text="Users"></asp:HyperLink>
+									</li>
+									<li>
+										<asp:HyperLink ID="lnkWorkAuthorization" SkinID="header" runat="server" NavigateUrl="~/Web/NextepForms/WorkAuthorization.aspx" Text="WA Form"></asp:HyperLink>
+									</li>
+									<li>
+										<asp:HyperLink ID="lnkWhitelist" SkinID="header" runat="server" NavigateUrl="~/Web/WhitelistManagement/Whitelist.aspx" Text="Whitelist"></asp:HyperLink>
+									</li>
+								</ul>
+							</li>
+						</ul>
+						<uc1:CompanyDropdown ID="cdd" runat="server" CompanyNotesApplication="None" OnCompanySelected="cdd_CompanySelected" />
+					</div>
+
+				</div>
+			</div>
+		</asp:Panel>
+
+		<div class="container" id="bcloc">
+			<div class="row">
+				<div class="col-sm-6" style="vertical-align:text-top; text-align:left; ">
+					<ul style="list-style-type: none; display: inline; padding:0px; text-align:left ">
+						<li class="dropdown" style="display:inline; vertical-align:text-top; list-style:none;">
+							<a id="navMenu" href="#" class="dropdown-toggle pathNodes"
+								style="vertical-align:text-top; vertical-align:middle; border:solid;border-radius:5px; border-width:1px; margin:1px 0 1px 0;padding: 0 5px 0 5px"
+									data-toggle="dropdown" role="button" aria-expanded="false">
+								<asp:Label ID="lblCurrentMenu" runat="server"  Text="Navigate"></asp:Label>
+								<span class="glyphicon glyphicon-chevron-down" style="top:5px; padding:0;" ></span>
+							</a>
+							<ul class="dropdown-menu" role="menu">
+								<asp:Repeater ID="menuRep" runat="server">
+									<ItemTemplate>
+										<li>
+											<a href="<%#DataBinder.Eval(Container.DataItem, "url") %>"><%#DataBinder.Eval(Container.DataItem, "title") %></a>
+										</li>
+									</ItemTemplate>
+								</asp:Repeater>
+							</ul>
+						</li>
+					</ul>
+					&nbsp;&nbsp;&nbsp;
+					<asp:ImageButton ID="btnMenuWaiting" runat="server" ImageUrl="~/Images/SavedCopy.gif" CausesValidation="false" Visible="false" ToolTip="Menu published, waiting for confirmation from the site." />
+					<asp:ImageButton ID="btnMenuCopy" runat="server" ImageUrl="~/Images/Pending.png" CausesValidation="false"  Visible="false" ToolTip="Menu update" />
+					<asp:ImageButton ID="btnSystemManagementPublishWaiting" runat="server" ImageUrl="~/Images/SavedCopy.gif" CausesValidation="false" Visible="false" ToolTip="System management published, waiting for confirmation from the site." />
+					<cc1:SiteMapPath ID="SiteMapPath" runat="server"
+						Font-Size="0.8em" PathSeparator=" :: " >
+						<PathSeparatorStyle CssClass="pathNodes" />
+						<CurrentNodeStyle CssClass="pathNodes" />
+						<NodeStyle CssClass="pathNodes" />
+						<RootNodeStyle CssClass="pathNodes" />
+					</cc1:SiteMapPath>
+				</div>
+				<div id="locationColumn" class="col-sm-6" >
+                    <%--<asp:DropDownList ID="ddlCompanies" runat="server" CssClass="ddl" Width="301px" AutoPostBack="True" onselectedindexchanged="ddl_UpdateCompany" OnChange="ShowLoading('Loading Company', 0, this);"></asp:DropDownList>--%>
+                    <div id="companydiv" runat="server">
+                         <asp:Label ID="lblCompany" runat="server" CssClass="pathNodes" Text="Company:"  />&nbsp;
+                         <telerik:RadComboBox runat="server" ID="cmbCompanies"
+                                EmptyMessage=""
+                                MaxHeight="600px"
+                                SortCaseSensitive="true"
+                                MarkFirstMatch="true"
+                                EnableLoadOnDemand="true"
+                                EnableItemCaching="false"
+                                ErrorMessage="An error has occurred. Ensure that you are still logged in."
+                                ShowMoreResultsBox="true"
+                                EnableVirtualScrolling="false"
+
+                                HighlightTemplatedItems="true"
+                                AppendDataBoundItems="false"
+                                DataTextField="CompanyName"
+                                DataValueField="CompanyId"
+
+                                EnableEmbeddedSkins="false"
+                                Skin="NEXTEP"
+
+                                IsCaseSensitive="false"
+
+                                ViewStateMode="Enabled"
+                                AutoPostBack="true"
+
+                                OnSelectedIndexChanged="ddl_UpdateCompany"
+                                OnClientSelectedIndexChanged="cmbCompanies_IndexChanged"
+
+                                DropDownWidth="280px"
+
+                                CssClass="locationDropdown">
+                            </telerik:RadComboBox>
+                        </div>
+                    <uc1:LocationDropdown ID="loc" runat="server" OnLocationSelected="loc_LocationSelected" />
+				</div>
+			</div>
+
+		</div>
+
+		<div class="container" id="contentTop">
+			<asp:ContentPlaceHolder ID="cphContentTop" runat="server"></asp:ContentPlaceHolder>
+		</div>
+
+		<div class="container containerOverride notificationOverride" id="main">
+			<asp:UpdatePanel runat="server" ID="up">
+				<ContentTemplate>
+					<uc1:NotificationPrompt ID="np" runat="server" />
+					<asp:ContentPlaceHolder ID="cphu" runat="server"></asp:ContentPlaceHolder>
+				</ContentTemplate>
+			</asp:UpdatePanel>
+
+			<asp:ContentPlaceHolder ID="cph" runat="server"></asp:ContentPlaceHolder>
+		</div>
+
+		 <div class="container">
+			<div class="row">
+				<div class="col-md-12">
+					<asp:UpdateProgress ID="prog" runat="server" AssociatedUpdatePanelID="up">
+						<ProgressTemplate>
+							Loading...<asp:Image ID="pi" runat="server" Style="margin: auto;" ImageUrl="~/Images/processingbar.gif" AlternateText="" />
+						</ProgressTemplate>
+					</asp:UpdateProgress>
+				 </div>
+			</div>
+		</div>
+
+		<div id="footer">
+			<div id="footerContent">
+                <span class="privacy-text copyrightText"><a style="color:white; margin-right: 15px;" href="https://www.nextepsystems.com/privacy" target="_blank">Privacy Policy</a></span>
+				<span class="copyrightText">Copyright 2007 - 2022. <a style="color:white" href="http://www.nextepsystems.com" target="_blank">NEXTEP SYSTEMS - A Global Payments Company</a>. All rights reserved.</span>
+				<span class="fr copyrightText"><a href="~/Licenses.html" target="_blank" runat="server"><span class="headerTextColor">Licenses</span></a></span>
+			</div>
+		</div>
+
+
+	</form>
+</body>
+
+<asp:ContentPlaceHolder ID="afterbody" runat="server"></asp:ContentPlaceHolder>
+
+</html>

@@ -1,0 +1,15 @@
+﻿@using NEXTEP.Gateway.Areas.DashBoard.Models
+@model LaborPercentageViewModel
+<div class="media">
+    <div class="media-body">
+        <div class="row">
+                <div class="col-xs-12 text-center" style="white-space: nowrap;">
+                    <div class="beastieHeading">
+                        @Html.DisplayFor(m => m.LaborPercentageString)
+                    </div>
+                    <div class="beastieSubHeading">(@Html.DisplayFor(m => m.LaborCost) / @Html.DisplayFor(m => m.TotalSales))</div>
+                </div>
+            </div>
+        </div>
+    </div>
+

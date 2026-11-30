@@ -1,0 +1,34 @@
+﻿<THEME id="" mediapath="" quantityfilename="Quantity Popup"  >
+	<POPUPS mediafolder="Other\Assets" hitshield="Popup-Hit-Shield.swf">
+		<POPUP id="weight" filename="Popup-Weight.swf" x="0" y="0"></POPUP>
+		<POPUP id="weightother" filename="Popup-Weight-Other.swf" x="210" y="215"></POPUP>
+		<POPUP id="quantity" filename="Popup-Quantity.swf" x="210" y="215"></POPUP>
+		<POPUP id="cancelorder" filename="Popup-Yes-No.swf" x="210" y="215" ></POPUP>
+		<POPUP id="removeitem" filename="Popup-Yes-No.swf" x="210" y="215" ></POPUP>
+	</POPUPS>
+	<PHASE id="splash" >
+		<MOVIECLIP id="splashbg" mediafolder="Other" />
+	</PHASE>
+	<PHASE id="previousorders" >
+		<MOVIECLIP id="orderbg" mediafolder="Other" filename="Standardbg.swf" />
+		<MOVIECLIP id="previousorders" mediafolder="Other\Assets" filename="PreviousOrders.swf" />
+	</PHASE>
+	<PHASE id="ordering" >
+		<MOVIECLIP id="orderbg" mediafolder="Other" filename="Standardbg.swf" />
+		<MOVIECLIP id="controlbuttons" mediafolder="Other\Assets" >
+			<BUTTON id="additem" mediafolder="Other\Assets" filename="Button-AddItem.swf" x="4" y="680" />
+			<BUTTON id="back" mediafolder="Other\Assets" filename="Button-Back.swf" x="4" y="680" />
+			<BUTTON id="cancel" mediafolder="Other\Assets" filename="Button-Cancel.swf" x="402" y="680" />
+			<BUTTON id="continue" mediafolder="Other\Assets" filename="Button-Continue.swf" x="785" y="680" />
+			<BUTTON id="done" mediafolder="Other\Assets" filename="Button-Done.swf" x="785" y="680" />
+		</MOVIECLIP>
+		<MOVIECLIP id="template" />
+		<MOVIECLIP id="ad" />
+		<MOVIECLIP id="receipt" mediafolder="Other\Assets" filename="Receipt.swf" />
+		<MOVIECLIP id="popuptemplate" />
+	</PHASE>
+	<PHASE id="menuboard" >
+		<MOVIECLIP id="orderbg" mediafolder="Other" filename="Menuboard-Standardbg.swf" />
+		<MOVIECLIP id="template" mediafolder="MenuBoards" />
+	</PHASE>
+</THEME>

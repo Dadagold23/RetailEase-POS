@@ -1,0 +1,23 @@
+﻿/* used by the flash controls for styling */
+.companydropdown {
+	font-family: 'Roboto', Arial, Sans-Serif;
+	font-size: 10px;
+	width: 150px;
+}
+
+.buttons
+{
+	background-color: #FFFBFF;
+	border-color: #CCCCCC;
+	border: solid, 1px, #CCCCCC;
+	color: #284775;
+	font-family: 'Roboto', Arial, Sans-Serif;
+	font-size: 8pt;		
+}
+
+.ImagePreview 
+{
+	background-color:Gray;
+	filter:alpha(opacity=1);
+	vertical-align:middle;
+}

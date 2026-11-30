@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="author" content="Brett Duncan | Marketing | NEXTEP SYSTEMS" />
+    <meta name="viewport" content="width=device-width initial-scale=1.0 maximum-scale=1.0 user-scalable=yes" />
+
+    <title>Menus: Save &amp; Publish User Guide</title>
+
+    <link type="text/css" rel="stylesheet" href="css/mynextep-user-manual.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/jquery.mmenu.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/addons/jquery.mmenu.dragopen.css" />
+
+    <script type="text/javascript" src="src/js/hammer.min.js"></script>
+
+    <script type="text/javascript" src="src/js/jquery.1.11.min.js"></script>
+    <script type="text/javascript" src="src/js/jquery.mmenu.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.dragopen.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.fixedelements.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            var $menu = $('nav#menu'),
+                $html = $('html, body');
+
+            $menu.mmenu({
+                dragOpen: true
+            });
+
+            $menu.find('li > a').on(
+                'click',
+                function (e) {
+                    var href = $(this).attr('href');
+
+                    //	if the clicked link is linked to an anchor, scroll the page to that anchor
+                    if (href.slice(0, 1) == '#') {
+                        $menu.one(
+                            'closed.mm',
+                            function () {
+                                setTimeout(
+                                    function () {
+                                        $html.animate({
+                                            scrollTop: $(href).offset().top
+                                        });
+                                    }, 10
+                                );
+                            }
+                        );
+                    }
+                }
+            );
+        });
+    </script>
+    <!-- This kills copy text features on the web page -->
+    <script type="text/JavaScript">
+        function killCopy(e) {
+            return false
+        }
+        function reEnable() {
+            return true
+        }
+        document.onselectstart = new Function("return false")
+        if (window.sidebar) {
+            document.onmousedown = killCopy
+            document.onclick = reEnable
+        }
+    </script>
+
+    <!-- This disables right-clicking to access select-all and copy features -->
+    <script type="text/JavaScript">
+        var message = "NoRightClicking";
+        function defeatIE() { if (document.all) { (message); return false; } }
+        function defeatNS(e) {
+            if
+                (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers) { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = defeatNS; }
+        else { document.onmouseup = defeatNS; document.oncontextmenu = defeatIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+</head>
+    <body>
+        <div id="page">
+            <div class="header FixedTop">
+                <a href="#menu"></a>
+                Menus: Save &amp; Publish
+            </div>
+            
+            <div class="subNav_wrapper">
+                <div class="subNav_menu">
+                    <ul>
+                        <li><a href="#section1">Overview</a></li>
+                        <li><a href="#section2">Publishing</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mainTextWrapper">
+                <h1><a class="anchor" name="section1">Menus: Save &amp; Publish</a></h1>
+
+                <p>When you are finished editing items, menus, DMDs, or otherwise making changes to data in the system, you must save or publish for those items to be written to the system. Nothing you do on the website is Auto-saved as you go along. So it is definitely advisable to save often.</p>
+                
+                <p>Saving and/or Publishing can be done from multiple areas within Menus, including items, POS menus, Kiosk menus, menu boards, and DMDs. To save your work, simply click on the SAVE button, usually in the bottom right corner of the screen. A message will pop up to confirm the action, click OK.</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/save-changes.jpg" /><span  id="first"><img class="big" src="images/save-changes.jpg"  /></span></li>
+                </ul>
+
+                <p>After a save, the system redirects you back to the main screen of Menus. As a confirmation that your work was saved, there will be a Delta symbol (Triangle) next to the Menus tab on the navigation pane.</p>
+                
+                <p>Simply saving your work does not update the physical, customer-facing components of your solution. However, changes made will appear in the Previewer, which is useful for viewing changes before taking them live. To update the system and have your changes posted to your physical components, you must publish.</p>
+
+                <!-- END SECTION ONE: Overview ===========------------- -->    
+
+                <!-- BEGIN SECTION TWO: Publishing =====----- -->                
+
+                <h2><a class="anchor" name="section2">Publishing</a></h2>
+
+                <p>To publish your work down to the physical devices from the cloud, you must click publish, located on the main screen of the various components of Menus. It is typically located in the lower right corner. When you click publish, the system actually does a save first, and then it publishes. So when you click publish, you will see a confirmation message, Click OK.</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/save-and-publish.jpg" /><span><img class="big" src="images/save-and-publish.jpg"  /></span></li>
+                </ul>
+
+                <p>The system has just saved your information, you will see the triangle, and it is now asking you to confirm that you want to publish. </p>
+                
+                <p>Click OK again, the system will take up to a minute to publish the data down to the devices, and then you will return to the main Menus screen again.</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/save-publish-1.jpg" /><span><img class="big" src="images/save-publish-1.jpg"  /></span></li>
+                </ul>
+                
+                <p>A publish will also cause all of the physical devices to reload and update, a process which only takes 2-3 seconds. This can be done during live service as well, if a customer or cashier is in the middle of placing order, the update will take effect after they complete the order; It will not interrupt current orders.</p>
+                
+                <!-- END SECTION TWO: Publishing =====----- -->  
+
+            </div>
+
+            <div class="footer FixedBottom">
+                Copyright &copy; 2014-2022 <span style="color: #f3a147;">NEXTEP SYSTEMS</span> | Need Support? Call <a href="tel:+1800229933" style="color: #f3a147; text-decoration: none;">866.654.4646</a>
+            </div>
+            <nav id="menu">
+                <ul>
+                    <li><a href="introduction.html">Introduction</a></li>
+                    <li><a href="myDashboard.html">Dashboard</a></li>
+                    <li><a href="myEmployees.html">Employees</a></li>
+                    <li><a href="myInventory.html">Inventory</a></li>
+                    <li><a href="myLocations.html">RevenueCenters</a></li>
+                    <li><a href="myMedia.html">Media</a></li>
+                    <li><a href="myMenus_Items.html">Menus: Items</a></li>
+                    <li><a href="myMenus_POS-Menus.html">Menus: POS Menus</a></li>
+                    <li><a href="myMenus_Kiosks-Online.html">Menus: Kiosk &amp; Online Ordering Menus</a></li>
+                    <li><a href="myMenus_Menu-Boards.html">Menus: Menu Boards</a></li>
+                    <li><a href="myMenus_DMDs.html">Menus: DMDs</a></li>
+                    <li><a href="myMenus_Day-Parts.html">Menus: Day Parts</a></li>
+                    <li><a href="myMenus_Save-Publish.html">Menus: Save &amp; Publish</a></li>
+                    <li><a href="myMenus_Previewing.html">Menus: Previewing</a></li>
+                    <li><a href="myOrderHistory.html">OrderHistory</a></li>
+                    <li><a href="myReports.html">Reports</a></li>                   
+                    <li><a href="mySupplies.html">Supplies</a></li>
+                    <li><a href="myResources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

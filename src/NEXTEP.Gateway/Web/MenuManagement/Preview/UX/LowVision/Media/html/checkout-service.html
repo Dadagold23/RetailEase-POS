@@ -1,0 +1,41 @@
+﻿<div class="form container">
+	<form id="checkout-service-form">
+		<div class="form-group amountdue table-responsive form">
+			<div class="form-header">Checkout</div>
+			<div class="amount-due">Amount Due: <span data-bind="text:amountdue"></span></div>
+			<select id="preferredDate" name="preferredDate" class="form-control input-sm required" data-bind="options: fulfillmentDates, value: selectedDate, visible: openpickuptimeupfront()==false"></select>
+			<select id="preferredTime" name="preferredTime" class="form-control input-sm required" data-bind="options: fulfillmentTimes, optionsText: 'display', optionsValue: 'value',  value: selectedTime, visible: openpickuptimeupfront()==false"></select>
+			<textarea id="specialInstructions" name="specialInstructions" class="form-control input-sm" rows="5" data-bind="value: specialInstructions" placeholder="Special Instructions"></textarea>
+		</div>
+		<div class="form-group table-responsive form box">
+			<!-- <div class="form-header">Contact Information </div> -->
+			<input type="text" id="firstName" name="firstName" class="form-control input-sm required" data-bind="value: firstname" placeholder="First Name">
+			<input type="text" id="lastName" name="lastName" class="form-control input-sm required" data-bind="value: lastname" placeholder="Last Name">
+			<input type="text" id="email" name="email" class="form-control input-sm" data-bind="value: email" placeholder="e-mail" />
+			<input type="text" id="phone" name="phone" class="form-control input-sm" data-bind="value: phone" placeholder="Phone" />
+			<input type="text" id="mobile" name="mobile" class="form-control input-sm" data-bind="value: sms" placeholder="SMS Notification Number" />
+			<input type="text" id="address1" name="address1" class="form-control input-sm" data-bind="value: address1" placeholder="Street" />
+			<input type="text" id="address2" name="address2" class="form-control input-sm" data-bind="value: address2" placeholder="Apt, Suite, etc." />
+			<input type="text" id="city" name="city" class="form-control input-sm" data-bind="value: city" placeholder="City" />
+			<select id="state" name="state" class="form-control input-sm" data-bind="options: states, optionsText: 'name', optionsValue: 'state', value: selectedState, optionsCaption :  'Select State...'"></select>
+			<input type="text" id="zip" name="zip" class="form-control input-sm" data-bind="value: zip" placeholder="Zip" />
+		</div>
+	</form>
+</div>
+<div id="clip-footer">
+    <div class="footer-top">
+        <div class="footer-left"></div>
+        <div class="footer-right"></div>
+	</div>
+	<div id="controlbuttons" role="navigation">
+		<div class="col-xs-4 col-sm-4 col-lg-4 control-button-left">
+			<button id="ctrl-back" onclick="_iorderfast.ordering.start()" type="button" class="control-button control-button-back">BACK</button>
+		</div>
+		<div class="col-xs-4 col-sm-4 col-lg-4 control-button-center">
+			<button id="ctrl-cancel" onclick="_iorderfast.ordering.cancelOrderPrompt()" data-toggle="modal" type="button" class="control-button control-button-cancel">CANCEL</button>
+		</div>
+		<div class="col-xs-4 col-sm-4 col-lg-4 control-button-right">
+			<button id="ctrl-submit" onclick="_iorderfast.checkoutService.validate()" type="button" class="control-button control-button-submit">NEXT</button>
+		</div>
+	</div>
+</div>

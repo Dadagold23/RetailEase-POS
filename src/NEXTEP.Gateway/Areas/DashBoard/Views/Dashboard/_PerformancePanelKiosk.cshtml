@@ -1,0 +1,74 @@
+﻿@model NEXTEP.Gateway.Areas.DashBoard.Models.PerformancePanelKioskViewModel
+
+<div class="media">
+    <div class="media-body">
+        <div id="pnlMetrics" class="beastieText">
+            <table id="tblPerformanceMetrics">
+                <tr>
+                    <td class="left">
+                        @Html.LabelFor(model => model.DailyVolume)
+                    </td>
+                    <td class="right">
+                        @Html.DisplayFor(model => model.DailyVolume)
+                    </td>
+                </tr>
+                <tr>
+                    <td class="left">
+                        @Html.LabelFor(model => model.Upsell)
+                    </td>
+                    <td class="right">
+                        @Html.DisplayFor(model => model.Upsell)
+                    </td>
+                </tr>
+                <tr>
+                    <td class="left">
+                        @Html.LabelFor(model => model.Transactions)
+                    </td>
+                    <td class="right">
+                        @Html.DisplayFor(model => model.Transactions)
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        @Html.LabelFor(model => model.AverageTransactionSize)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => model.AverageTransactionSize)
+                    </td>
+                </tr>
+                @if (Model.AverageTransactionTime > 0)
+                {
+                    <tr>
+                        <td>
+                            @Html.LabelFor(model => model.AverageTransactionTime)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(model => model.AverageTransactionTime)
+                            <span>SEC</span>
+                        </td>
+                    </tr>
+                }
+                @if (Model.ShowDeviceTemps)
+                {
+                    foreach (NEXTEP.Gateway.Common.API.Dash.DeviceTemperature temp in Model.DeviceTemperatures)
+                    {
+                        <tr>
+                            <td>
+                                <label>TEMP: @temp.Device</label>
+                            </td>
+                            <td>
+                                <span class="temperature" style="background-color: @temp.BackColor ; padding:3px; color: @temp.ForeColor " data-valid="@temp.TemperatureRangeValid" data-low="@temp.LowTemp" data-high="@temp.HighTemp" data-toggle="tooltip" title="Temp reading @temp.TimeStamp" data-placement="right">@temp.Temperature &deg;</span>
+                            </td>
+                        </tr>
+                    }
+                }
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('[data-toggle="tooltip"]').tooltip()
+    })
+</script>

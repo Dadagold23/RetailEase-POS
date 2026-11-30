@@ -1,0 +1,14 @@
+﻿@model NEXTEP.Gateway.Areas.DashBoard.Models.TransactionCountPanelViewModel
+
+<div class="media">
+    <div class="media-body">
+        <div id="transactioncount-container">
+            <div class="beastieHeading text-center">
+                @Html.DisplayFor(model => model.TransactionCount) Orders
+            </div>
+            <div class="beastieSubHeading text-center">
+                (Versus @Html.DisplayFor(model => model.TransactionCountLastWeek) this Time Last Week)
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="author" content="Brett Duncan | Marketing | NEXTEP SYSTEMS" />
+    <meta name="viewport" content="width=device-width initial-scale=1.0 maximum-scale=1.0 user-scalable=yes" />
+
+    <title>Dashboard User Guide</title>
+
+    <link type="text/css" rel="stylesheet" href="css/mynextep-user-manual.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/jquery.mmenu.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/addons/jquery.mmenu.dragopen.css" />
+
+    <script type="text/javascript" src="src/js/hammer.min.js"></script>   
+    <script type="text/javascript" src="src/js/jquery.1.11.min.js"></script>
+    <script type="text/javascript" src="src/js/jquery.mmenu.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.dragopen.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.fixedelements.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            var $menu = $('nav#menu'),
+                $html = $('html, body');
+
+            $menu.mmenu({
+                dragOpen: true
+            });
+
+            $menu.find('li > a').on(
+                'click',
+                function (e) {
+                    var href = $(this).attr('href');
+
+                    //	if the clicked link is linked to an anchor, scroll the page to that anchor
+                    if (href.slice(0, 1) == '#') {
+                        $menu.one(
+                            'closed.mm',
+                            function () {
+                                setTimeout(
+                                    function () {
+                                        $html.animate({
+                                            scrollTop: $(href).offset().top
+                                        });
+                                    }, 10
+                                );
+                            }
+                        );
+                    }
+                }
+            );
+        });
+    </script>
+    <!-- This kills copy text features on the web page -->
+    <script type="text/JavaScript">
+        function killCopy(e) {
+            return false
+        }
+        function reEnable() {
+            return true
+        }
+        document.onselectstart = new Function("return false")
+        if (window.sidebar) {
+            document.onmousedown = killCopy
+            document.onclick = reEnable
+        }
+    </script>
+
+    <!-- This disables right-clicking to access select-all and copy features -->
+    <script type="text/JavaScript">
+        var message = "NoRightClicking";
+        function defeatIE() { if (document.all) { (message); return false; } }
+        function defeatNS(e) {
+            if
+                (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers) { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = defeatNS; }
+        else { document.onmouseup = defeatNS; document.oncontextmenu = defeatIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+
+</head>
+    <body>
+        <div id="page">
+            <div class="header FixedTop">
+                <a href="#menu"></a>
+                Dashboard
+            </div>
+
+
+            <div class="mainTextWrapper">
+                <h1>Dashboard</h1>
+
+                <p>Dashboard is a grouping of useful pieces of information, measured in real time. The dashboard is visible both from mynextep.net, and the iNEXTEP iPhone application.</p>
+
+                <p>Security roles control which POS tasks can be performed by employees. This is done by first creating a security role, and then choosing a group of tasks (by checking the applicable boxes) that someone in that role should be able to perform. That security role is then assigned to the employee when their profile is created (see Employee section).</p>
+                <p><b>Control Panel</b> – This is the master switch panel for the system. From here you have the ability to switch on or switch off individual devices, or the whole system. It also gives you real time status of the individual devices. From here you will be notified whether a device is online or offline, whether a printer is low on paper or has gone offline completely, as well as a variety of other potential issues. The bars that currently read “Online” and “Unknown” will switch to green, yellow or red depending on the severity of the issue the device may be experiencing.</p>
+                <p><b>Performance Metrics*</b> – This is a snapshot of the current day’s sales performance. There are 5 metrics that are monitored in real time. These metrics can also be pulled from reports.</p>
+                <p><i>Daily Volume</i> – The total of all sales tendered today.</p>
+                <p><i>Upsell</i> – The total revenue from upsell items. Items can be designated in the system as upsell items and the system will track separately the total dollar amount sold from those items.</p>
+                <p><i>Transactions</i> – The total number of transactions rang through the system today.</p>
+                <p><i>Avg. Transaction Size</i> – The average dollar amount of today’s transactions.</p>
+                <p><i>Avg. Transaction Time</i> – The average amount of time for each transaction today.</p>
+                <p><i>System Load</i> – Shows you how many of your devices are currently in use. Takes the total number of devices currently in use, and divides by the total number if devices attached to the system to give you a percentage.</p>
+                <p><b>Upsell Performance</b> – This is a percentage calculated based on how many times a customer was presented with an upsell opportunity, and how many times they accepted the upsell opportunity. This again requires items to be designated as upsell items in the system.</p>
+                <p><i>*Different performance metrics may appear for Deli 1-2-3® customers.</i></p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/page-1-image.jpg" /><span  id="first"><img class="big" src="images/page-1-image.jpg"  /></span></li>
+                </ul>
+
+            </div>
+
+            <div class="footer FixedBottom">
+                Copyright &copy; 2014-2022 <span style="color: #f3a147;">NEXTEP SYSTEMS</span> | Need Support? Call <a href="tel:+1800229933" style="color: #f3a147; text-decoration: none;">866.654.4646</a>
+            </div>
+            <nav id="menu">
+                <ul>
+                    <li><a href="introduction.html">Introduction</a></li>
+                    <li><a href="myDashboard.html">Dashboard</a></li>
+                    <li><a href="myEmployees.html">Employees</a></li>
+                    <li><a href="myInventory.html">Inventory</a></li>
+                    <li><a href="myLocations.html">RevenueCenters</a></li>
+                    <li><a href="myMedia.html">Media</a></li>
+                    <li><a href="myMenus_Items.html">Menus: Items</a></li>
+                    <li><a href="myMenus_POS-Menus.html">Menus: POS Menus</a></li>
+                    <li><a href="myMenus_Kiosks-Online.html">Menus: Kiosk &amp; Online Ordering Menus</a></li>
+                    <li><a href="myMenus_Menu-Boards.html">Menus: Menu Boards</a></li>
+                    <li><a href="myMenus_DMDs.html">Menus: DMDs</a></li>
+                    <li><a href="myMenus_Day-Parts.html">Menus: Day Parts</a></li>
+                    <li><a href="myMenus_Save-Publish.html">myMenus: Save &amp; Publish</a></li>
+                    <li><a href="myMenus_Previewing.html">myMenus: Previewing</a></li>
+                    <li><a href="myOrderHistory.html">myOrderHistory</a></li>
+                    <li><a href="myReports.html">myReports</a></li>
+                    <li><a href="mySupplies.html">mySupplies</a></li>
+                    <li><a href="myResources.html">myResources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

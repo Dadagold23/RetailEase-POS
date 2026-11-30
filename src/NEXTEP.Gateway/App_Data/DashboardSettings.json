@@ -1,0 +1,13 @@
+﻿{
+  "layout": [
+    {
+      "type": "ControlPanel"
+    },
+    {
+      "type": "PerformancePanelKiosk"
+    },
+    {
+      "type": "UpsellPanel"
+    }
+  ]
+}

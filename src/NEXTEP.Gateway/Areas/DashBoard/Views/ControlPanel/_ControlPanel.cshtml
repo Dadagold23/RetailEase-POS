@@ -1,0 +1,131 @@
+﻿@using NEXTEP.Gateway.Areas.DashBoard.Models
+@model ControlPanelViewModel
+@Html.AntiForgeryToken()
+
+@if (Model.DevicesStatusViewModels == null)
+{
+    // This object is null on the first time through... where we are just loading the outline of the control panel.
+    // On this first time through just give a shell of a control panel... Lobipanel will fill in the rest later on first refresh.
+    // This way we aren't loading the control panel twice.
+    <p></p>
+
+} else {
+
+    //Moved .js file to the Index.cshtml file so the function will be loaded if another panel is added.
+
+    <div panel-type="control-panel-beastie-container" id="@Model.PanelDomId" class="beastieText"> @*Used as main control for javascript*@
+        <div id="controlPanelContainer" class="container col-md-12 ">
+
+            <div class="row">
+                @if (Model.HasAlcohol && !ViewBag.IsReadOnly)
+                {
+                    <div class="form-inline">
+                        <div class="form-group">
+                            <div class="col-md-6">
+                                <strong>Alcohol</strong>
+                            </div>
+                            <div class="col-md-1">
+                                <label class="checkbox-inline">
+                                    @Html.CheckBoxFor(m => m.AlcoholEnabled, new { data_toggle = "toggle", @id = "toggleAlcoholEvent", data_size = "mini", data_onstyle = "success", data_offstyle = "danger" })
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="row">
+
+                <table class="table table-fixed">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Device</th>
+                            <th>Status</th>
+                            <th></th>
+                            @if (Model.IsNextepEmployee)
+                            {
+                                <th></th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="controlPanelRow">
+                            <td>
+                                @if (!ViewBag.IsReadOnly)
+                                {
+                                    @Html.CheckBoxFor(m => m.LocationIsEnabled, new { data_toggle = "toggle", data_devicelocationid=@Model.LocationId, @id = "toggle-1", @class = "toggleDeviceEvent", data_size = "mini", data_device = "location", data_status = "location", data_onstyle = "success", data_offstyle = "danger" })
+                                }
+                            </td>
+                            <td class="controlPanel_locationGroup locationnotes" colspan="2" id="location-@Model.LocationId" data-locationid="@Model.LocationId">
+                                <span class="controlPanel_status controlPanel_status_black">
+                                    @Model.FormatedLocation
+                                    <i class="@(@Model.LocationHasNotes ? "glyphicon glyphicon-tags small" : "hidden")" data-toggle="tooltip" title="Location has support notes"></i>
+                               </span>
+                            </td>
+                            <td>
+                                @if (Model.HasInstallerPermissions && Model.Locations != null)
+                                {
+                                    <button type="button" id="btn-location" class="btn btn-default btn-xs locationBtn" data-toggle="modal" data-target="#deviceControlModal" data-location="@Model.Locations.LocationIdentifier">
+                                        <span class="glyphicon glyphicon-flash"></span>
+                                    </button>
+                                }
+                            </td>
+                            <td></td>
+                        </tr>
+
+                        @{ int deviceCount = 1; }
+                        @foreach (var status in Model.DevicesStatusViewModels)
+                        {
+                            deviceCount++;
+                            <tr class="controlPanelRow">
+                                <td>
+                                    @{string toggleButtonChecked = status.CanBeEnabled == true && status.DeviceStatusDisplay.IsEnabled ? "checked" : string.Empty;}
+                                    @if (status.ToggleButtonVisible && !ViewBag.IsReadOnly)
+                                    {
+                                        <input type="checkbox" @toggleButtonChecked data-toggle="toggle" id="toggle-@deviceCount" data-size="mini" class="toggleDeviceEvent"  data-devicelocationid=@Model.LocationId data-device=@status.Device data-statustype=@status.StatusType data-onstyle="success" data-offstyle="danger">
+                                    }
+                                </td>
+                                <td id="device-@deviceCount" class="device" data-location="@Model.Locations.LocationIdentifier" data-device="@status.Device" data-status-type="@status.StatusType" data-onlineorderurl="@status.OnLineOrderUrl">
+                                    @status.DeviceDisplay
+                                    <span class="@(@status.DeviceNeedsAttention ? "glyphicon glyphicon-exclamation-sign small Red" : "hidden")" data-toggle="tooltip" title="Device needs attention!"></span>
+                                    <span class="@(@status.DeviceHasNotes ? "glyphicon glyphicon-tags small" : "hidden")" data-toggle="tooltip" title="Device has support notes"></span>
+                                </td>
+                                <td id="device-@deviceCount" style="vertical-align: top" class="device" data-location="@Model.Locations.LocationIdentifier" data-device="@status.Device" data-status-type="@status.StatusType" data-onlineorderurl="@status.OnLineOrderUrl">
+                                    <span class="controlPanel_status controlPanel_status_@status.DeviceStatusDisplay.StatusColor">@status.DeviceStatusDisplay.StatusText</span>
+                                </td>
+                                <td>
+                                    @if (Model.HasInstallerPermissions)
+                                    {
+                                        if (status.ActiveTm != "true")
+                                        {
+                                            if ((status.Device != "Online Ordering") && (status.Device != "Printer") && (status.Device != "Mobile App"))
+                                            {
+                                                <button type="button" id="btn-@deviceCount" @status.Device class="btn btn-default btn-xs deviceBtn" data-status-color="@status.DeviceStatusDisplay.StatusColor" data-device="@status.Device" data-onlineorderurl="@status.OnLineOrderUrl" data-location="@Model.Locations.LocationIdentifier" data-status-type="@status.StatusType" data-toggle="modal" data-target="#deviceControlModal">
+                                                    <span class="glyphicon glyphicon-flash"></span>
+                                                </button>
+                                            }
+                                        }
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="row">
+                <div class="col-md-12" nowrap  style="text-align: center" >
+                    <strong>Last Activity Date: </strong>@($"{Model.LastActivityDate.ToLongDateString()} {Model.LastActivityDate.ToShortTimeString()}")
+                </div>
+	    </div>
+        </div>
+    </div>
+    @Html.Hidden("deviceCount", Model.DevicesStatusViewModels.Count() + 2, new { @id = "deviceCount" })
+    <div id="deviceControlModalContainer" class="modalContainer beastieText"></div>
+
+
+    <script type="text/javascript">
+            var container = $( "#@Model.PanelDomId" );
+            buildControlPanel( container );
+    </script>
+}

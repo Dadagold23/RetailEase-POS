@@ -1,0 +1,1321 @@
+/*Telerik RadInput Office2010Blue Skin*/
+
+/*global*/
+
+.RadInput_NEXTEP,
+.RadInputMgr_NEXTEP
+{
+	font-size:12px; 
+}
+
+/*textbox states*/
+
+html body .RadInput_NEXTEP .riTextBox,
+html body .RadInputMgr_NEXTEP
+{
+	border-color:#c2c2c2;
+	background:#ffffff;
+	color:#000000;
+	font-size:12px;
+	text-align:right;
+}
+
+html body .RadInput_NEXTEP .riEmpty,
+html body .RadInput_Empty_NEXTEP
+{
+	color:#000000;
+}
+
+html body .RadInput_NEXTEP .riHover,
+html body .RadInput_Hover_NEXTEP,
+html body .RadInput_NEXTEP .riFocused,
+html body .RadInput_Focused_NEXTEP
+{
+	border-color:#f2f2f2;
+	background-color:#FFFFFF;
+}
+
+html body .RadInput_NEXTEP .riRead,
+html body .RadInput_Read_NEXTEP
+{
+	border-color:#ededed;
+}
+
+html body .RadInput_NEXTEP .riDisabled,
+html body .RadInput_Disabled_NEXTEP
+{
+	color:#000000;
+	border-color:#c2c2c2;
+	cursor:default;
+}
+
+html body .RadInput_NEXTEP .riError,
+html body .RadInput_Error_NEXTEP
+{
+	border-color:#e6e6e6 #dbdbdb #ebebeb;
+	background:#f5f5f5 100% -298px no-repeat url('Input/sprite.gif');
+	color:#000000;
+}
+
+.RadForm.rfdTextbox .RadInput_NEXTEP .riError[type="text"],
+.RadForm.rfdTextbox .RadInput_Error_NEXTEP[type="text"]
+{
+	border-color:#b2b2b2 #dbdbdb #ebebeb;
+	background:#ffffff 100% -298px no-repeat url('Input/sprite.gif');
+	color:#000000;
+}
+
+/*buttons*/
+
+.RadInput_NEXTEP a
+{
+	background:transparent no-repeat url('Input/sprite.gif');
+}
+
+/*go*/
+
+.RadInput_NEXTEP .riBtn a
+{
+	width:21px;
+	height:18px;
+	line-height:18px;
+	background-position:3px 6px;
+}
+
+.RadInput_NEXTEP .riBtn a:hover
+{
+	background-position:3px -44px;
+}
+
+/*spin*/
+
+.RadInput_NEXTEP .riSpin a
+{
+	width:13px;
+	height:11px;
+	line-height:10px;
+}
+
+.RadInput_NEXTEP a.riUp
+{
+	background-position:0 -96px;
+}
+
+.RadInput_NEXTEP a.riUp:hover
+{
+	background-position:0 -146px;
+}
+
+.RadInput_NEXTEP a.riDown
+{
+	background-position:0 -198px;
+	margin-top:0;
+}
+
+.RadInput_NEXTEP a.riDown:hover
+{
+	background-position:0 -247px;
+}
+
+/*label*/
+
+.RadInput_NEXTEP .riLabel
+{
+	color:#000000;
+}
+
+/*rtl*/
+
+html body .RadInputRTL_NEXTEP .riError,
+html body .RadInputRTL_Error_NEXTEP
+{
+	background-position:3px -298px;
+}
+
+.RadForm.rfdTextbox .RadInputRTL_NEXTEP .riError[type="text"],
+.RadForm.rfdTextbox .RadInputRTL_Error_NEXTEP[type="text"]
+{
+	background-position:3px -298px;
+}
+
+
+ .RadInput_NEXTEP INPUT.riTextBox {
+
+	FONT-FAMILY: 'Roboto', Arial, Sans-Serif;
+	COLOR: #000000;
+
+}
+
+ DIV.RadInput_NEXTEP .riLabel {
+
+	FONT-FAMILY: 'Roboto', Arial, Sans-Serif;
+
+}
+
+
+
+/************* COMBO BOX **********/
+
+/* RadComboBox Vista skin */
+
+/*global*/
+.RadComboBox_NEXTEP{
+    color:#333;font-size:12px;font-family:'Roboto', Arial, Sans-Serif;
+   
+    border-color:#828282;
+    background:white;
+    border-radius:4px;
+}
+.RadComboBox_NEXTEP .rcbInputCell,.RadComboBox_NEXTEP .rcbArrowCell{background-image:url('Common/radFormSprite.png')}
+.RadComboBox_NEXTEP .rcbInput{color:#333;font-size:12px;font-family: 'Roboto', Arial, Sans-Serif;line-height:16px}
+.RadComboBox_NEXTEP .rcbEmptyMessage{color:#a5a5a5}
+.RadComboBox_NEXTEP .rcbHovered .rcbInput{color:black}
+.RadComboBox_NEXTEP .rcbFocused .rcbInput{color:black}
+.RadComboBox_NEXTEP .rcbReadOnly .rcbInput{color:#333}
+.RadComboBox_NEXTEP .rcbHovered .rcbReadOnly .rcbInput{color:black}
+.RadComboBox_NEXTEP .rcbFocused .rcbReadOnly .rcbInput{color:white;color:black}
+.RadComboBoxDropDown_NEXTEP
+{
+    border-color:#828282;color:#333;background:white;font-family:'Roboto', Arial, Sans-Serif;font-size:12px;
+}
+
+.RadComboBoxDropDown_NEXTEP .rcbHeader,.RadComboBoxDropDown_NEXTEP .rcbFooter{color:#333;background-color:#eaeaea}
+.RadComboBoxDropDown_NEXTEP .rcbHeader{border-bottom-color:#828282}
+.RadComboBoxDropDown_NEXTEP .rcbFooter{border-top-color:#828282}
+.RadComboBoxDropDown_NEXTEP .rcbHovered{color:black;background-color:#dfdfdf}
+.RadComboBoxDropDown_NEXTEP .rcbSelected{color:black;background-color:#c5c5c5}
+.RadComboBoxDropDown_NEXTEP .rcbLoading{color:black;background-color:#dfdfdf}
+.RadComboBoxDropDown_NEXTEP .rcbItem em{color:black;background-color:#dfdfdf}
+.RadComboBoxDropDown_NEXTEP .rcbCheckAllItems,.RadComboBoxDropDown_NEXTEP .rcbCheckAllItemsHovered{color:#333;background-color:#eaeaea}
+.RadComboBoxDropDown_NEXTEP .rcbMoreResults{border-color:#828282;color:#333;background-color:#eaeaea}
+.RadComboBoxDropDown_NEXTEP .rcbMoreResults a{border-top-color:#333}
+.RadComboBoxDropDown_NEXTEP .rcbSeparator{color:#fff;background:#8a8a8a}
+
+ div.RadComboBox_NEXTEP .rcbInput {
+
+	font-family: 'Roboto', Arial, Sans-Serif;
+    
+}
+
+ div.RadComboBox_NEXTEP .rcbArrowCell {
+
+	font-family: 'Roboto', Arial, Sans-Serif;
+
+}
+
+  div.RadComboBox_NEXTEP .rcbInputCell {
+}
+
+
+
+
+/*Telerik RadGrid Office2010Blue Skin*/
+
+/*global*/
+
+.RadGrid_NEXTEP
+{
+    border:1px solid #bdbdbd;
+    background:#f4f4f2;
+    color:#002454;
+}
+
+.RadGrid_NEXTEP,
+.RadGrid_NEXTEP .rgMasterTable,
+.RadGrid_NEXTEP .rgDetailTable,
+.RadGrid_NEXTEP .rgGroupPanel table,
+.RadGrid_NEXTEP .rgEditForm table,
+.RadGrid_NEXTEP .rgPager table,
+.GridToolTip_NEXTEP
+{
+    font-size:12px;
+    font-family: 'Roboto', Arial, Sans-Serif;
+}
+
+.RadGrid_NEXTEP .rgCommandRow table
+{
+    font-size:12px;
+    font-family: 'Roboto', Arial, Sans-Serif;
+    color:#ffffff;
+}
+
+.RadGrid_NEXTEP .rgHeader:first-child,
+.RadGrid_NEXTEP th.rgResizeCol:first-child,
+.RadGrid_NEXTEP .rgFilterRow>td:first-child,
+.RadGrid_NEXTEP .rgRow>td:first-child,
+.RadGrid_NEXTEP .rgAltRow>td:first-child
+{
+	border-left-width:0;
+	padding-left:8px;
+}
+
+.RadGrid_NEXTEP .rgAdd,
+.RadGrid_NEXTEP .rgRefresh,
+.RadGrid_NEXTEP .rgEdit,
+.RadGrid_NEXTEP .rgDel,
+.RadGrid_NEXTEP .rgFilter,
+.RadGrid_NEXTEP .rgPagePrev,
+.RadGrid_NEXTEP .rgPageNext,
+.RadGrid_NEXTEP .rgPageFirst,
+.RadGrid_NEXTEP .rgPageLast,
+.RadGrid_NEXTEP .rgExpand,
+.RadGrid_NEXTEP .rgCollapse,
+.RadGrid_NEXTEP .rgSortAsc,
+.RadGrid_NEXTEP .rgSortDesc,
+.RadGrid_NEXTEP .rgUpdate,
+.RadGrid_NEXTEP .rgCancel,
+.RadGrid_NEXTEP .rgUngroup,
+.RadGrid_NEXTEP .rgExpXLS,
+.RadGrid_NEXTEP .rgExpDOC,
+.RadGrid_NEXTEP .rgExpPDF,
+.RadGrid_NEXTEP .rgExpCSV
+{
+	background-image:url('Images/sprite.png');
+}
+
+/* Fix, IE6 does not support PNG alpha channel, so we use gifs for the command sprites instead */
+* html .RadGrid_NEXTEP .rgAdd,
+* html .RadGrid_NEXTEP .rgRefresh,
+* html .RadGrid_NEXTEP .rgEdit,
+* html .RadGrid_NEXTEP .rgDel,
+* html .RadGrid_NEXTEP .rgFilter,
+* html .RadGrid_NEXTEP .rgPagePrev,
+* html .RadGrid_NEXTEP .rgPageNext,
+* html .RadGrid_NEXTEP .rgPageFirst,
+* html .RadGrid_NEXTEP .rgPageLast,
+* html .RadGrid_NEXTEP .rgExpand,
+* html .RadGrid_NEXTEP .rgCollapse,
+* html .RadGrid_NEXTEP .rgSortAsc,
+* html .RadGrid_NEXTEP .rgSortDesc,
+* html .RadGrid_NEXTEP .rgUpdate,
+* html .RadGrid_NEXTEP .rgCancel,
+* html .RadGrid_NEXTEP .rgUngroup,
+* html .RadGrid_NEXTEP .rgExpXLS,
+* html .RadGrid_NEXTEP .rgExpDOC,
+* html .RadGrid_NEXTEP .rgExpPDF,
+* html .RadGrid_NEXTEP .rgExpCSV,
+* html .RadGrid_NEXTEP .rgHeaderDiv,
+* html .RadGrid_NEXTEP .rgHeader,
+* html .RadGrid_NEXTEP th.rgResizeCol,
+* html .RadGrid_NEXTEP .rgSelectedRow,
+* html .RadGrid_NEXTEP .rgSelectedRow.rgHoveredRow
+* html .RadGrid_NEXTEP .rgActiveRow,
+* html .RadGrid_NEXTEP .rgHoveredRow,
+* html .RadGrid_NEXTEP .rgFooterDiv,
+* html .RadGrid_NEXTEP .rgFooter,
+* html .RadGrid_NEXTEP .rgPager,
+* html .RadGrid_NEXTEP .rgPager .rgPagerButton,
+* html .RadGrid_NEXTEP .rgNumPart a:hover,
+* html .RadGrid_NEXTEP .rgNumPart a:hover span,
+* html .RadGrid_NEXTEP .rgNumPart a.rgCurrentPage,
+* html .RadGrid_NEXTEP .rgNumPart a.rgCurrentPage span,
+* html .GridReorderTop_NEXTEP,
+* html .GridReorderBottom_NEXTEP,
+* html .RadGrid_NEXTEP .rgGroupItem,
+* html .RadGrid_NEXTEP .rgCommandRow
+{
+	background-image:url('Grid/sprite.gif');
+}
+
+/*header*/
+
+.RadGrid_NEXTEP .rgHeaderDiv
+{
+	
+}
+.rgTwoLines .rgHeaderDiv
+{
+	background-position:0 -7550px;
+}
+
+.RadGrid_NEXTEP .rgHeader,
+.RadGrid_NEXTEP th.rgResizeCol
+{
+	border:solid #bdbdbd;
+	border-width:0 0 0 0;
+	
+}
+
+.RadGrid_NEXTEP th.rgSorted
+{
+	border-bottom-color:#c2c0c2;
+	background-position:0 -2600px;
+}
+
+.RadGrid_NEXTEP .rgHeader,
+.RadGrid_NEXTEP .rgHeader a
+{
+    color:#002454;
+}
+
+.RadGrid_NEXTEP th.rgSorted,
+.RadGrid_NEXTEP th.rgSorted a
+{
+   
+}
+
+/*rows*/
+
+.RadGrid_NEXTEP .rgRow td,
+.RadGrid_NEXTEP .rgAltRow td,
+.RadGrid_NEXTEP .rgEditRow td,
+.RadGrid_NEXTEP .rgFooter td
+{
+	border-style:solid;
+	border-width:0 0 1px 0;
+}
+
+.RadGrid_NEXTEP .rgRow td,
+.RadGrid_NEXTEP .rgAltRow td
+{
+	border-color:#e6e6e6;
+}
+
+.RadGrid_NEXTEP .rgAltRow .rgSorted{
+	BACKGROUND-COLOR: #f4f4f2;
+	COLOR: #002454;
+}
+
+.RadGrid_NEXTEP .rgRow .rgSorted{
+	BACKGROUND-COLOR: #ebebeb;
+	COLOR: #002454;
+}
+
+
+.RadGrid_NEXTEP .rgSelectedRow .rgSorted,
+.RadGrid_NEXTEP .rgActiveRow .rgSorted,
+.RadGrid_NEXTEP .rgHoveredRow .rgSorted,
+.RadGrid_NEXTEP .rgEditRow .rgSorted
+{
+	background-color:transparent;
+}
+
+.RadGrid_NEXTEP .rgRow a,
+.RadGrid_NEXTEP .rgAltRow a,
+.RadGrid_NEXTEP .rgEditRow a,
+.RadGrid_NEXTEP .rgFooter a,
+.RadGrid_NEXTEP .rgEditForm a
+{
+	color:#002454;
+}
+
+.RadGrid_NEXTEP .rgSelectedRow
+{
+    background:#f7f5f7 0 -3900px repeat-x url('Grid/sprite.png');
+}
+
+.RadGrid_NEXTEP .rgSelectedRow > td
+{
+    background:0 100% repeat-x url('Grid/sprite.png');
+}
+
+.RadGrid_NEXTEP .rgSelectedRow.rgHoveredRow
+{
+    background:#fcfcfc 0 -3200px repeat-x url('Grid/sprite.png');
+}
+
+.RadGrid_NEXTEP .rgSelectedRow.rgHoveredRow td
+{
+    background-image:none;
+}
+
+*+html .RadGrid_NEXTEP .rgSelectedRow .rgSorted{background-color:#fffcff}
+* html .RadGrid_NEXTEP .rgSelectedRow .rgSorted{background-color:#fffcff}
+
+.RadGrid_NEXTEP .rgActiveRow,
+.RadGrid_NEXTEP .rgHoveredRow
+{
+    background:#ffffff 0 -2900px repeat-x url('Grid/sprite.png');
+}
+
+*+html .RadGrid_NEXTEP .rgActiveRow .rgSorted,
+*+html .RadGrid_NEXTEP .rgHoveredRow .rgSorted{background-color:#ffffff}
+* html .RadGrid_NEXTEP .rgActiveRow .rgSorted,
+* html .RadGrid_NEXTEP .rgHoveredRow .rgSorted{background-color:#ffffff}
+
+.RadGrid_NEXTEP .rgEditRow
+{
+	background:#ebebeb;
+}
+
+*+html .RadGrid_NEXTEP .rgEditRow .rgSorted{background-color:#ffffff}
+* html .RadGrid_NEXTEP .rgEditRow .rgSorted{background-color:#ffffff}
+
+.RadGrid_NEXTEP .rgSelectedRow td,
+.RadGrid_NEXTEP .rgActiveRow td,
+.RadGrid_NEXTEP .rgHoveredRow td,
+.RadGrid_NEXTEP .rgEditRow td
+{
+	border-left-width:0;
+	padding-left:8px;
+}
+
+.RadGrid_NEXTEP .rgSelectedRow td
+{
+	border-bottom-color:#fffcff;
+}
+
+.RadGrid_NEXTEP .rgActiveRow td,
+.RadGrid_NEXTEP .rgHoveredRow td,
+.RadGrid_NEXTEP .rgEditRow td
+{
+	border-bottom-color:#e6e6e6;
+}
+
+.RadGrid_NEXTEP .rgDrag
+{
+	background-image:url('Grid/rgDrag.gif');
+	cursor:move;
+}
+
+/*footer*/
+
+.RadGrid_NEXTEP .rgFooterDiv,
+.RadGrid_NEXTEP .rgFooter
+{
+	background:#e3e3e3 0 -6500px repeat-x url('Grid/sprite.png');
+}
+
+.RadGrid_NEXTEP .rgFooter td
+{
+	border-width:1px 0 0;
+	border-color:#bdbdbd #ffffff #ffffff;
+	padding-left:8px;
+}
+
+
+/*status*/
+
+.RadGrid_NEXTEP .rgPager .rgStatus
+{
+	border:1px solid;
+	border-width:1px 1px 0 0;
+	border-color:#bdbdbd;
+}
+
+.RadGrid_NEXTEP .rgStatus div
+{
+	background-image:url('Common/loading_small.gif');
+}
+
+/*pager*/
+
+.RadGrid_NEXTEP .rgPager
+{
+	background:#ffffff 0 -6999px repeat-x url('Grid/sprite.png');
+	color:#ffffff;
+}
+
+.RadGrid_NEXTEP td.rgPagerCell
+{
+	border-top:1px solid #ffffff;
+	border-left:1px solid #ffffff;
+	BACKGROUND-COLOR: #002454;
+
+	font-size:12px;
+    font-family: 'Roboto', Arial, Sans-Serif;
+
+	COLOR: #FFFFFF;
+	
+}
+
+.RadGrid_NEXTEP .rgPageFirst
+{
+	margin:0 3px 0 0;
+	background-position:0 -550px;
+}
+.RadGrid_NEXTEP .rgPageFirst:hover
+{
+	background-position:0 -600px;
+}
+.RadGrid_NEXTEP .rgPagePrev
+{
+	margin:0 3px 0 0;
+	background-position:0 -700px;
+}
+.RadGrid_NEXTEP .rgPagePrev:hover
+{
+	background-position:0 -750px;
+}
+.RadGrid_NEXTEP .rgPageNext
+{
+	margin:0 0 0 3px;
+	background-position:0 -850px;
+}
+.RadGrid_NEXTEP .rgPageNext:hover
+{
+	background-position:0 -900px;
+}
+.RadGrid_NEXTEP .rgPageLast
+{
+	margin:0 0 0 3px;
+	background-position:0 -1000px;
+}
+.RadGrid_NEXTEP .rgPageLast:hover
+{
+	background-position:0 -1050px;
+}
+
+.RadGrid_NEXTEP .rgPager .rgPagerButton
+{
+	background:#fcfcfc repeat-x 0 -1550px url('Grid/sprite.png');
+	color:#ffffff;
+	font-size:12px/12px;
+    font-family:  'Roboto', Arial, Sans-Serif;
+}
+
+.RadGrid_NEXTEP .rgNumPart a,
+.RadGrid_NEXTEP .rgNumPart a:hover,
+.RadGrid_NEXTEP .rgNumPart a:hover span,
+.RadGrid_NEXTEP .rgNumPart a.rgCurrentPage,
+.RadGrid_NEXTEP .rgNumPart a.rgCurrentPage span
+.RadGrid_NEXTEP .rgNumPart a:visited
+{
+	background:no-repeat url('Grid/sprite.png');
+	color:#ffffff;
+}
+
+.RadGrid_NEXTEP .rgNumPart a:hover,
+.RadGrid_NEXTEP .rgNumPart a:hover span,
+.RadGrid_NEXTEP .rgNumPart a.rgCurrentPage,
+.RadGrid_NEXTEP .rgNumPart a.rgCurrentPage span
+{
+	color:#ffffff;
+}
+
+.RadGrid_NEXTEP .rgNumPart a:hover
+{
+	background-position:100% -1250px;
+	color: #5c5b5c;
+}
+
+.RadGrid_NEXTEP .rgNumPart a:hover span
+{
+	background-position:0 -1150px;
+}
+
+.RadGrid_NEXTEP .rgNumPart a.rgCurrentPage,
+.RadGrid_NEXTEP .rgNumPart a.rgCurrentPage:hover
+{
+	background-position:100% -1450px;
+	color: #002454;
+}
+
+.RadGrid_NEXTEP .rgNumPart a.rgCurrentPage span,
+.RadGrid_NEXTEP .rgNumPart a.rgCurrentPage:hover span
+{
+	background-position:0 -1350px;
+}
+
+/*sorting, reordering*/
+
+.RadGrid_NEXTEP .rgHeader .rgSortAsc
+{
+	background-position:3px -147px;
+	height:10px;
+}
+
+.RadGrid_NEXTEP .rgHeader .rgSortDesc
+{
+	background-position:3px -197px;
+	height:10px;
+}
+
+.GridReorderTop_NEXTEP,
+.GridReorderBottom_NEXTEP
+{
+	height:12px;
+	background:0 0 no-repeat url('Grid/sprite.png');
+}
+
+.GridReorderBottom_NEXTEP
+{
+	background-position:0 -50px;
+}
+
+/*filtering*/
+
+.RadGrid_NEXTEP .rgFilterRow
+{
+	background:#f5f5f5;
+}
+
+.RadGrid_NEXTEP .rgFilterRow td
+{
+    border-style:solid;
+    border-color:#bdbdbd;
+    border-width:0 0 1px 1px;
+}
+
+.RadGrid_NEXTEP .rgFilter
+{
+	background-position:0 -300px;
+}
+
+.RadGrid_NEXTEP .rgFilter:hover
+{
+	background-position:0 -350px;
+}
+
+.RadGrid_NEXTEP .rgFilterActive,
+.RadGrid_NEXTEP .rgFilterActive:hover
+{
+	background-position:0 -400px;
+}
+
+.RadGrid_NEXTEP .rgFilterBox
+{
+	border-color:#c2c2c2;
+	font-size:12px;
+    font-family: 'Roboto', Arial, Sans-Serif;
+	color:#000000;
+}
+
+/*filter context menu*/
+
+.RadMenu_NEXTEP .rgHCMClear,
+.RadMenu_NEXTEP .rgHCMFilter
+{
+	border-color:#dbdbdb #bdbdbd #d9d9d9;
+	background:#fcfcfc center -23px repeat-x url('FormDecorator/ButtonSprites.gif');
+	color:#6e6b6e;
+	font-family:'Roboto', Arial, Sans-Serif;
+}
+
+.RadMenu_NEXTEP .rgHCMClear:hover,
+.RadMenu_NEXTEP .rgHCMFilter:hover
+{
+	border-color:#d9d9d9 #bababa #c7c7c7;
+	background-position:center -67px;
+	background-color:#ffffff;
+	color:#000000;
+}
+
+/*context menu*/
+
+.GridContextMenu_NEXTEP .rmLeftImage
+{
+	background-image:url('Grid/contextMenu.gif');
+}
+
+.GridContextMenu_NEXTEP .rgHCMSortAsc .rmLeftImage
+{
+	background-position:0 0;
+}
+
+.GridContextMenu_NEXTEP .rgHCMSortDesc .rmLeftImage
+{
+	background-position:0 -40px;
+}
+
+.GridContextMenu_NEXTEP .rgHCMUnsort .rmLeftImage
+{
+	background-position:0 -80px;
+}
+
+.GridContextMenu_NEXTEP .rgHCMGroup .rmLeftImage
+{
+	background-position:0 -120px;
+}
+
+.GridContextMenu_NEXTEP .rgHCMUngroup .rmLeftImage
+{
+	background-position:0 -160px;
+}
+
+.GridContextMenu_NEXTEP .rgHCMCols .rmLeftImage
+{
+	background-position:0 -200px;
+}
+
+.GridContextMenu_NEXTEP .rgHCMFilter .rmLeftImage
+{
+	background-position:0 -240px;
+}
+
+.GridContextMenu_NEXTEP .rgHCMUnfilter .rmLeftImage
+{
+	background-position:0 -280px;
+}
+
+/*grouping*/
+
+.RadGrid_NEXTEP .rgGroupPanel
+{
+    border:0 solid #bdbdbd;
+	border-bottom-width:1px;
+	background:#f5f5f5;
+}
+
+.RadGrid_NEXTEP .rgGroupPanel td
+{
+	border:0;
+	padding:3px 4px;
+	vertical-align:middle;
+}
+
+.RadGrid_NEXTEP .rgGroupPanel td td
+{
+	padding:0;
+}
+
+.RadGrid_NEXTEP .rgGroupPanel .rgSortAsc
+{
+	background-position:4px -144px;
+}
+
+.RadGrid_NEXTEP .rgGroupPanel .rgSortDesc
+{
+	background-position:4px -94px;
+}
+
+.RadGrid_NEXTEP .rgUngroup
+{
+	background-position:0 -7500px;
+}
+
+.RadGrid_NEXTEP .rgGroupItem
+{
+	border:1px solid #bababa;
+	background:#fcfcfc repeat-x 0 -1550px url('Grid/sprite.png');
+	color:#6e6b6e;
+}
+
+.RadGrid_NEXTEP .rgGroupHeader
+{
+    background:#f5f5f5;
+    font-size:1.1em;
+    line-height:21px;
+    color:#002454;
+}
+
+.RadGrid_NEXTEP .rgGroupHeader td
+{
+	border-bottom:1px solid #dedede;
+    padding-left:8px;
+}
+
+.RadGrid_NEXTEP td.rgGroupCol,
+.RadGrid_NEXTEP td.rgExpandCol
+{
+	background:#f5f5f5;
+	border-color:#f5f5f5;
+}
+
+.RadGrid_NEXTEP .rgGroupHeader .rgExpand
+{
+	background-position:5px -495px;
+}
+
+.RadGrid_NEXTEP .rgGroupHeader .rgCollapse
+{
+	background-position:3px -93px;
+}
+
+/*editing*/
+
+.RadGrid_NEXTEP .rgEditForm
+{
+	border-bottom:1px solid #bdbdbd;
+}
+
+.RadGrid_NEXTEP .rgUpdate
+{
+	background-position:0 -1800px;
+}
+
+.RadGrid_NEXTEP .rgCancel
+{
+	background-position:0 -1850px;
+}
+
+/*hierarchy*/
+
+.RadGrid_NEXTEP .rgDetailTable
+{
+	border-color:#b0b0b0;
+}
+
+.RadGrid_NEXTEP .rgExpand
+{
+	background-position:5px -496px;
+}
+
+.RadGrid_NEXTEP .rgCollapse
+{
+	background-position:3px -94px;
+}
+
+/*command row*/
+
+.RadGrid_NEXTEP .rgCommandRow
+{
+	background:#dedede 0 -2100px repeat-x url('Grid/sprite.png');
+	color:#FFFFFF;
+}
+
+.RadGrid_NEXTEP .rgCommandCell
+{
+	border:0;
+	padding:0;
+}
+
+.RadGrid_NEXTEP thead .rgCommandCell
+{
+	border-bottom:1px solid #bdbdbd;
+}
+
+.RadGrid_NEXTEP .rgCommandTable td
+{
+	border:0;
+	padding:2px 7px;
+}
+
+.RadGrid_NEXTEP .rgCommandRow a
+{
+	color:#FFFFFF;
+	text-decoration:none;
+}
+
+.RadGrid_NEXTEP .rgAdd
+{
+	margin-right:3px;
+	background-position:0 -1650px;
+}
+
+.RadGrid_NEXTEP .rgRefresh
+{
+	margin-right:3px;
+	background-position:0 -1600px;
+}
+
+.RadGrid_NEXTEP .rgEdit
+{
+	background-position:0 -1700px;
+}
+
+.RadGrid_NEXTEP .rgDel
+{
+	background-position:0 -1750px;
+}
+
+.RadGrid_NEXTEP .rgExpXLS,
+.RadGrid_NEXTEP .rgExpDOC,
+.RadGrid_NEXTEP .rgExpPDF,
+.RadGrid_NEXTEP .rgExpCSV
+{
+	background-image:url('Grid/export.gif');
+}
+
+.RadGrid_NEXTEP .rgExpXLS
+{
+	background-position:0 0;
+}
+.RadGrid_NEXTEP .rgExpDOC
+{
+	background-position:0 -50px;
+}
+.RadGrid_NEXTEP .rgExpPDF
+{
+	background-position:0 -100px;
+}
+.RadGrid_NEXTEP .rgExpCSV
+{
+	background-position:0 -150px;
+}
+
+/*multirow select*/
+
+.GridRowSelector_NEXTEP
+{
+	background:#6e6b6e;
+}
+
+/*row drag n drop*/
+
+.GridItemDropIndicator_NEXTEP
+{
+    border-top:1px dashed #6e6b6e;
+}
+
+/*tooltip*/
+
+.GridToolTip_NEXTEP
+{
+	border:1px solid #b8b8b8;
+	padding:3px;
+	background:#f2f2f2;
+	color:#002454;
+}
+
+/*rtl*/
+
+.RadGridRTL_NEXTEP .rgHeader:first-child,
+.RadGridRTL_NEXTEP th.rgResizeCol:first-child,
+.RadGridRTL_NEXTEP .rgFilterRow>td:first-child,
+.RadGridRTL_NEXTEP .rgRow>td:first-child,
+.RadGridRTL_NEXTEP .rgAltRow>td:first-child
+{
+	border-left-width:1px;
+	padding-left:7px;
+}
+
+.RadGridRTL_NEXTEP .rgPageFirst
+{
+	background-position:0 -1000px;
+}
+.RadGridRTL_NEXTEP .rgPageFirst:hover
+{
+	background-position:0 -1050px;
+}
+.RadGridRTL_NEXTEP .rgPagePrev
+{
+	margin:0 0 0 3px;
+	background-position:0 -850px;
+}
+.RadGridRTL_NEXTEP .rgPagePrev:hover
+{
+	background-position:0 -900px;
+}
+.RadGridRTL_NEXTEP .rgPageNext
+{
+	margin:0 3px 0 0;
+	background-position:0 -700px;
+}
+.RadGridRTL_NEXTEP .rgPageNext:hover
+{
+	background-position:0 -750px;
+}
+.RadGridRTL_NEXTEP .rgPageLast
+{
+	background-position:0 -550px;
+}
+.RadGridRTL_NEXTEP .rgPageLast:hover
+{
+	background-position:0 -600px;
+}
+
+.RadGridRTL_NEXTEP .rgGroupHeader .rgExpand
+{
+	background-position:-20px -495px;
+}
+
+.RadGridRTL_NEXTEP .rgExpand
+{
+	background-position:-20px -496px;
+}
+
+.RadGridRTL_NEXTEP .rgGroupHeader .rgCollapse
+{
+	background-position:-20px -93px;
+}
+
+
+
+ DIV.RadGrid_NEXTEP .rgCommandRow {
+	BACKGROUND-COLOR: #002454;
+	font-size:12px;
+    font-family:'Roboto', Arial, Sans-Serif;
+	COLOR: #FFFFFF;
+}
+
+ DIV.RadGrid_NEXTEP TH.rgResizeCol {
+	BACKGROUND-COLOR: #002454;
+}
+
+ DIV.RadGrid_NEXTEP .rgHeader {
+
+    background-color:#002454;
+    color:#FFFFFF;
+	font-size:12px;
+    font-family:'Roboto', Arial, Sans-Serif;
+}
+
+ DIV.RadGrid_NEXTEP .rgHeader A {
+
+		font-size:12px;
+    font-family:'Roboto', Arial, Sans-Serif;
+
+	COLOR: #FFFFFF;
+
+}
+
+ DIV.RadGrid_NEXTEP .rgRow {
+
+	BACKGROUND-COLOR: #ebebeb;
+
+	COLOR: #002454;
+	
+
+}
+
+ DIV.RadGrid_NEXTEP .rgAltRow {
+
+	BACKGROUND-COLOR: #f4f4f2;
+
+	COLOR: #002454;
+
+}
+
+ DIV.RadGrid_NEXTEP .rgFooter TD {
+
+	LINE-HEIGHT: 18px;
+
+}
+
+ DIV.RadGrid_NEXTEP .rgFooter {
+
+	LINE-HEIGHT: 18px;
+
+	BACKGROUND-COLOR: #002454;
+
+	font-size:12px;
+    font-family:'Roboto', Arial, Sans-Serif;
+
+	COLOR: #FFFFFF;
+
+	FONT-WEIGHT: bold;
+
+}
+
+DIV.RadGrid_NEXTEP .rgDataDiv
+ {
+ }
+ 
+
+
+/* RadUpload / Office2010Black skin */
+
+/* <general styles> */
+
+.RadUpload_NEXTEP,
+.RadUpload_NEXTEP a,
+.RadUpload_NEXTEP input,
+.RadUploadProgressArea_NEXTEP,
+.RadUploadProgressArea_NEXTEP input
+{
+	font-size: normal 11px/10px;    		
+    font-family:'Roboto', Arial, Sans-Serif;
+}
+
+/* </general styles> */
+
+/* <file inputs> */
+
+.RadUpload_NEXTEP .ruStyled .ruFileInput
+{
+	border-color: #919191;
+}
+
+.RadUpload_NEXTEP input.ruFakeInput
+{
+	border-color: #919191;
+	color: #000;
+	background: #ffffff;
+}
+* html .RadUpload_NEXTEP .ruFileWrap .ruInputHover { border-color: #919191; }
+*+html .RadUpload_NEXTEP .ruFileWrap .ruInputHover { border-color: #919191; }
+
+.RadUpload_NEXTEP .ruReadOnly .ruFakeInput
+{
+	background: #ffffff;
+}
+
+/* </file inputs> */
+
+/* <buttons> */
+
+.RadUpload_NEXTEP .ruButton,
+.RadUploadProgressArea_NEXTEP .ruButton
+{
+	color: #000000;
+}
+
+.RadUpload_NEXTEP .ruRemove
+{
+	color: #e2e2e2;
+}
+
+div.RadUpload_NEXTEP .ruInputs .ruButtonHover,
+div.RadUpload_NEXTEP .ruActions .ruButtonHover,
+div.RadUploadProgressArea_NEXTEP .ruActions .ruButtonHover
+{
+	background-position: 100% -23px;
+	color: #000000;
+}
+
+div.RadUpload_NEXTEP .ruFileWrap .ruButtonHover
+{
+	background-position: 100% 0;
+	color: #000000;
+}
+
+/* </buttons> */
+
+/* <submit button> */
+/* (use this class to style a single button for uploads) */
+
+.RadUploadSubmit
+{
+	background-image: url('Upload/ruSprite.png');
+	color: #000000;
+}
+
+/* </submit button> */
+
+/* <progress area> */
+
+.RadUploadProgressArea_NEXTEP .ruProgress
+{
+	border-color: #9ebfdb;
+	background-image: url('Upload/ruSprite.png');
+	background-color: #fff;
+}
+
+.RadUploadProgressArea_NEXTEP .ruProgress li
+{
+	color: #002454;
+}
+
+.RadUploadProgressArea_NEXTEP li.ruProgressHeader
+{
+	color: #00156e;
+}
+
+.RadUploadProgressArea_NEXTEP .ruProgress li.ruCurrentFile
+{
+	color: #002454;
+}
+
+.RadUploadProgressArea_NEXTEP .ruProgress .ruBar
+{
+	border-color: #abc1de;
+	background-image: url('Upload/ruSprite.png');
+}
+ 
+.RadUploadProgressArea_NEXTEP .ruProgress .ruBar div
+{
+	background-image: url('Upload/ruProgress.gif');
+	border-right: 1px solid #e99d4a;
+}
+
+.RadUploadProgressArea_NEXTEP_rtl .ruProgress .ruBar div
+{
+	background-image: url('Upload/ruProgress.gif');
+	border-right: 0;
+	border-left: 1px solid #e99d4a;
+}
+ 
+.RadUploadProgressArea_NEXTEP .ruProgress .ruActions
+{
+	border-top-color: #9ebfdb;
+	background: #d6e6f4;
+}
+
+/* </progress area> */
+
+/* <RadAsyncUpload> */
+
+.RadUpload_NEXTEP input.ruUploadInvalid
+{
+	background-repeat: no-repeat;
+	background-position: 100% -297px;
+	background-image: url('Input/sprite.gif');
+}
+
+.RadUpload_NEXTEP_rtl input.ruUploadInvalid
+{
+	background-position: 3px -297px;
+}
+
+.RadUpload_NEXTEP .ruFileProgress,
+.RadUpload_NEXTEP .ruFileProgressWrap
+{
+	background-image: url('Upload/AsyncProgress.png');
+}
+
+.RadUpload_NEXTEP .ruFileProgress,
+.RadUpload_NEXTEP_rtl .ruFileProgressWrap { background-position: 0 0; }
+.RadUpload_NEXTEP .ruFileProgressWrap,
+.RadUpload_NEXTEP_rtl .ruFileProgress { background-position: 100% 0; }
+
+.RadUpload_NEXTEP .ruProgressStarted,
+.RadUpload_NEXTEP_rtl .ruProgressComplete { background-position: 0 -5px; }
+.RadUpload_NEXTEP .ruProgressComplete,
+.RadUpload_NEXTEP_rtl .ruProgressStarted { background-position: 100% -5px; }
+
+/* </RadAsyncUpload> */
+
+
+.RadUpload .ruBrowse
+{
+    
+	BORDER-BOTTOM: #FFFFFF 2px solid;
+	BORDER-LEFT: #FFFFFF 2px solid;
+	PADDING-BOTTOM: 0px;
+	PADDING-LEFT: 5px;
+	PADDING-RIGHT: 5px;
+	MARGIN-LEFT: 4px;
+	BORDER-TOP: #FFFFFF 2px solid;
+	BORDER-RIGHT: #FFFFFF 2px solid;
+
+    color:#FFFFFF;
+   
+    font-family: 'Roboto', Arial, Sans-Serif;
+    font-size: 14px;    
+}
+
+.RadUpload .ruRemove
+{
+   BORDER-BOTTOM: #FFFFFF 2px solid;
+	BORDER-LEFT: #FFFFFF 2px solid;
+	PADDING-BOTTOM: 0px;
+	PADDING-LEFT: 5px;
+	PADDING-RIGHT: 5px;
+	MARGIN-LEFT: 4px;
+	BORDER-TOP: #FFFFFF 2px solid;
+	BORDER-RIGHT: #FFFFFF 2px solid;
+    background-color:transparent;
+    font-family: 'Roboto', Arial, Sans-Serif;
+    font-size: 13px; 
+    text-decoration: underline;
+}
+
+ DIV.RadUpload_NEXTEP .ruButton {
+
+}
+
+ DIV.RadUploadProgressArea_NEXTEP .ruButton {
+
+	
+}
+
+ DIV.RadUpload_NEXTEP DIV.RadUploadSubmit {
+
+	BORDER-BOTTOM: #FFFFFF 2px solid;
+
+	BORDER-LEFT: #FFFFFF 2px solid;
+
+	PADDING-BOTTOM: 0px;
+
+	PADDING-LEFT: 0px;
+
+	PADDING-RIGHT: 0px;
+
+	MARGIN-LEFT: 0px;
+
+	BORDER-TOP: #FFFFFF 2px solid;
+
+	BORDER-RIGHT: #FFFFFF 2px solid;
+
+}
+
+ DIV.RadUpload_NEXTEP .ruInputs LI.ruActions {
+
+	BORDER-BOTTOM-COLOR: #FFFFFF;
+
+	BORDER-TOP-COLOR: #FFFFFF;
+
+	BORDER-LEFT-COLOR: #FFFFFF;
+
+}

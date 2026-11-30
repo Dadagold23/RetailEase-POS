@@ -1,0 +1,145 @@
+﻿<div class="form container">
+    <form id="checkout-tender-form">
+        <div class="form-group amountdue table-responsive form">
+            <div class="form-header">Amount Due</div>
+            <table>
+                <tr>
+                    <td>
+                        <label class="payment-totals-label">
+                            Subtotal
+                        </label>
+                    </td>
+                    <td>
+                        <span id="salestax" class="payment-totals" data-bind="text: subtotal"></span>
+                    </td>
+                </tr>
+                <tr data-bind="visible: showSalesTax1">
+                    <td>
+                        <label class="payment-totals-label" data-bind="text: salesTax1Text"></label>
+                    </td>
+                    <td>
+                        <span id="salestax" class="payment-totals" data-bind="text: salestax"></span>
+                    </td>
+                </tr>
+                <tr data-bind="visible: showSalesTax2">
+                    <td>
+                        <label class="payment-totals-label" data-bind="text: salesTax2Text"></label>
+                    </td>
+                    <td>
+                        <span id="salestax2" class="payment-totals" data-bind="text: salestax2"></span>
+                    </td>
+                </tr>
+                <tr data-bind="visible: showSalesTax3">
+                    <td>
+                        <label class="payment-totals-label" data-bind="text: salesTax3Text"></label>
+                    </td>
+                    <td>
+                        <span id="salestax3" class="payment-totals" data-bind="text: salestax3"></span>
+                    </td>
+                </tr>
+                <tr data-bind="visible: showSalesTax4">
+                    <td>
+                        <label class="payment-totals-label" data-bind="text: salesTax4Text"></label>
+                    </td>
+                    <td>
+                        <span id="salestax4" class="payment-totals" data-bind="text: salestax4"></span>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label class="payment-totals-label">
+                            Total
+                        </label>
+                    </td>
+                    <td>
+                        <span id="salestax" class="payment-totals" data-bind="text: amountdue"></span>
+                    </td>
+                </tr>
+                <tbody data-bind="foreach: tenderReceipt, visible:showBalance">
+                    <tr>
+                        <td>
+                            <label class="payment-totals-label" data-bind="text: name"></label>
+                        </td>
+                        <td>
+                            <span class="payment-totals" data-bind="text: value"></span>
+                        </td>
+                    </tr>
+                </tbody>
+                <tr data-bind="visible:showBalance">
+                    <td>
+                        <label class="payment-totals-label">
+                            Balance Due
+                        </label>
+                    </td>
+                    <td>
+                        <span id="salestax" class="payment-totals" data-bind="text: balancedue"></span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="form-group table-responsive form box">
+            <!-- <div class="form-header">Payment</div> -->
+            <table>
+                <tr>
+                    <td>
+                        <select id="tenderType" name="tenderType" class="form-control input-sm required" data-bind="options: availableTenders,  optionsText: 'name', optionsValue: 'type', value: selectedTender, optionsCaption :  'Select a Payment Method...'"></select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div id="tenderTarget"></div>
+                    </td>
+                </tr>
+            </table>
+            <table>
+                <tr>
+                    <td>
+                        <div id="tenderTarget"></div>
+                    </td>
+                </tr>
+            </table>
+
+            <div data-bind="visible: paymentMethod().length > 0">
+                <table>
+                    <thead>
+                        <tr><th class="saved-payment">Saved Payments (Click to select)</th><th class="saved-payment">Last Four</th></tr>
+                    </thead>
+                    <tbody data-bind="foreach: paymentMethod">
+                        <tr>
+                            <td class="save-payment-div">
+                                <a class="saved-payment save-link" onclick="_iorderfast.checkoutTender.loadPayment($(this).data('payment-id'));" data-bind=" attr: { 'data-payment-id':id }"><span data-bind="text:friendlyname;"></span></a>
+                            </td>
+                            <td class="saved-payment-state" style="border-bottom: 2px solid;" data-bind="text: number" class="saved-payment"></td>
+                            <td class="saved-payment-state" class="saved-payment">
+                                <a class="saved-payment" onclick="_iorderfast.checkoutTender.removePayment($(this).data('payment-id'));" data-bind=" attr: { 'data-payment-id':id }"><span><span class="glyphicon glyphicon-remove"></span></span></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="timemessage"></div>
+        </div>
+    </form>
+</div>
+<div id="paymentError"></div>
+
+<div id="clip-footer">
+    <div class="footer-top">
+        <div class="footer-left"></div>
+        <div class="footer-right"></div>
+    </div>
+    <div id="controlbuttons" role="navigation">
+        <div class="control-button-left">
+            <button id="ctrl-back" onclick="_iorderfast.checkoutService.start()" type="button" class="control-button control-button-back">BACK
+            </button>
+        </div>
+        <div class="control-button-center">
+            <button id="ctrl-cancel" onclick="_iorderfast.ordering.cancelOrderPrompt()" data-toggle="modal" type="button" class="control-button control-button-cancel">CANCEL
+            </button>
+        </div>
+        <div class="control-button-right">
+            <button id="ctrl-submit" onclick="_iorderfast.checkoutTender.submit()" type="button" class="control-button control-button-submit">SUBMIT 
+            </button>
+        </div>
+    </div>
+</div>

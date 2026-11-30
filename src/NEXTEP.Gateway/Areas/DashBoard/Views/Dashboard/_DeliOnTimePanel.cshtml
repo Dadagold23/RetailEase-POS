@@ -1,0 +1,16 @@
+﻿@model NEXTEP.Gateway.Areas.DashBoard.Models.DeliOnTimePanelViewModel
+
+<div class="media">
+    <div class="media-body">
+        <div class="beastieHeading" id="@Model.PanelDomId" data-on-time-percentage="@Model.OnTimePercent">
+        </div>
+        
+        <script src="~/Areas/DashBoard/Scripts/DeliOnTimeGauge.js"></script>
+        <script>
+            var deliContainer = $( "#@Model.PanelDomId" );
+            var val = $( deliContainer ).attr( "data-on-time-percentage" );
+           
+            PrintDeliPanel( val, deliContainer );
+        </script>
+    </div>
+</div>

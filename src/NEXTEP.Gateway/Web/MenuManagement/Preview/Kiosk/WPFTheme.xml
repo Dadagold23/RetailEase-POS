@@ -1,0 +1,105 @@
+﻿<THEME id="root" mediapath="">
+  <EOSPOPUPS id="eospopups" folder="EOS\Popups" hitshield="PopupHitShield">
+    <POPUP id="PopupChangeDue" folder="EOS\Popups" class="PopupChangeDue" />
+    <POPUP id="Discount" folder="EOS\Popups" class="Discount" />
+    <POPUP id="GiftCard" folder="EOS\Popups" class="GiftCard" />
+    <POPUP id="CreditCard" folder="EOS\Popups" class="CreditCard" />
+    <POPUP id="Keyboard" folder="EOS\Popups" class="PopupKeyboard" />
+    <POPUP id="ModifyItem" folder="EOS\Popups" class="PopupModifyItem" />
+    <POPUP id="Processing" folder="EOS\Popups" class="PopupProcessing" />
+    <POPUP id="Message" folder="EOS\Popups" class="PopupMessage" />
+    <POPUP id="NumberPad" folder="EOS\Popups" class="PopupNumberPad" />
+    <POPUP id="PinPad" folder="EOS\Popups" class="PopupNumberPad" />
+    <POPUP id="Amount" folder="EOS\Popups" class="PopupAmount" />
+    <POPUP id="HoldOrder"  folder="EOS\Popups" class="PopupYesNo" />
+    <POPUP id="CancelOrder"  folder="EOS\Popups" class="PopupYesNo" />
+    <POPUP id="NeedMoreTime" folder="EOS\Popups" class="PopupNeedMoreTime" />
+    <POPUP id="YesNo" folder="EOS\Popups" class="PopupYesNo" />
+    <POPUP id="SelectOne" folder="EOS\Popups" class="PopupSelectOne" />
+    <POPUP id="Refund" folder="EOS\Popups" class="Refund" />
+    <POPUP id="ReportViewer" folder="EOS\Popups" class="ReportViewer" />
+    <POPUP id="WeighItem" folder="EOS\Popups" class="PopupWeighItem" />
+    <POPUP id="EmailKeyboard" folder="EOS\Popups" class="PopupEmailKeyboard" />
+    <POPUP id="Tooltip" folder="EOS\Popups" class="TooltipPopup" />
+    <POPUP id="GreenReceipt" folder="EOS\Popups" class="GreenReceipt" />
+  </EOSPOPUPS>
+
+  <CURRENCYAMOUNTS>
+    <CURRENCY format="currency-us" enabled="true">
+      <AMOUNT type="note" value="20.00" imagesource="ChangeImages/TwentyDollars.jpg" greyedimage="ChangeImages/TwentyDollars-gray.jpg"/>
+      <AMOUNT type="note" value="10.00" imagesource="ChangeImages/TenDollars.jpg" greyedimage="ChangeImages/TenDollars-gray.jpg"/>
+      <AMOUNT type="note" value="5.00" imagesource="ChangeImages/FiveDollars.jpg" greyedimage="ChangeImages/FiveDollars-gray.jpg"/>
+      <AMOUNT type="note" value="1.00" imagesource="ChangeImages/OneDollar.jpg" greyedimage="ChangeImages/OneDollar-gray.jpg"/>
+      <AMOUNT type="coin" value="0.25" imagesource="ChangeImages/Quarter.jpg" greyedimage="ChangeImages/Quarter-gray.jpg"/>
+      <AMOUNT type="coin" value="0.10" imagesource="ChangeImages/Dime.jpg" greyedimage="ChangeImages/Dime-gray.jpg"/>
+      <AMOUNT type="coin" value="0.05" imagesource="ChangeImages/Nickle.jpg" greyedimage="ChangeImages/Nickle-gray.jpg"/>
+      <AMOUNT type="coin" value="0.01" imagesource="ChangeImages/Penny.jpg" greyedimage="ChangeImages/Penny-gray.jpg"/>
+    </CURRENCY>
+    <CURRENCY format="currency-can" enabled="false"/>
+  </CURRENCYAMOUNTS>
+  <PHASE id="Splash" >
+    <ASSET id="Splash" folder="" class="Splash" x="0" y="0" w="1024" h="768" w3x2="1152" h3x2="768" w16x9="1600" h16x9="900" w8x5="1440" h8x5="900" />
+  </PHASE>
+  <PHASE id="EOSOrdering" >
+    <ASSET id="Orderbg" folder="EOS" class="Orderbg" w="1024" h="768" w3x2="1152" h3x2="768" w16x9="1600" h16x9="900" w8x5="1440" h8x5="900" />
+    <ASSET id="Receipt" folder="EOS" class="Receipt" x="0" y="0" w="252" h="520" w3x2="284" h3x2="520" w16x9="396" h16x9="652" w8x5="358" h8x5="652"/>
+
+    <ASSET id="TemplateView" folder="EOS\Templates" class="TemplateView" x="0" y="0" w="1024" h="768" w3x2="1152" h3x2="768" w16x9="1600" h16x9="900" w8x5="1440" h8x5="900" />
+    <ASSET id="Header" folder="EOS" class="Header" w="1024" w3x2="1152" w16x9="1600" w8x5="1440" />
+    <ASSET id="ControlButtons"  >
+
+      <BUTTON id="Cancel" folder="ControlButtons" class="ButtonControl" x="384" y="738" x3x2="384" y3x2="738" x16x9="384" y16x9="870" y8x5="870" textattribute="cancel" defaulttext="Cancel"/>
+
+      <BUTTON id="AddItem" folder="ControlButtons" class="ButtonMenu" x="783" y="83" x3x2="879" x16x9="1213" x8x5="1095.25" w3x2="259.75" w16x9="371.75" w8x5="331.75" textattribute="addanother" defaulttext="Main Menu"/>
+      <BUTTON id="Done" folder="ControlButtons" class="ButtonMenu" x="783" y="133" x3x2="879" x16x9="1213" x8x5="1095.25" w3x2="259.75" w16x9="371.75" w8x5="331.75" textattribute="done" defaulttext="Done"/>
+      <BUTTON id="SendToKitchen" folder="ControlButtons" class="ButtonMenu" x="781" y="183" x3x2="879" x8x5="1095.25" x16x9="1213" w3x2="259.75" w16x9="371.75" w8x5="331.75" textattribute="sendtokitchenbutton" defaulttext="Send To Kitchen"/>
+
+      <BUTTON id="Continue" folder="ControlButtons" class="ButtonMenu" x="783" y="680" x3x2="879" y3x2="680" x16x9="1213" y16x9="812" x8x5="1095.25" y8x5="812" w3x2="259.75" w16x9="371.75" w8x5="331.75" textattribute="continue" defaulttext="Continue"/>
+      <BUTTON id="Back" folder="ControlButtons" class="ButtonMenu" x="269" y="680" x3x2="299" y3x2="680" x16x9="412" y16x9="812"  x8x5="373.75" y8x5="812" w3x2="259.75" w16x9="371.75" w8x5="331.75" textattribute="back" defaulttext="Back"/>
+
+      <BUTTON id="CheckOut" folder="ControlButtons" class="ButtonMenu" x="13" y="680" y16x9="812" y8x5="812" w3x2="257" w16x9="371.75" w8x5="331.75" textattribute="checkoutbutton" defaulttext="Check Out"/>
+      <BUTTON id="OrderTypeSmall1" folder="ControlButtons" class="ButtonMenuSmall" x="13" y="530" w="110" w3x2="125" y16x9="670" y8x5="670" w16x9="180" w8x5="160" textattribute="" defaulttext="" buttontype="ordertype"/>
+      <BUTTON id="OrderTypeSmall2" folder="ControlButtons" class="ButtonMenuSmall" x="132" y="530" w="110" w3x2="125" x3x2="145" x16x9="204.75" y16x9="670" y8x5="670" w16x9="180" w8x5="160" x8x5="184.75" textattribute="" defaulttext="" buttontype="ordertype"/>
+      <BUTTON id="OrderTypeSmall3" folder="ControlButtons" class="ButtonMenuSmall" x="132" y="530" w="110" w3x2="125" x3x2="145" x16x9="204.75" y16x9="670" y8x5="670" w16x9="180" w8x5="160" x8x5="184.75" textattribute="" defaulttext="" buttontype="ordertype"/>
+      <BUTTON id="OrderTypeSmall4" folder="ControlButtons" class="ButtonMenuSmall" x="13" y="580" w="110" w3x2="125"  y16x9="720" y8x5="670" w16x9="180" w8x5="160" textattribute="" defaulttext="" buttontype="ordertype"/>
+      <BUTTON id="OrderTypeSmall5" folder="ControlButtons" class="ButtonMenuSmall" x="13" y="580" w="110" w3x2="125" x16x9="204.75" y16x9="720" y8x5="670" w16x9="180" w8x5="160" textattribute="" defaulttext="" buttontype="ordertype"/>
+      <BUTTON id="OrderType1" folder="ControlButtons" class="ButtonMenu" x="13" y="530" y16x9="668" y8x5="668" w3x2="257" w16x9="371.75" w8x5="331.75" textattribute="" defaulttext="" buttontype="ordertype"/>
+      <BUTTON id="OrderType2" folder="ControlButtons" class="ButtonMenu" x="13" y="580" y16x9="718" y8x5="718" w3x2="257" w16x9="371.75" w8x5="331.75" textattribute="" defaulttext="" buttontype="ordertype"/>
+      <BUTTON id="OrderType3" folder="ControlButtons" class="ButtonMenu" x="13" y="630" y16x9="768" y8x5="768" w3x2="257" w16x9="371.75" w8x5="331.75" textattribute="" defaulttext="" buttontype="ordertype"/>
+      <BUTTON id="SendToKitchenCheckOut" folder="ControlButtons" class="ButtonMenu" x="13" y="630" y16x9="768" y8x5="768" w3x2="257" w16x9="371.75" w8x5="331.75" textattribute="sendtokitchenbutton" defaulttext="Send To Kitchen"/>
+
+    </ASSET>
+  </PHASE>
+
+  <PHASE id="OrderPayment" >
+    <ASSET id="Orderbg" folder="EOS" class="Orderbg" w="1024" h="768" w3x2="1152" h3x2="768" w16x9="1600" h16x9="900" w8x5="1440" h8x5="900" />
+
+    <ASSET id="Receipt" folder="EOS" class="Receipt" w="255" h="625" w3x2="284" h3x2="625" w16x9="399" h16x9="757" w8x5="358" h8x5="757" />
+
+    <ASSET id="ButtonGroup0" folder="OrderPayment" class="PaymentButtonGroup" x="240" x3x2="269" x16x9="400" x8x5="343"  y="32" w="784" h="45" w3x2="883" h3x2="45" w16x9="1170" h16x9="45" w8x5="1107" h8x5="45" />
+    <ASSET id="ButtonGroup1" folder="OrderPayment" class="PaymentButtonGroup" x="240" x3x2="269" x16x9="400" x8x5="343" y="79" w="784" h="45" w3x2="883" h3x2="45" w16x9="1170" h16x9="45" w8x5="1107" h8x5="45" />
+    <ASSET id="ButtonGroup2" folder="OrderPayment" class="PaymentButtonGroup" x="240" x3x2="269" x16x9="400" x8x5="343" y="128" w="784" h="45" w3x2="883" h3x2="45" w16x9="1170" h16x9="45" w8x5="1107" h8x5="45" />
+
+    <ASSET id="TenderReceipt" folder="OrderPayment" class="TenderReceipt" x="285" x3x2="314" x16x9="429" x8x5="388" y="180" w="400" h="540" w3x2="499" h3x2="540" w16x9="832" h16x9="672" w8x5="723" h8x5="672"  />
+    <ASSET id="Numberpad" folder="OrderPayment" class="PaymentNumberPad" x="690" x3x2="818" x16x9="1266" x8x5="1116" y="180" w="340" h="550" w3x2="340" h3x2="550" w16x9="340" h16x9="672" w8x5="340" h8x5="672" />
+
+    <ASSET id="Header" folder="EOS" class="Header" w="1024" w3x2="1152" w16x9="1600" w8x5="1440" />
+
+    <ASSET id="ControlButtons" >
+
+      <!-- dine in, take out, and delivery-->
+      <BUTTON id="OrderTypeSmall1" folder="ControlButtons" class="ButtonMenuSmall" x="13" y="630" w="110" w3x2="125" y16x9="670" y8x5="670" w16x9="180" w8x5="160" textattribute="" defaulttext="" buttontype="ordertype"/>
+      <BUTTON id="OrderTypeSmall2" folder="ControlButtons" class="ButtonMenuSmall" x="132" y="630" w="110" w3x2="125" x3x2="145" x16x9="204.75" y16x9="670" y8x5="670" w16x9="180" w8x5="160" x8x5="184.75" textattribute="" defaulttext="" buttontype="ordertype"/>
+      <BUTTON id="OrderType1" folder="ControlButtons" class="ButtonMenu" x="13" y="630" y16x9="668" y8x5="668" w3x2="257" w16x9="371.75" w8x5="331.75" textattribute="" defaulttext="" buttontype="ordertype"/>
+      <BUTTON id="OrderType2" folder="ControlButtons" class="ButtonMenu" x="13" y="680" y16x9="718" y8x5="718" w3x2="257" w16x9="371.75" w8x5="331.75" textattribute="" defaulttext="" buttontype="ordertype"/>
+
+      <!-- bottom bar buttons-->
+      <BUTTON id="Orders" folder="ControlButtons" class="ButtonControl" x="0" y="738" x3x2="0" y3x2="738" x16x9="0" y16x9="870" y8x5="870" textattribute="orders" defaulttext="Order Mgmt"  />
+      <BUTTON id="Ordering" folder="ControlButtons" class="ButtonControl" x="0" y="738" x3x2="0" y3x2="738" x16x9="0" y16x9="870" y8x5="870" textattribute="ordering" defaulttext="Ordering"/>
+
+      <BUTTON id="Cancel" folder="ControlButtons" class="ButtonControl" x="384" y="738" x3x2="384" y3x2="738" x16x9="384" y16x9="870" y8x5="870" textattribute="cancel" defaulttext="Cancel"/>
+
+    </ASSET>
+  </PHASE>
+
+</THEME>

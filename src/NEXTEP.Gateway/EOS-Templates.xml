@@ -1,0 +1,33 @@
+<TEMPLATES rootfolder="EOS/Templates">
+  <TEMPLATE name="Select 1 of N-12" maxbuttons="12" defaultbuttontype="SELECTONE"  continuemenu="false" displayreceipt="true" displayad="false" additembutton="false" scrollable="true" backbutton="true" donebutton="false" classname="eosselect1ofn" >
+    <SUPPORTEDBUTTONTYPE buttontype="SELECTONE" />
+    <SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON" />
+    <SUPPORTEDBUTTONTYPE buttontype="BLANK" />
+  </TEMPLATE>
+  <TEMPLATE name="Select 1 of N-12 Mod" maxbuttons="12" defaultbuttontype="SELECTONEMODIFIER"  continuemenu="false" displayreceipt="true" displayad="false" additembutton="false" scrollable="true" backbutton="true" donebutton="false" classname="eosselect1ofn" >
+    <SUPPORTEDBUTTONTYPE buttontype="SELECTONEMODIFIER" />
+    <SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON" />
+    <SUPPORTEDBUTTONTYPE buttontype="BLANK" />
+  </TEMPLATE>
+  <TEMPLATE name="Select Many of N-12" maxbuttons="12" defaultbuttontype="SELECTONEQUANTITY"  continuemenu="true" displayreceipt="true" displayad="false" scrollable="true" backbutton="true" classname="eosselectmanyofn" donebutton="false" popup="false" descriptiontype="i-button" additembutton="false">
+    <SUPPORTEDBUTTONTYPE buttontype="SELECTONEQUANTITY" />
+    <SUPPORTEDBUTTONTYPE buttontype="BLANK" />
+  </TEMPLATE>
+  <TEMPLATE name="Select Many of N-12 Mod" maxbuttons="12" defaultbuttontype="SELECTMANYMODIFIER"
+	continuemenu="true" displayreceipt="true" displayad="false" scrollable="true" backbutton="true"
+	classname="eosselectmanyofn" donebutton="false" popup="false" descriptiontype="i-button" additembutton="false">
+    <SUPPORTEDBUTTONTYPE buttontype="SELECTMANYMODIFIER" />
+    <SUPPORTEDBUTTONTYPE buttontype="BLANK" />
+  </TEMPLATE>
+  <TEMPLATE name="Select Many of N-12 LNM" maxbuttons="12" defaultbuttontype="LESSMORE"  continuemenu="true" displayreceipt="true" displayad="false" scrollable="true" backbutton="true" classname="eosselectmanyofn" donebutton="false" popup="false" descriptiontype="i-button" additembutton="false">
+    <SUPPORTEDBUTTONTYPE buttontype="LESSMORE" />
+    <SUPPORTEDBUTTONTYPE buttontype="BLANK" />
+  </TEMPLATE>
+  <TEMPLATE name="Weigh Item" maxbuttons="1" defaultbuttontype="SELECTONEMODIFIER" additembutton="false" continuemenu="true" displayreceipt="true"
+		displayad="false" scrollable="false" backbutton="true" continuebutton="false" donebutton="false" classname="eosweightitem" popup="false">
+    <SUPPORTEDBUTTONTYPE buttontype="SELECTONEMODIFIER" />
+  </TEMPLATE>
+  <TEMPLATE name="Order Review" maxbuttons="1" defaultbuttontype="CHECKOUT"  continuemenu="false" displayreceipt="true" displayad="false" backbutton="true" additembutton="true" donebutton="true" classname="eosorderreview">
+    <SUPPORTEDBUTTONTYPE buttontype="CHECKOUT" />
+  </TEMPLATE>
+</TEMPLATES>

@@ -1,0 +1,237 @@
+﻿@using NEXTEP.Gateway.Areas.SoftwareUpdates.Models;
+@using NEXTEP.Gateway.Common.API.SoftwareUpdates;
+@model NEXTEP.Gateway.Areas.SoftwareUpdates.Models.ThreadAssignmentModel
+
+@{
+    Layout = null;
+}
+
+<div id="thread-assignment-container" class="form-group">
+    <div class="editorContainer" style="padding:3px">
+        <div class="editorTitle"><span class="editorTitleText">Thread Assignment</span></div>
+        <div class="editor" style="padding-top:5px">
+            <div class="row su-form-row">
+                <label class="labelText">Thread</label>
+            </div>
+            <div class="row su-form-row">
+                <label class="labelText su-labelText-highlight">@Model.ThreadName</label>
+            </div>
+            <div class="row su-form-row" style="padding-left:15px" data-bind="visible: errorMessage().length > 0">
+                <div class="alert alert-danger" role="alert"><span data-bind="text: errorMessage"></span></div>
+            </div>
+
+            <!-- tabs -->
+            <ul id="tabNavigation" class="nav nav-tabs">
+                <li role="presentation" class="active"><a id="tabCustomers" href="#" role="tab" data-toggle="tab">Customer/Themes&nbsp;&nbsp;<span class="badge" data-bind="text: customerCount, visible: (customerCount() > 0)"></span></a></li>
+                <li role="presentation"><a id="tabLocations" href="#" role="tab" data-toggle="tab">Locations&nbsp;&nbsp;<span class="badge" data-bind="text: locationCount, visible: (locationCount() > 0)" ></span></a></li>
+            </ul>
+
+            <div data-bind="visible: activeTab() == 'customers'" class="RadGrid RadGrid_NEXTEP">
+                <div class="rgRow su-search"><span class="labelText">Search </span><input id="txtSearch" type="text" class="dataText" /></div>
+                <!-- header -->
+                <div class="rgHeaderWrapper" style="padding-right:15px;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="rgHeader su-col-header" style="width:33%">Customer</th>
+                                <th class="rgHeader su-col-header" style="width:33%;text-align:center">Themes</th>
+                                <th class="rgHeader su-col-header" style="width:33%"></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <!-- rows -->
+                <div id="grdCustomers" class="su-scrollable-table table-responsive">
+                    <table style="width: 100%" class="table">
+                        @foreach (CustomerSummary summary in Model.Summary)
+                        {
+                            string rowId = "row" + summary.CustomerId;
+                            string removeButtonId = "btnRemoveTheme" + summary.CustomerId;
+                            string addButtonId = "btnAddTheme" + summary.CustomerId;
+                            string threadCountId = "txtThreadCount" + summary.CustomerId;
+                            string highlightRow = (summary.ThreadCount > 0) ? "su-thread-assignement-highlight" : string.Empty;
+                            <tr class="rgRow su-grid-row @highlightRow" id="@rowId" data-search="@summary.CustomerCode.ToLower() @summary.CustomerName.ToLower()" >
+                                <td style="width:33%" class="hidden-xs hidden-sm">@summary.CustomerCode - @summary.CustomerName</td>
+                                <td style="width:33%" class="visible-xs visible-sm hidden-md hidden-lg">@summary.CustomerCode</td>
+
+                                <td style="width:33%;text-align:center"><span id="@threadCountId" data-themecount="@summary.Themes.Count">@summary.ThreadCount</span> of <span>@summary.Themes.Count</span> <a href="#" onclick="_softwareUpdates.threadAssignment.showThemesPopup(@Model.ThreadId,'@Model.ThreadName',@summary.CustomerId);"><span class="glyphicon glyphicon-filter thread-assignment-edit" aria-hidden="true"></span></a> </td>
+                                <td style="width:33%;text-align:center">
+                                    @{
+                                        string hideRemove = string.Empty;
+                                        string hideAdd = string.Empty;
+                                        if (summary.ThreadCount == summary.Themes.Count)
+                                        {
+                                            hideAdd = "su-customer-theme-btn-hidden";
+                                        }
+                                        else
+                                        {
+                                            hideRemove = "su-customer-theme-btn-hidden";
+                                        }
+                                        <button id="@removeButtonId" onclick="_softwareUpdates.threadAssignment.removeTheme(@Model.ThreadId,@summary.CustomerId); return false;" class="normalButton su-customer-theme-btn su-customer-theme-btn-remove @hideRemove">Remove</button>
+                                        <button id="@addButtonId" onclick="_softwareUpdates.threadAssignment.addTheme(@Model.ThreadId,@summary.CustomerId); return false;" class="normalButton su-customer-theme-btn su-customer-theme-btn-add @hideAdd">Add</button>
+                                    }
+                                </td>
+                            </tr>
+                                        }
+                    </table>
+                </div>
+            </div>
+            <div data-bind="visible: activeTab() == 'locations'" class="RadGrid RadGrid_NEXTEP table-responsive">
+                <div class="row su-form-row" style="padding-left: 18px;">
+                    <label class="labelText">List of locations to receive a specific version of the software. This should only be used when a location is to received a different version of the software, like a hot fix or beta version.</label>
+                </div>
+                <!-- header -->
+                <div class="rgHeaderWrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th class="rgHeader su-col-header" style="width:33%">Customer</th>
+                                <th class="rgHeader su-col-header" style="width:33%">Location</th>
+                                <th class="rgHeader su-col-header" style="width:33%"><span>&nbsp;</span></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+                <!-- list of location -->
+                <div>
+                    <div id="grdLocations" class="su-scrollable-table table-responsive">
+                        @if(Model.LocationUpdates.Count() > 0)
+                        {
+                            <table style="width: 100%" class="table">
+                                @foreach (LocationUpdate locationUpdate in Model.LocationUpdates.OrderBy(lu => lu.LocationId))
+                                {
+                                    <tr class="rgRow su-grid-row">
+                                        <td style="width:33%" class="hidden-xs hidden-sm">@locationUpdate.CustomerCode - @locationUpdate.CustomerName</td>
+                                        <td style="width:33%" class="visible-xs visible-sm hidden-md hidden-lg">@locationUpdate.CustomerCode</td>
+                                        <td style="width:33%">@locationUpdate.LocationId</td>
+                                        <td style="width:33%"><button onclick="_softwareUpdates.threadAssignment.removeLocation(@locationUpdate.ThreadId, @locationUpdate.LocationUpdateId); return false;" class="normalButton su-customer-theme-btn su-customer-theme-btn-remove ">Remove</button></td>
+                                    </tr>
+                                }
+                            </table>
+                        }
+                        else
+                        {
+                            <div class="row su-form-row" style="text-align:center" >
+                                <label class="labelText">No location updates exist for @Model.ThreadName</label>
+                            </div>
+                        }
+                    </div>
+                    <div class="row su-form-row" >
+                        <button class="normalButton" onclick="_softwareUpdates.threadAssignment.showLocationPopup(@Model.ThreadId); return false;">Add Location</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row su-form-row" style="text-align:right; padding-top: 3px;">
+            <button class="normalButton" onclick="_softwareUpdates.threadAssignment.close(); return false;">Done</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- customer theme popup-->
+<div id="popupCustomerTheme" class="modal" tabindex="-1" data-backdrop="static" role="dialog">
+    <div id="customer-theme-container" class="modal-dialog model" role="document">
+        <div class="modal-content">
+            <form class="editorContainer">
+                <div class="modal-header">
+                    <div class="editorTitle">
+                        <span class="editorTitleText">Customer Themes</span>
+                    </div>
+                </div>
+                <div class="modal-body RadGrid RadGrid_NEXTEP">
+                    <div class="row su-form-row" data-bind="visible: errorMessage().length > 0">
+                        <div class="alert alert-danger" role="alert"><span data-bind="text: errorMessage"></span></div>
+                    </div>
+                    <div class="row su-form-row su-search"><span class="labelText">Search </span><input id="txtThemeSearch" type="text" class="dataText" /></div>
+                    <div class="row su-form-row">
+                        <table style="width:100%">
+                            <tr>
+                                <td class="rgHeader su-col-header" style="width:33%"><span>Theme Name</span></td>
+                                <td class="rgHeader su-col-header" style="text-align:center;width:33%"><span>Assigned Thread</span></td>
+                                <td class="rgHeader su-col-header" style="text-align:center;width:33%"><span>&nbsp;</span></td>
+                            </tr>
+                        </table>
+                    </div>                    
+                    <div class="row su-form-row su-customer-themes-list" data-bind="hidden: (themes().length > 0)">                        
+                        <table id="grdThemes" data-bind="foreach: themes" style="width:100%">
+                            <tr class="rgRow su-grid-row" data-bind="attr: { 'data-theme-search': (Theme.toLowerCase() + ' ' + ThreadName.toLowerCase()) }, css: { 'su-thread-assignement-highlight': $parent.currentThreadId() == ThreadId, 'su-thread-assignement' : $parent.currentThreadId() != ThreadId }" >
+                                <td style="width:33%"><span data-bind="text: Theme"></span></td>
+                                <td style="text-align:center;width:33%" data-bind="visible: ThreadName.length > 0"><span data-bind="text: ThreadName"></span></td>
+                                <td style="text-align:center;width:33%" data-bind="visible: ThreadName.length == 0"><span class="alert alert-danger" role="alert">Not assigned to a thread.</span></td>
+                                <td style="text-align:center;width:33%" data-bind="visible: $parent.currentThreadId() != ThreadId">
+                                    <button data-bind="click: $parent.addThread" class="normalButton su-customer-theme-btn su-customer-theme-btn-add">Add</button>
+                                </td>
+                                <td style="text-align:center;width:33%" data-bind="visible: $parent.currentThreadId() == ThreadId">
+                                    <button data-bind="click: $parent.removeThread" class="normalButton su-customer-theme-btn su-customer-theme-btn-remove">Remove</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="row su-form-row" data-bind="visible: (themes().length == 0)"><label class="labelText">Loading themes...</label></div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnDone" type="button" class="normalButton" onclick="_softwareUpdates.threadAssignment.hideThemesPopup();">Done</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<!-- add location popup -->
+<div id="popupAddLocation" class="modal" tabindex="-1" data-backdrop="static" role="dialog">
+    <div id="add-location-container" class="modal-dialog model" role="document">
+        <div class="modal-content">
+            <form id="frmAddLocation" class="editorContainer">
+                <div class="modal-header">
+                    <div class="editorTitle">
+                        <span class="editorTitleText">Add Location</span>
+                    </div>
+                </div>                
+                <div class="modal-body">
+                    <div class="row su-form-row" data-bind="visible: errorMessage().length > 0">
+                        <div class="alert alert-danger" role="alert"><span data-bind="text: errorMessage"></span></div>
+                    </div>
+                    <div class="row su-form-row">
+                        <label class="labelText">Customer</label>
+                    </div>
+                    <div class="row su-form-row">
+                        <select id="ddCustomer" name="ddCustomer" required class="form-control" onchange="_softwareUpdates.threadAssignment.customerSelected();" placeholder="Select a customer..." >
+                            @foreach (CustomerSummary summary in Model.Summary)
+                            {
+                                <option value="@summary.CustomerCode">@summary.CustomerName</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="row su-form-row">
+                        <label for="ddCustomer" class="labelText Red"></label>
+                    </div>
+                    <div class="row su-form-row">
+                        <label class="labelText">Location</label>
+                    </div>
+                    <div class="row su-form-row">
+                        <select id="ddLocation" name="ddLocation" class="selectpicker form-control" required data-bind="options: locations,
+                                                                                       optionsText: 'LocationName',
+                                                                                       optionsValue: 'LocationNumber',
+                                                                                       optionsCaption: 'Select a location...'" >                            
+                        </select>
+                    </div>
+                    <div class="row su-form-row">
+                        <label for="ddLocation" class="labelText Red"></label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="btnSave" type="button" class="normalButton" onclick="_softwareUpdates.threadAssignment.addLocation();">Save</button>
+                    <button id="btnCancel" type="button" class="normalButton" onclick="_softwareUpdates.threadAssignment.hideLocationPopup();">Cancel</button>
+                </div>
+            </form>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
+
+<script>
+    $(document).ready(function () {
+        _softwareUpdates.threadAssignment.init(@Model.CustomerCount, @Model.LocationUpdates.Count());
+    });
+</script>

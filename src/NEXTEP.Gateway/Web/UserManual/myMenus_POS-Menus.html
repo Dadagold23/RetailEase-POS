@@ -1,0 +1,400 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="author" content="Brett Duncan | Marketing | NEXTEP SYSTEMS" />
+    <meta name="viewport" content="width=device-width initial-scale=1.0 maximum-scale=1.0 user-scalable=yes" />
+
+    <title>Menus: POS Menus User Guide</title>
+
+    <link type="text/css" rel="stylesheet" href="css/mynextep-user-manual.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/jquery.mmenu.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/addons/jquery.mmenu.dragopen.css" />
+
+    <script type="text/javascript" src="src/js/hammer.min.js"></script>
+
+    <script type="text/javascript" src="src/js/jquery.1.11.min.js"></script>
+    <script type="text/javascript" src="src/js/jquery.mmenu.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.dragopen.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.fixedelements.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            var $menu = $('nav#menu'),
+                $html = $('html, body');
+
+            $menu.mmenu({
+                dragOpen: true
+            });
+
+            $menu.find('li > a').on(
+                'click',
+                function (e) {
+                    var href = $(this).attr('href');
+
+                    //	if the clicked link is linked to an anchor, scroll the page to that anchor
+                    if (href.slice(0, 1) == '#') {
+                        $menu.one(
+                            'closed.mm',
+                            function () {
+                                setTimeout(
+                                    function () {
+                                        $html.animate({
+                                            scrollTop: $(href).offset().top
+                                        });
+                                    }, 10
+                                );
+                            }
+                        );
+                    }
+                }
+            );
+        });
+    </script>
+    <!-- This kills copy text features on the web page -->
+    <script type="text/JavaScript">
+        function killCopy(e) {
+            return false
+        }
+        function reEnable() {
+            return true
+        }
+        document.onselectstart = new Function("return false")
+        if (window.sidebar) {
+            document.onmousedown = killCopy
+            document.onclick = reEnable
+        }
+    </script>
+
+    <!-- This disables right-clicking to access select-all and copy features -->
+    <script type="text/JavaScript">
+        var message = "NoRightClicking";
+        function defeatIE() { if (document.all) { (message); return false; } }
+        function defeatNS(e) {
+            if
+                (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers) { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = defeatNS; }
+        else { document.onmouseup = defeatNS; document.oncontextmenu = defeatIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+</head>
+    <body>
+        <div id="page">
+            <div class="header FixedTop">
+                <a href="#menu"></a>
+                Menus: POS Menus
+            </div>
+            <div class="subNav_wrapper">
+                <div class="subNav_menu">
+                    <ul>
+                        <li><a href="#section1">Overview</a></li>
+                        <li><a href="#section2">Adding / Editing POS Menus</a></li>
+                        <li><a href="#section3">Copying POS Menus</a></li>
+                        <li><a href="#section4">Adding POS Menu Items</a></li>
+                        <li><a href="#section5">Adding a POS Menu Button</a></li>
+                        <li><a href="#section6">Adding an Item to a Menu</a></li>
+                        <li><a href="#section7">Navigation</a></li>
+                        <li><a href="#section8">SELECTMANY</a></li>
+                        <li><a href="#section9">SELECT NE</a></li>
+                        <li><a href="#section10">SELECT LNM</a></li>
+                        <li><a href="#section11">Deleting &amp; Reordering POS Menu Objects</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mainTextWrapper">
+                <!-- Anchor Link -->
+                <h1><a class="anchor" name="section1">Menus: POS Menus</a></h1>
+
+                <p>POS menus are initially created by the NEXTEP Creative Team, and then adjusted on-site by the NEXTEP installer as required. Once the NEXTEP installer leaves the site, is it the responsibility of the site personnel to maintain their menus. Extensive menu changes post-installation can be deferred to NEXTEP. </p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/pos-menus.jpg" /><span><img class="big" src="images/pos-menus.jpg"  /></span></li>
+                </ul>
+
+                <p>The functionality of the POS menus tool mirrors that of the kiosk menus and menu boards. Clicking on the numbered menu title links on the left side of the screen will take you to a screen where you can add/delete items from a menu, or enable/disable items on a menu. The “Edit menu” links take you to the properties for that menu, and the “Copy” links allow you to create a new menu using the properties of an existing menu.</p>
+
+                <p>Additionally, notice how several of the menus have red X’s next to them. Clicking on a red X will delete the menu from the system. Only menus that are not currently in use and are not referenced by another menu will have a red X and be able to be deleted.</p>
+
+                <p>The Previewer can be brought up by clicking on the “Preview” button in the bottom right area of the screen. </p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/pos-menus-2.jpg" /><span><img class="big" src="images/pos-menus-2.jpg"  /></span></li>
+                </ul>
+
+                <p>The Previewer is a very useful tool when working on POS menus. Notice how the menus are numbered on the left side of the screen. In order to find which menu you wish to work on, you can navigate to it in the previewer, which will display the number of the menu you are currently viewing. You can then access the items or properties of that menu by clicking on the appropriate menu.</p>
+
+                <p>POS menus display differently than kiosk menus (as explained later in this manual). With a POS menu, up to 3 different menus may be displayed simultaneously as the cashier moves through the order flow. </p>
+
+                <p>Below, you will see a side by side comparison of the Previewer, and the item list for that menu. Notice the line in the top center of the previewer showing Current menu: 1 > 5 > 35. This indicates that column 1 is displaying menu 1, column 2 is displaying menu 5, and column 3 is displaying menu 35. Also note that in the bottom screenshot, the header reads “menu 1” as well. Each line item on the POS menu items screen corresponds to a button on the menu in the Previewer.</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/pos-previewer-2.jpg" /><span><img class="big" src="images/pos-previewer-2.jpg "  /></span></li>
+                </ul>
+
+
+                <!-- END SECTION ONE: Overview ===========------------- -->    
+
+                <!-- BEGIN SECTION TWO: Adding / Editing POS Menus =====----- -->                
+
+                <h2><a class="anchor" name="section2">Adding / Editing POS Menus</a></h2>
+
+                <p>When you click on “Add menu” to create a new POS menu, or “Edit menu” to modify an existing POS menu, you will see the following:</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myMenus-10.jpg" /><span><img class="big" src="images/myMenus-10.jpg"  /></span></li>
+                </ul>
+
+                <p>This screen is where you enter the properties of the new POS menu. Many of these fields need to have information entered into them, but some do not. Here is a quick breakdown of the different POS menu properties:</p>
+
+                <p><b>Title </b>– This is the title of the POS menu. This is not employee facing, and may either follow the naming convention put in place by NEXTEP Creative at inception, or any other type of description for the menu that will otherwise enable you to identify it.</p>
+
+                <p><b>Header</b> – This is typically an instructional message for the employee that will appear at the top of the menu, for instance, “Choose a Side”, or “Select up to 2 items.” It can also be a question that the employee might ask the customer such as “Would you like to add extra cheese or bacon?”</p>
+
+                <p><b>Voiceover </b>– The default value for this is Empty.swf. Voiceovers are used by menus where a voice tells the employee what action to take. This is not a typical setup, and requires sound files to be prerecorded and uploaded for selection. </p>
+
+                <p><b>Ad</b> – Ads are typically used to call attention to certain items on a menu, or they may just be a side graphic on the menu designating it as a breakfast or lunch menu, or other type of special selection. </p>
+
+                <p><b>Upsell Item</b> – If an upsell item is selected from this drop-down, the cashier will be taken to a screen after they have made their selection, offering that item as an upsell opportunity. An example of this would be if a customer selects a sandwich, they may be offered a meal combo to go with it.</p>
+
+                <p><b>Alcohol</b> – This check-box designates the menu as an Alcohol menu, which will then prompt a screen requiring the employee to confirm that the customer is of legal age to purchase alcohol. Additionally, there is built in functionality for the system to hide Alcohol menus on certain devices. For instance, Alcohol menus may only be available on a POS that is located close to the bar, but not on other POSs located throughout the establishment.</p>
+
+                <p><b>Upsell</b> – This check-box designates the menu as an Upsell menu, and is used in conjunction with the Upsell item feature. For instance, one menu using an Upsell item feature may point to another menu that is designated as an Upsell menu. Upsell opportunities presented vs. selected are tracked on the Dashboard page.</p>
+
+                <p><b>Employee</b> – This check-box designates the menu as a menu that would be available to employees only. This functionality is not typically used, but is available in a POS package that contains special pricing for employees once they have been identified as such, typically after they have entered an employee ID at the beginning of the menu flow. </p>
+
+                <p><b>Start menu</b> – This check-box designates the menu as the beginning menu in a series, and is typically only used for the main POS menu.</p>
+
+                <p><b>Background</b> – Allows for selection of an alternate background. This feature is not typical used, as most menus are created with a uniform theme by NEXTEP Creative.</p>
+
+                <p><b>Template</b> – There are numerous menu templates to be selected. Each template allows for a different type of selection by the employee. Here is a list of the most commonly used templates and their functions:</p>
+
+                <p><b>• Select 1 of N-12</b> – The employee selects 1 out of a group of up to 12 available choices. These choices must be items or menu Buttons. POS menus are limited to 12 items because that is all that will fit on the screen.</p>
+
+                <p><b>• Select 1 of N-12 Mod</b> – The employee selects 1 out of a group of up to 12 available modifications to an item previously selected, typically a menu where the employee can only select one modification to an item, such as the flavor of cheese on a sandwich.</p>
+
+                <p><b>• Select Many of N-12</b> – The employee is able to select multiple selections out of a group of options. For example, selecting or deselecting the ingredients in a stir fry.</p>
+
+                <p><b>• Select Many of N-12 Mod</b> – The employee is able to select several choices out of a list of up to 12, typically a toppings menu where an employee might select onions, lettuce, pickles, etc.</p>
+
+                <p><b>• Select Many of N-12 LNM</b> – This type of menu is typically used for condiments or sauces. LNM stands for Less / Normal / More. It gives the employee the option to select multiple different condiments such as Ketchup, Mustard, Relish, etc., and to then choose LNM for each of those choices, for instance: Less may be Ketchup on the Side, Normal may be the regular amount of Ketchup, and More may be Extra Ketchup.</p>
+
+                <p><b>• Select Many of N-12 NE Check</b> – The employee is limited to a configurable quantity of toppings or ingredients. For example, a variety of ingredients may be offered for a stir fry, but the user is only able to select up to 5 items.</p>
+
+                <p><b>• Order Review</b> – The Order Review template should only be used on the final order review screen, which will have been set up by NEXTEP Creative.</p>
+
+                <!-- END SECTION TWO: Adding / Editing POS Menus =====----- -->     
+
+                <!-- BEGIN SECTION THREE: Copying POS Menus ==========---- -->                 
+                <h2><a class="anchor" name="section3">Copying POS Menus</a></h2>
+
+                <p>For an easy way to create a POS menu with the same layout and/or items as another, use the copy function. From the main POS menu screen, click the “Copy” link on the menu that you wish to copy from. This function works just like copying an item in the items section. When you click on “Copy”, you are taken to the detail screen of the new menu, which will be populated with the settings from the menu that you copied from. Simply change the settings you wish to change, rename the menu, and click “OK”. Your new (copied & modified) menu will appear in the list on the main POS menu screen.</p>
+
+                <!-- END SECTION THREE: Copying POS Menus ==========---- -->      
+
+                <!-- BEGIN SECTION FOUR: Adding POS Menu Items ========------ -->                 
+                <h2><a class="anchor" name="section4">Adding POS Menu Items</a></h2>
+
+                <p>There are many combinations of how items may be arranged on POS menus. When looking at the screenshot below, notice how there are different types of objects on this POS menu. Each object placed on the menu board will correspond with an object displayed.</p>
+
+                <p>There are typically 3 types of objects that can be placed on a POS menu:</p>                
+
+                <p><i>SELECTONE or SELECTMANY </i>– The actual text of the item selection object may vary depending on the template you are using. If you are using a 1 of N template, it will say SELECTONE. If you are using a Many of N template, it will say SELECTMANY. Regardless of the syntax, it is typically an item or Modifier that the employee will be selecting. </p>
+
+                <p><i>MENUBUTTON</i> – A non-item button that will navigate the employee to a menu containing other items which may be selected. For example, your menu may have MENUBUTTONS for sandwiches, sides drinks, etc., that take the employee to the menus which contain the options for those items.</p>
+
+                <p><i>BLANK</i> – Inserts a blank line between two items. This is another way to split up items without grouping them into different sections.</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/pos-add-item.jpg" /><span><img class="big" src="images/pos-add-item.jpg"  /></span></li>
+                </ul>
+
+                <p>Additionally, if you wish to work on multiple POS menus’ items at the same time, you can navigate through the various POS menus using the Next and Prev buttons. This will save you mouse clicks and page load time by not having to go back to the Main menu to select another POS menu to work on.</p>
+
+                <!-- END SECTION FOUR: Adding POS Menu Items ========------ --> 
+
+                <!-- BEGIN SECTION FIVE: Adding a POS Menu Button ==========----- -->                 
+                <h2><a class="anchor" name="section5">Adding a POS Menu Button</a></h2>
+
+                <p>To add a menuBUTTON to a menu, change the button type on an empty object to MENUBUTTON and click the “Edit” link.</p>                
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/pos-menu-button.jpg" /><span><img class="big" src="images/pos-menu-button.jpg"  /></span></li>
+                </ul>
+
+                <p>You will then be taken to a properties screen for that MENUBUTTON where you will then need to set the properties for that MENUBUTTON.</p>
+
+                <p><b>Button Text</b> – The text that will be displayed on the MENUBUTTON on the POS.</p>
+
+                <p><b>Image</b> – The image that will be displayed on the MENUBUTTON on the POS.</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/pos-menu-button-2.jpg" /><span><img class="big" src="images/pos-menu-button-2.jpg"  /></span></li>
+                </ul>
+
+                <p><b>Show Price 1/2/3</b> – Shows the price of the first item on the menu that the MENUBUTTON points to.</p>
+
+                <p><b>Show Description</b> – Shows the description of the first item on the menu that the MENUBUTTON points to.</p>
+
+                <p><b>Day Part</b> – The Time of Day that the MENUBUTTON will show on the POS.</p>
+
+                <p><b>Next Menu</b> – The POS menu that the employee will be taken to when they select this MENUBUTTON.</p>
+
+                <!-- END SECTION FIVE: Adding a POS Menu Button ==========----- --> 
+
+                <!-- BEGIN SECTION SIX: Adding an Item to a Menu ========------- -->                 
+                <h2><a class="anchor" name="section6">Adding an Item to a Menu</a></h2>
+
+                <p>To add an item to a menu, change the button type on an empty object to SELECTONE or SELECTMANY (depending on the template) and click on “Edit”. item selections behave differently depending on what template is being used. Here are some different item selection property screens that you may encounter: </p>      
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/pos-select-one.jpg" /><span><img class="big" src="images/pos-select-one.jpg"  /></span></li>
+                </ul>
+
+                <p><b>Item </b>– Choose an item out of the drop-down that you wish to have on the menu.</p>
+
+                <p><b>Show Price</b> – Check this box to have the price displayed with the item on the menu. Best practice is to always check this box, if an item has a zero price, nothing will be displayed.</p>
+
+                <p><b>Modify Menu</b> – If this is enabled, when an item is ordered, you can tap on it in the POS shopping cart and select modify. The Modify menu for that item will be displayed if one exists. If no Modify menu exists, the modify option will not be present when the item is selected in the shopping cart.</p>
+
+                <p><b>Select Quantity</b> – Allows the employee to select a quantity of an item using + and – buttons.</p>
+
+                <p><b>Next Menu</b> – Used for routing. The menu chosen here will be the next menu to be presented to the employee after they have made their selection. </p>
+
+                <!-- END SECTION SIX: Adding an Item to a Menu ========------- --> 
+
+                <!-- BEGIN SECTION SEVEN: Navigation ==============------------ -->                 
+                <h2><a class="anchor" name="section7">Navigation</a></h2>
+
+                <p>Every item and MENUBUTTON in the system routes to another menu. This is how the system knows which screens to display depending on what item or Modifiers the employee chooses. In some cases each individual selection on a menu will be routed to a different revenue center. You may have a Main menu with Hamburger, Pizza, Sandwich, and each of those items will take its own path of choices as the employee builds the order. There are also many instances where an entire menu may route to another menu, these are commonly select many menus, where an employee will select multiple choices and then press next or continue. </p>  
+
+                <!-- END SECTION SEVEN: Navigation ==============------------ --> 
+
+                <!-- BEGIN SECTION EIGHT: SELECTMANY ==============------------ -->                 
+                <h2><a class="anchor" name="section8">SELECTMANY</a></h2>
+
+                <p>For this type of selection you need only to select the item and check the Show Price box.</p>  
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/pos-select-one-2.jpg" /><span><img class="big" src="images/pos-select-one-2.jpg"  /></span></li>
+                </ul> 
+
+                <p>Also, with a Select Many template, the whole menu routes to a Continue menu, which must be set (see top of screenshot below). The Continue menu is much like the Next menu setting on a SELECTONE object. It tells the system what menu to go to next.</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/pos-select-many.jpg" /><span><img class="big" src="images/pos-select-many.jpg"  /></span></li>
+                </ul>
+
+                <!-- END SECTION EIGHT: SELECTMANY ==============------------ -->
+
+                <!-- BEGIN SECTION NINE: SELECT NE ===========-------------- -->                 
+                <h2><a class="anchor" name="section9">SELECT NE</a></h2>
+
+                <p>A SELECT NE object uses 3 different items. In general, all 3 boxes could be set to the same item, however if you wish to include the first 2-3 items and charge for subsequent items, then you will need to have a “No” item, an “item” and an “Extra” item (No Mustard/Side of Mustard, Mustard, Extra Mustard). You then need to set how many items are included, and how many items the customer will be limited to choosing. </p>  
+                
+                <p>These quantities can be identical if you are simply using this menu to limit the number of toppings a customer can select, or the numbers can be different. For instance, if you wanted to include 2 toppings and charge for subsequent toppings, but still limit the customer to 5 toppings, the setting would be 2 included and 5 maximum, even thought there might be 15 items to choose from.</p>
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/pos-select-ne.jpg" /><span><img class="big" src="images/pos-select-ne.jpg"  /></span></li>
+                </ul>     
+
+                <!-- END SECTION NINE: SELECT NE ===========-------------- --> 
+
+                <!-- BEGIN SECTION TEN: SELECT LNM ===-------------- -->
+
+                <h2><a class="anchor" name="section10">SELECT LNM</a></h2>
+
+                <p>A SELECT LNM object uses 3 different items. A “No” item, an “item” and an “Extra” item (No Jalapeños, Jalapeños, Extra Jalapeños). </p>  
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/pos-select-lnm-1.jpg" /><span><img class="big" src="images/pos-select-lnm-1.jpg"  /></span></li>
+                </ul>
+
+                <p>When the employee selects the “NO” item, the button text will change to the button text of that item. The same is true for the “Extra” item. This object type also uses a Continue menu.</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/pos-select-ne-2.jpg" /><span><img class="big" src="images/pos-select-ne-2.jpg"  /></span></li>
+                </ul>
+
+                <!-- END SECTION TEN: SELECT LNM ===-------------- -->
+                
+                <!-- BEGIN SECTION ELEVEN: Deleting & Reordering POS Menu Objects -->
+
+                <h2><a class="anchor" name="section11">Deleting &amp; Reordering POS Menu Objects</a></h2>
+
+                <p>To remove an item or section from a POS menu, simply change the drop-down box to Delete menu item. You will get a confirmation box. Click “OK”, and the screen will refresh and the item will be gone. Rather than delete objects though, you can switch them off. Simply toggle the green ON switch to a red OFF switch, and the item will not appear on the POS menu. This may be a better option if you wish to add the item back at a later time.</p>  
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/pos-delete-1.jpg" /><span><img class="big" src="images/pos-delete-1.jpg"  /></span></li>
+                </ul>
+
+                <p>If you run out of empty spaces and need to add more objects to the POS menu, click on Add menu item at the bottom, this will create additional blank spaces for you to populate, these new spaces will default to SELECTXXX, but can be changed as needed. Additionally, if you wish to rearrange items on the menu, you may click on Reorder By Name, which will sort them alphabetically, or you may drag and drop them to reorder.</p>
+                
+                <ul class="enlarge">
+                    <li><img class="little" src="images/pos-delete-2.jpg" /><span><img class="big" src="images/pos-delete-2.jpg"  /></span></li>
+                </ul>
+
+                <!-- END SECTION ELEVEN: Deleting & Reordering POS Menu Objects -->
+
+                <!-- END CONTENT AREA ===================================---------------------- -->               
+            </div>
+
+            <div class="footer FixedBottom">
+                Copyright &copy; 2014-2022 <span style="color: #f3a147;">NEXTEP SYSTEMS</span> | Need Support? Call <a href="tel:+1800229933" style="color: #f3a147; text-decoration: none;">866.654.4646</a>
+            </div>
+            <nav id="menu">
+                <ul>
+                    <li><a href="introduction.html">Introduction</a></li>
+                    <li><a href="myDashboard.html">Dashboard</a></li>
+                    <li><a href="myEmployees.html">Employees</a></li>
+                    <li><a href="myInventory.html">Inventory</a></li>
+                    <li><a href="myLocations.html">RevenueCenters</a></li>
+                    <li><a href="myMedia.html">Media</a></li>
+                    <li><a href="myMenus_Items.html">Menus: Items</a></li>
+                    <li><a href="myMenus_POS-Menus.html">Menus: POS Menus</a></li>
+                    <li><a href="myMenus_Kiosks-Online.html">Menus: Kiosk &amp; Online Ordering Menus</a></li>
+                    <li><a href="myMenus_Menu-Boards.html">Menus: Menu Boards</a></li>
+                    <li><a href="myMenus_DMDs.html">Menus: DMDs</a></li>
+                    <li><a href="myMenus_Day-Parts.html">Menus: Day Parts</a></li>
+                    <li><a href="myMenus_Save-Publish.html">Menus: Save &amp; Publish</a></li>
+                    <li><a href="myMenus_Previewing.html">Menus: Previewing</a></li>
+                    <li><a href="myOrderHistory.html">OrderHistory</a></li>
+                    <li><a href="myReports.html">Reports</a></li>
+                    <li><a href="mySupplies.html">Supplies</a></li>
+                    <li><a href="myResources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

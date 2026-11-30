@@ -1,0 +1,873 @@
+<!-- ATTRIBUTE LEGEND -->
+<!-- =====================================================
+	DESCRIPTION TEXT ON BUTTON ONLY: descriptiontype="description-text"
+	DESCRIPTION TEXT ON TAKEOVER ONLY: descriptiontype="i-button"
+	DESCRIPTION TEXT ON TAKEOVER & BUTTON: descriptiontype="description-text-i-button"
+	DRAGALONG IN HEADER: usedragalongbg="header"
+	DRAGALONG IN BACKGROUND: usedragalongbg="background"
+	SET THE MAX NUMBER OF SPECIAL ITEMS OVERALL: freezeitems="4"
+	SET THE MAX NUMBER OF SPECIAL ITEMS FOR PORTRAIT: freezeitemsportrait="3"
+	SET THE MAX NUMBER OF SPECIAL ITEMS FOR LANDSCAPE: freezeitemslandscape="4"
+	SET THE MAX NUMBER OF SPECIAL BUTTONS FOR PORTRAIT: maxbuttonsportrait="8"
+	SET THE MAX NUMBER OF SPECIAL BUTTONS FOR LANDSCAPE: maxbuttonslandscape="8" 
+	BUNDLE BUTTON: showbundlebutton="true"
+    FLOATING ADD ITEM BUTTON: showfloatingcontrolbutton="true" ONLY use on Scan Items template
+	-->
+
+<TEMPLATES>
+
+	<SCROLLBUTTONLAYOUTS>
+		<SCROLLBUTTONLAYOUT id="orderreview">
+			<SCROLLPREVIOUS buttonid="scrollprevious" />
+			<SCROLLNEXT buttonid="scrollnext" />
+		</SCROLLBUTTONLAYOUT>
+	</SCROLLBUTTONLAYOUTS>
+
+	<BUTTONREGIONS>
+		<BUTTONREGION buttoncount="999"
+			columns="999"
+			rows="999" />
+	</BUTTONREGIONS>
+
+	<TEMPLATE name="Select One Item"
+		additembutton="false"
+		backbutton="true"
+		buttonrendermode="Dynamic"
+		classname="Select1ofNIntegrated"
+		continuemenu="false"
+		defaultbuttontype="SELECTONE"
+		displayad="true"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="10"
+		pagination="carousel"
+		scrollable="true"
+		setdragalong="true"
+		showdicoaction="true"
+		usedragalongbg="header"
+		showdiscount="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONE"
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON"
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="MULTIMENUBUTTON"
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select One Item - Text"
+		additembutton="false"
+		backbutton="true"
+		buttonrendermode="Dynamic"
+		classname="Select1ofNIntegrated"
+		continuemenu="false"
+		defaultbuttontype="SELECTONE"
+		displayad="true"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="12"
+		pagination="carousel"
+		scrollable="true"
+		setdragalong="true"
+		showdicoaction="true"
+		usedragalongbg="header"
+		showdiscount="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONE"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select One Item - Text - NoIButton"
+		additembutton="false"
+		backbutton="true"
+		buttonrendermode="Dynamic"
+		classname="Select1ofNIntegrated"
+		continuemenu="false"
+		defaultbuttontype="SELECTONE"
+		displayad="true"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="12"
+		pagination="carousel"
+		scrollable="true"
+		setdragalong="true"
+		usedragalongbg="header"
+		showdicoaction="true"
+		showdiscount="true"
+		descriptiontype="description-text">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONE"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select One Item - Upsell"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		continuemenu="true"
+		defaultbuttontype="SELECTONE"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="10"
+		pagination="carousel"
+		setdragalong="true"
+		usedragalongbg="header"
+		showdiscount="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONE"
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON"
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select One Item - Upsell - Text"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		continuemenu="true"
+		defaultbuttontype="SELECTONE"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="12"
+		pagination="carousel"
+		setdragalong="true"
+		usedragalongbg="header"
+		showdiscount="true"
+		descriptiontype="description-text">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONE"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select One Item Special Text" 
+		additembutton="false" 
+		backbutton="true" 
+		buttonrendermode="Dynamic" 
+		classname="Select1ofNIntegrated" 
+		continuemenu="false" 
+		defaultbuttontype="SELECTONE" 
+		displayad="true" 
+		displayreceipt="true" 
+		donebutton="false" 
+		maxbuttons="9"
+		maxbuttonsportrait="6"
+		maxbuttonslandscape="6" 
+		pagination="carousel" 
+		scrollable="true" 
+		setdragalong="true" 
+		showdicoaction="true"
+		freezeitems="3"
+		freezeitemsportrait="2"
+		freezeitemslandscape="3"
+		usedragalongbg="header"
+		showdiscount="true"
+		descriptiontype="description-text">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONE" 
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON" 
+			descriptiontype="description-text"
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="MULTIMENUBUTTON" 
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK" 
+			buttonid="menubutton" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select One Bundle - Text"
+		  additembutton="false"
+		  backbutton="true"
+		  buttonrendermode="Dynamic"
+		  classname="Select1ofNIntegrated"
+		  defaultbuttontype="SELECTONE"
+		  displayreceipt="true"
+		  donebutton="false"
+		  scrollable="true"
+		  showmenubuttonvisibility="true"
+		  showbundlebutton="true">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONE"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BUNDLE"
+      		buttonid="bundle" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select One Modifier"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		classname="Select1ofNIntegrated"
+		continuemenu="false"
+		defaultbuttontype="SELECTONEMODIFIER"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="10"
+		pagination="carousel"
+		scrollable="true"
+		usedragalongbg="header"
+		showdiscount="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONEMODIFIER"
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON"
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select One Modifier - Text"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		classname="Select1ofNIntegrated"
+		continuemenu="false"
+		defaultbuttontype="SELECTONEMODIFIER"
+		displayad="false"
+		displayreceipt="true"
+		displaydragalong="false"
+		donebutton="false"
+		maxbuttons="12"
+		pagination="carousel"
+		showdiscount="true"
+		scrollable="true">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONEMODIFIER"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select One Modifier - Upsell"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		continuemenu="true"
+		defaultbuttontype="SELECTONEMODIFIER"
+		displayad="true"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="10"
+		pagination="carousel"
+		showdiscount="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONEMODIFIER"
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON"
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select One Modifier - Upsell - Text"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		continuemenu="true"
+		defaultbuttontype="SELECTONEMODIFIER"
+		displayad="true"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="12"
+		pagination="carousel"
+		showdiscount="true"
+		descriptiontype="description-text">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONEMODIFIER"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="====================================================="></TEMPLATE>
+
+	<TEMPLATE name="Select Many Items" 
+		additembutton="false" 
+		buttonrendermode="Dynamic" 
+		classname="SelectManyofNIntegrated" 
+		continuemenu="true" 
+		defaultbuttontype="SELECTMANYITEM" 
+		displayad="false" 
+		displayreceipt="true" 
+		donebutton="false" 
+		maxbuttons="11" 
+		scrollable="true" 
+		verticalcentertext="true" 
+		descriptiontype="i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTMANYITEM" 
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select Many Items - Quantity"
+		buttonrendermode="Dynamic"
+		classname="SelectManyofNIntegrated"
+		continuemenu="true"
+		defaultbuttontype="SELECTONEQUANTITY"
+		displayad="true"
+		displayreceipt="true"
+		incquantity="false"
+		maxbuttons="10"
+		pagination="carousel"
+		scrollable="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONEQUANTITY"
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select Many Items - Quantity - Text"
+		buttonrendermode="Dynamic"
+		classname="SelectManyofNIntegrated"
+		continuemenu="true"
+		defaultbuttontype="SELECTONEQUANTITY"
+		displayad="true"
+		displayreceipt="true"
+		incquantity="false"
+		maxbuttons="12"
+		pagination="carousel"
+		scrollable="true"
+		descriptiontype="description-text">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONEQUANTITY"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select Many Modifiers"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		classname="SelectManyofNIntegrated"
+		continuemenu="true"
+		defaultbuttontype="SELECTMANYMODIFIER"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="10"
+		pagination="carousel"
+		scrollable="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTMANYMODIFIER"
+			buttonid="checkbutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="checkbutton" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select Many Modifiers - Text"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		classname="SelectManyofNIntegrated"
+		continuemenu="true"
+		defaultbuttontype="SELECTMANYMODIFIER"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="12"
+		pagination="carousel"
+		scrollable="true"
+		descriptiontype="description-text">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTMANYMODIFIER"
+			buttonid="checkbutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="checkbutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select Many Modifiers - Limited"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		classname="SelectManyofNIntegrated"
+		continuemenu="true"
+		defaultbuttontype="SELECTNE"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		incquantity="true"
+		maxbuttons="10"
+		pagination="carousel"
+		pricedby="menu"
+		scrollable="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTNE"
+			buttonid="checkbutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTOTHER"
+			buttonid="checkbutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="checkbutton" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select Many Modifiers - Limited - Text"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		classname="SelectManyofNIntegrated"
+		continuemenu="true"
+		defaultbuttontype="SELECTNE"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		incquantity="true"
+		maxbuttons="12"
+		pagination="carousel"
+		pricedby="menu"
+		scrollable="true"
+		descriptiontype="description-text">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTNE"
+			buttonid="checkbutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTOTHER"
+			buttonid="checkbutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="checkbutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select Many Modifiers - Quantity"
+		additembutton="false"
+		allownoselection="true"
+		buttonrendermode="Dynamic"
+		classname="SelectManyofNIntegrated"
+		continuemenu="true"
+		defaultbuttontype="SELECTONEQUANTITY"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		incquantity="true"
+		itemtype="modifier"
+		maxbuttons="10"
+		pagination="carousel"
+		popup="false"
+		pricedby="menu"
+		scrollable="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONEQUANTITY"
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select Many Modifiers - Quantity - Text"
+		additembutton="false"
+		allownoselection="true"
+		buttonrendermode="Dynamic"
+		classname="SelectManyofNIntegrated"
+		continuemenu="true"
+		defaultbuttontype="SELECTONEQUANTITY"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		incquantity="true"
+		itemtype="modifier"
+		maxbuttons="12"
+		pagination="carousel"
+		popup="false"
+		pricedby="menu"
+		scrollable="true"
+		descriptiontype="description-text">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONEQUANTITY"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select Many Modifiers - LNM"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		classname="SelectManyofNIntegrated"
+		continuemenu="true"
+		defaultbuttontype="LESSMORE"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="10"
+		pagination="carousel"
+		scrollable="true">
+		<SUPPORTEDBUTTONTYPE buttontype="LESSMORE"
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select Many Modifiers - LNM - Text"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		classname="SelectManyofNIntegrated"
+		continuemenu="true"
+		defaultbuttontype="LESSMORE"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="12"
+		pagination="carousel"
+		scrollable="true"
+		descriptiontype="description-text">
+		<SUPPORTEDBUTTONTYPE buttontype="LESSMORE"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="====================================================="></TEMPLATE>
+
+	<TEMPLATE name="Main Menu"
+		additembutton="false"
+		backbutton="true"
+		buttonrendermode="Dynamic"
+		classname="Select1ofNIntegrated"
+		continuemenu="false"
+		defaultbuttontype="SELECTONE"
+		displayad="true"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="12"
+		pagination="carousel"
+		scrollable="true"
+		setdragalong="false"
+		setdragalongbg="true"
+		showdicoaction="true"
+		showfilteraction="true"
+		showmenubuttonvisibility="true"
+		descriptiontype="description-text">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONE"
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON"
+			buttonid="mainmenubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="MULTIMENUBUTTON"
+			buttonid="mainmenubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="mainmenubutton" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Main Menu Text"
+		additembutton="false"
+		backbutton="true"
+		buttonrendermode="Dynamic"
+		classname="Select1ofNIntegrated"
+		continuemenu="false"
+		defaultbuttontype="SELECTONE"
+		displayad="true"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="12"
+		pagination="carousel"
+		scrollable="true"
+		setdragalong="false"
+		setdragalongbg="true"
+		showdicoaction="true"
+		showfilteraction="true"
+		showmenubuttonvisibility="true"
+		descriptiontype="description-text">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONE"
+			buttonid="menubutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON"
+			buttonid="mainmenubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="MULTIMENUBUTTON"
+			buttonid="mainmenubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="mainmenubutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Order Review"
+		additembutton="true"
+		backbutton="false"
+		classname="OrderReview"
+		continuemenu="false"
+		defaultbuttontype="CHECKOUT"
+		displayad="true"
+		displayreceipt="true"
+		donebutton="true"
+		maxbuttons="6">
+		<SUPPORTEDBUTTONTYPE buttontype="CHECKOUT" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Scan Items"
+		additembutton="false"
+		backbutton="true"
+		buttonrendermode="asset"
+		classname="ScanItems"
+		continuemenu="true"
+		defaultbuttontype="SELECTONE"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="0"
+		pagination="carousel"
+		popup="false"
+		scrollable="false"
+    	showfloatingcontrolbutton="true">
+		<SUPPORTEDBUTTONTYPE buttonid="menubutton" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Weigh Items"
+		additembutton="false"
+		backbutton="true"
+		buttonrendermode="asset"
+		classname="WeighItem"
+		continuebutton="false"
+		continuemenu="true"
+		defaultbuttontype="SELECTONEMODIFIER"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="1"
+		pagination="carousel"
+		popup="false"
+		scrollable="false">
+		<SUPPORTEDBUTTONTYPE buttontype="selectone" />
+	</TEMPLATE>
+
+	<!-- DRAGALONG TEMPLATES -->
+	<TEMPLATE name="====================================================="></TEMPLATE>
+
+	<TEMPLATE name="Select One Modifier - Dragalong"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		classname="Select1ofNIntegrated"
+		continuemenu="false"
+		defaultbuttontype="SELECTONEMODIFIER"
+		displayad="false" displayreceipt="true"
+		donebutton="false" maxbuttons="10"
+		pagination="carousel" scrollable="true"
+		displaydragalong="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONEMODIFIER"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select One Modifier - AsIsCustom - Dragalong"
+		  additembutton="false"
+		  buttonrendermode="Dynamic"
+		  classname="Select1ofNIntegrated"
+		  continuemenu="false"
+		  defaultbuttontype="SELECTONEMODIFIER"
+		  displayad="false" displayreceipt="true"
+		  donebutton="false" maxbuttons="10"
+		  pagination="carousel" scrollable="true"
+		  displaydragalong="true"
+		  descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONEMODIFIER"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select One Modifier - Upsell - Dragalong"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		continuemenu="true"
+		defaultbuttontype="SELECTONEMODIFIER"
+		displayad="true"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="10"
+		pagination="carousel"
+		displaydragalong="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONEMODIFIER"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="MENUBUTTON"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton-text" />
+	</TEMPLATE>
+
+
+	<TEMPLATE name="Select Many Items - Quantity - Dragalong"
+		buttonrendermode="Dynamic"
+		classname="SelectManyofNIntegrated"
+		continuemenu="true"
+		defaultbuttontype="SELECTONEQUANTITY"
+		displayad="true" displayreceipt="true"
+		incquantity="false"
+		maxbuttons="10"
+		pagination="carousel"
+		scrollable="true"
+		displaydragalong="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONEQUANTITY"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton-text" />
+	</TEMPLATE>
+
+
+	<TEMPLATE name="Select Many Modifiers - Dragalong"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		classname="SelectManyofNIntegrated"
+		continuemenu="true"
+		defaultbuttontype="SELECTMANYMODIFIER"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="10"
+		pagination="carousel"
+		scrollable="true"
+		displaydragalong="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTMANYMODIFIER"
+			buttonid="checkbutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="checkbutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select Many Modifiers - Limited - Dragalong"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		classname="SelectManyofNIntegrated"
+		continuemenu="true"
+		defaultbuttontype="SELECTNE"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		incquantity="true"
+		maxbuttons="10"
+		pagination="carousel"
+		pricedby="menu"
+		scrollable="true"
+		displaydragalong="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTNE"
+			buttonid="checkbutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTOTHER"
+			buttonid="checkbutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="checkbutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select Many Modifiers - Quantity - Dragalong"
+		additembutton="false"
+		allownoselection="true"
+		buttonrendermode="Dynamic"
+		classname="SelectManyofNIntegrated"
+		continuemenu="true"
+		defaultbuttontype="SELECTONEQUANTITY"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		incquantity="true"
+		itemtype="modifier"
+		maxbuttons="10"
+		pagination="carousel"
+		popup="false"
+		pricedby="menu"
+		scrollable="true"
+		displaydragalong="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTONEQUANTITY"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton-text" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Select Many Modifiers - LNM - Dragalong"
+		additembutton="false"
+		buttonrendermode="Dynamic"
+		classname="SelectManyofNIntegrated"
+		continuemenu="true"
+		defaultbuttontype="LESSMORE"
+		displayad="false"
+		displayreceipt="true"
+		donebutton="false"
+		maxbuttons="10"
+		pagination="carousel"
+		scrollable="true"
+		displaydragalong="true"
+		descriptiontype="description-text-i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="LESSMORE"
+			buttonid="menubutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK"
+			buttonid="menubutton-text" />
+	</TEMPLATE>
+
+	<!-- TOGGLE TEMPLATES -->
+	<TEMPLATE name="====================================================="></TEMPLATE>
+
+	<TEMPLATE name="Toggle One Modifier" 
+		additembutton="false" 
+		buttonrendermode="Dynamic" 
+		classname="Toggle" 
+		continuemenu="true" 
+		defaultbuttontype="SELECTMANYMODIFIER" 
+		displayad="false" 
+		displayreceipt="true" 
+		donebutton="false" 
+		maxbuttons="12" 
+		descriptiontype="i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTMANYMODIFIER" 
+			buttonid="checkbutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK" />
+		<RULE startbutton="0" endbutton="3" maxselected="1" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Toggle One Modifier - Text" 
+		additembutton="false" 
+		buttonrendermode="Dynamic" 
+		classname="Toggle" 
+		continuemenu="true" 
+		defaultbuttontype="SELECTMANYMODIFIER" 
+		displayad="false" 
+		displayreceipt="true" 
+		donebutton="false" 
+		maxbuttons="12" 
+		descriptiontype="i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTMANYMODIFIER" 
+			buttonid="checkbutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK" />
+		<RULE startbutton="0" endbutton="3" maxselected="1" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Toggle Many Modifiers" 
+		additembutton="false" 
+		buttonrendermode="Dynamic" 
+		classname="Toggle" 
+		continuemenu="true" 
+		defaultbuttontype="SELECTMANYMODIFIER" 
+		displayad="false" 
+		displayreceipt="true" 
+		donebutton="false" 
+		maxbuttons="12" 
+		descriptiontype="i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTMANYMODIFIER" 
+			buttonid="checkbutton" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK" 
+			buttonid="checkbutton" />
+		<RULE startbutton="0" endbutton="999" maxselected="1" />
+	</TEMPLATE>
+
+	<TEMPLATE name="Toggle Many Modifiers - Text" 
+		additembutton="false" 
+		buttonrendermode="Dynamic" 
+		classname="Toggle" 
+		continuemenu="true" 
+		defaultbuttontype="SELECTMANYMODIFIER" 
+		displayad="false" 
+		displayreceipt="true" 
+		donebutton="false" 
+		maxbuttons="12" 
+		descriptiontype="i-button">
+		<SUPPORTEDBUTTONTYPE buttontype="SELECTMANYMODIFIER" 
+			buttonid="checkbutton-text" />
+		<SUPPORTEDBUTTONTYPE buttontype="BLANK" 
+			buttonid="checkbutton-text" />
+		<RULE startbutton="0" endbutton="999" maxselected="1" />
+	</TEMPLATE>
+	
+</TEMPLATES>

@@ -1,0 +1,300 @@
+﻿
+.device, .temperature {
+    cursor: pointer;
+  }
+
+.iframespinner {
+    background: url('../../../Images/Circle-loader.gif') center center no-repeat;
+}
+
+.controlPanelRow tr {
+    padding: 3px;
+}
+
+/* Make the typeahead match the width of hte existing typeahead */
+input#search {
+    width: 340px;
+}
+/*.table-curved {
+    border-collapse: separate;
+    border: solid #ccc 1px;
+    border-radius: 6px;
+    border-left: 0px;
+    border-top: 0px;
+}
+.table-curved > thead:first-child > tr:first-child > th {
+    border-bottom: 0px;
+    border-top: solid #ccc 1px;
+}
+.table-curved td, .table-curved th {
+    border-left: 1px solid #ccc;
+    border-top: 1px solid #ccc;
+}
+.table-curved > :first-child > :first-child > :first-child {
+    border-radius: 6px 0 0 0;
+}
+.table-curved > :first-child > :first-child > :last-child {
+    border-radius: 0 6px 0 0;
+}
+.table-curved > :last-child > :last-child > :first-child {
+    border-radius: 0 0 0 6px;
+}
+.table-curved > :last-child > :last-child > :last-child {
+    border-radius: 0 0 6px 0;
+}*/
+
+#upsell-container {
+    display: inline-block;
+}
+
+.media .media-body .gaugeRangeValue {
+    display:inline-block;
+    position:relative;
+}
+
+.vcenter {
+    display: inline-block;
+    vertical-align: middle;
+    float: none;
+}
+
+.btn-success  {
+    color: #fff;
+    background-color: #288B46 !important;
+    border-color: #288B46 !important;
+}
+
+.btn-danger {
+    color: #fff;
+    background-color: #AB2C26 !important;
+    border-color: #AB2C26 !important;
+}
+#deviceControlModal {
+top: 25%;
+/*left: 25%;*/
+outline: none;
+}
+
+
+/* left and right columns in the performance metrics */
+#tblPerformanceMetrics {
+    font-size: 16px;
+}
+#tblPerformanceMetrics td.left {
+    width: 50%;
+    text-align: left;
+}
+#tblPerformanceMetrics td + td{
+    width: 50%;
+    text-align: right;
+}
+.panel-body table, .panel-body div, .panel-body svg {
+    margin-left: auto;
+    margin-right: auto;
+}
+.panel-body #upsell-container, .panel-body #deli-ontime-percentage-container {
+    text-align: center;
+}
+
+#deviceControlModalHeader .close  {
+      font-size: 30px;
+  }
+
+#deviceControlModalHeader .modal-head  {
+      max-width: 10px;
+    }
+
+.iframespinner, .placeholder-loading {
+  background:url(images/spinner.gif) center center no-repeat;
+  }
+
+ .placeholder-loading {
+     height: 200px;
+ }
+
+ /*Hide the main container scrollbar*/
+ #main {
+    overflow-x:hidden !important;
+}
+
+ /* The get logs link needs to be shown in the upper right hand corner. */
+ a#ctl00_cph_getLogsLink, a#AddPanel {
+    text-decoration: none;
+    float: right;
+    margin-bottom: 5px;
+    display: inline-block;
+    width: 85px;
+    text-align: center;
+}
+
+ #autoRefresh {
+    text-decoration: none;
+    float: right;
+    margin-bottom: 5px;
+    display: inline-block;
+    text-align: center;
+ }
+
+/* The hover was showing bright blue text on a blue background. This fixes that situation. */
+a#ctl00_cph_getLogsLink:hover {
+    color: white;
+}
+
+/* Make sure that the columns are at least a certain height so we can drag into them easily. */
+div#dashboard-column-left, div#dashboard-column-right {
+    min-height: 50px !important;
+}
+
+/* Put some space between the dashboard container and the top of the screen. */
+div#dashboard-container {
+    margin-top: 1.5em;
+}
+
+div#DefaultControl .pre-scrollable {
+    max-height: 720px;
+}
+.Web-Dashboard-Text{
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    display:inline;
+}
+
+/* Normally lobipanel hides the gear icon unless we are at small resolutions... because its purpose is to show
+    the buttons you would normally see if you were at a full screen resolution... Override this to always show
+    the gear icon even at low resolutions.
+*/
+@media screen and (min-width: 768px) {
+    .lobipanel .panel-heading .dropdown .dropdown-toggle {
+        display: inline;
+    }
+}
+
+#pnlMetrics {
+    padding-bottom: 12px;
+}
+
+.glyphicon-cog {
+    cursor: pointer;
+}
+
+.RecentReports {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.RecentReportsSettings{
+    display: none;
+}
+
+.HideCog {
+    display: none !important;
+}
+
+#tblLossPrevention {
+    font-size: 16px;
+}
+#tblLossPrevention td.left {
+    width: 50%;
+    text-align: left;
+    font-weight: bold;
+}
+#tblLossPrevention td.right{
+    width: 25%;
+    text-align: center;
+}
+#tblLossPrevention td.middle{
+    width: 25%;
+    text-align: center;
+}
+
+#tblLossPrevention td.top {
+    width: 25%;
+    text-align: center;
+    font-weight: bold;
+}
+
+.LossPreventionLinkDiv{
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.LossPreventionLink{
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.LPDiv{
+    text-align: center;    
+}
+
+.spansmall{
+    font-size: 10px;
+}
+
+.overflowText {
+        white-space: nowrap;
+        overflow: hidden;
+        -moz-text-overflow: ellipsis;
+        text-overflow: ellipsis;
+    }
+
+.popover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1010;
+  display: none;
+  max-width: 600px;
+  padding: 1px;
+  text-align: left;
+  white-space: normal;
+  background-color: #ffffff;
+  border: 1px solid #ccc;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  -webkit-border-radius: 6px;
+     -moz-border-radius: 6px;
+          border-radius: 6px;
+  -webkit-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+     -moz-box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+          box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  -webkit-background-clip: padding-box;
+     -moz-background-clip: padding;
+          background-clip: padding-box;
+}
+
+.beastieSubHeadingBold  {
+    font-weight: bold;
+}
+/* Make the badge float in the top right corner of the button */
+
+.button__badge {
+  background-color: #fa3e3e;
+  border-radius: 2px;
+  color: white;
+ 
+  padding: 1px 3px;
+  font-size: 10px;
+  
+  position: relative; /* Position the badge within the relatively positioned button */
+  top: 0;
+  right: 0;
+}
+
+.new__badge {
+  background-color: #fa3e3e;
+  border-radius: 2px;
+  color: white;
+  font-weight:bold;
+  padding: 1px 2px;
+  font-size: 14px;
+  
+  position: relative; /* Position the badge within the relatively positioned button */
+  top: 0;
+  right: 0;
+}

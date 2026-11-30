@@ -1,0 +1,1421 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <link href="../SystemManagement/NSM/css/normalize.css" rel="stylesheet" />
+    <link href="../SystemManagement/NSM/css/main.css" rel="stylesheet" />
+    <link href="../SystemManagement/NSM/css/shared.css" rel="stylesheet" /><!-- items shared between system management and mysystem -->
+    <link href="../SystemManagement/NSM/css/toastr.css" rel="stylesheet" />
+    <link href="//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css" rel="stylesheet" />
+    <link href="../SystemManagement/NSM/css/jquery-ui-1.10.3.custom.min.css" rel="stylesheet" />
+    <link href="../SystemManagement/NSM/css/jquery.colorpicker.css" rel="stylesheet" />
+    <link href="../SystemManagement/NSM/css/anytime.5.0.5.css" rel="stylesheet" />
+    <style>
+        #content {
+            width: 95%;
+            margin: auto;
+            left: 10px;
+            right: 10px;
+        }
+        /* styles for the loading overlay */
+        #loaderContainer {
+        }
+        #loader {
+            background-image: url(../Images/Circle-loader.gif);
+            background-repeat: no-repeat;
+            background-position: 0 0;
+            min-height: 70px;
+            padding: 5px 5px 5px 5px;
+            top: 50%;
+            left: 50%;
+            position: absolute;
+            border: 1px solid black;
+            border-radius: 5px;
+            z-index: 1000;
+            margin-left: -100px;
+            margin-top: -28px;
+            min-width: 200px;
+            display: block;
+            text-wrap: none;
+        }
+        .loaderText {
+            padding-left: 60px;
+            vertical-align: middle;
+            font-size: 15px;
+            padding-top: 15px;
+            font-weight: bold;
+            text-wrap: none;
+        }
+        .loaderMask {
+            position: absolute;
+            filter: alpha(opacity=50);
+            opacity: 0.5;
+            background: #333;
+            z-index: 101;
+            cursor: wait;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="absolutecontainer">
+
+        <div id="loaderContainer">
+        </div>
+
+        <div id="content" class="content">
+            <div id="tenders" class="NexPanel editorContainer" style="display: block;">
+                <div id="tendersTableArea">
+                    <div class="controls editor" style="overflow: hidden;">
+                        <div class="page-header"><h1>Tenders</h1></div>
+                        <form action="#/post/tenders" method="post">
+                            <ul class="nav nav-tabs">
+                                <li><a href="#tenderscc" data-toggle="tab">Cards</a></li>
+                                <li class="active"><a href="#tenderssplit" data-toggle="tab">Split Tender</a></li>
+                                <li style="display: none;"><a href="#tendersdevices" data-toggle="tab">Cash Devices</a></li>
+                                <li style="display: none;"><a href="#tendersimages" data-toggle="tab">Tender Images</a></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane" id="tenderscc">
+                                    <fieldset>
+                                        <legend>Cards</legend>
+                                        <fieldset>
+                                            <legend>Visa</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="visaenabled">Enabled: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="visaenabled" data-bind="checked: visaenabled()"><label for="visaenabled"></label></div>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="visaposcode">POS Code: </label>
+                                                    <input type="text" id="visaposcode" data-bind="value: visaposcode()">
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <fieldset>
+                                            <legend>MasterCard</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="mastercardenabled">Enabled: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="mastercardenabled" data-bind="checked: mastercardenabled()"><label for="mastercardenabled"></label></div>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="mastercardposcode">POS Code: </label>
+                                                    <input type="text" id="mastercardposcode" data-bind="value: mastercardposcode()">
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <fieldset>
+                                            <legend>Discover</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="discoverenabled">Enabled: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="discoverenabled" data-bind="checked: discoverenabled()"><label for="discoverenabled"></label></div>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="discoverposcode">POS Code: </label>
+                                                    <input type="text" id="discoverposcode" data-bind="value: discoverposcode()">
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <fieldset>
+                                            <legend>Amex</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="amexenabled">Enabled: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="amexenabled" data-bind="checked: amexenabled()"><label for="amexenabled"></label></div>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="amexposcode">POS Code: </label>
+                                                    <input type="text" id="amexposcode" data-bind="value: amexposcode()">
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <fieldset>
+                                            <legend>Diners Club</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="dinersenabled">Enabled: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="dinersenabled" data-bind="checked: dinersenabled()"><label for="dinersenabled"></label></div>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="dinersposcode">POS Code: </label>
+                                                    <input type="text" id="dinersposcode" data-bind="value: dinersposcode()">
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <fieldset>
+                                            <legend>JCB</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="jcbenabled">Enabled: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="jcbenabled" data-bind="checked: jcbenabled()"><label for="jcbenabled"></label></div>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="jcbposcode">POS Code: </label>
+                                                    <input type="text" id="jcbposcode" data-bind="value: jcbposcode()">
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <fieldset>
+                                            <legend>Loyalty / External Tender Card Swipes</legend>
+                                            <div class="control-group">
+                                                <label for="loyaltyenabled">Enabled: </label>
+                                                <div class="checkbox"><input type="checkbox" id="loyaltyenabled" data-bind="checked: loyaltyenabled()"><label for="loyaltyenabled"></label></div>
+                                                <label for="loyaltyenabled">
+                                                    If any External tenders rely on MSR card swipes, then this setting needs to be enabled as well
+                                                </label>
+                                            </div>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="loyaltyname">Name: </label>
+                                                    <input type="text" id="loyaltyname" data-bind="value: loyaltyname()">
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="loyaltyposcode">POS Code: </label>
+                                                    <input type="text" id="loyaltyposcode" data-bind="value: loyaltyposcode()">
+                                                </div>
+                                            </div>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="loyaltyhadcardid">Has Card Id: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltyhadcardid" data-bind="checked: loyaltyhadcardid()"><label for="loyaltyhadcardid"></label></div>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="loyaltycardid">Card Id: </label>
+                                                    <input type="text" id="loyaltycardid" data-bind="value: loyaltycardid()">
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <fieldset>
+                                            <legend>Loyalty 2 (alternate)</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="loyalty2enabled">Enabled: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2enabled" data-bind="checked: loyalty2enabled()"><label for="loyalty2enabled"></label></div>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="loyalty2name">Name: </label>
+                                                    <input type="text" id="loyalty2name" data-bind="value: loyalty2name()">
+                                                </div>
+                                            </div>
+                                            <div class="control-group">
+                                                <label for="loyalty2poscode">POS Code: </label>
+                                                <input type="text" id="loyalty2poscode" data-bind="value: loyalty2poscode()">
+                                            </div>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="loyalty2hadcardid">Has Card Id: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2hadcardid" data-bind="checked: loyalty2hadcardid()"><label for="loyalty2hadcardid"></label></div>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="loyalty2cardid">Card Id: </label>
+                                                    <input type="text" id="loyalty2cardid" data-bind="value: loyalty2cardid()">
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>Previous Orders</legend>
+                                        <div class="container2column">
+                                            <div class="control-group card">
+                                                <label for="previousordersEnabled">Enable Previous Orders: </label>
+                                                <div class="checkbox"><input type="checkbox" id="previousordersEnabled" data-bind="checked: previousordersEnabled()"><label for="previousordersEnabled"></label></div>
+                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This enables previous order look up."></i>
+                                            </div>
+                                            <div class="control-group card">
+                                                <label for="previousordersPromptonTouch">Prompt on Splash Touch: </label>
+                                                <div class="checkbox"><input type="checkbox" id="previousordersPromptonTouch" data-bind="checked: previousordersPromptonTouch()"><label for="previousordersPromptonTouch"></label></div>
+                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This setting will prompt for either a credit card or phone number upon the customer making contact with the splash screen."></i>
+                                            </div>
+                                        </div>
+                                        <div class="container2column">
+                                            <div class="control-group card">
+                                                <label for="previousordersPromptCreditFlag">Prompt for Credit Card: </label>
+                                                <div class="checkbox"><input type="checkbox" id="previousordersPromptCreditFlag" data-bind="checked: previousordersPromptCreditFlag()"><label for="previousordersPromptCreditFlag"></label></div>
+                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This enables the prompt to save past orders via credit card."></i>
+                                            </div>
+                                            <div class="control-group card">
+                                                <label for="previousordersPromptPhoneFlag">Prompt for Phone Number: </label>
+                                                <div class="checkbox"><input type="checkbox" id="previousordersPromptPhoneFlag" data-bind="checked: previousordersPromptPhoneFlag()"><label for="previousordersPromptPhoneFlag"></label></div>
+                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This enables the prompt to save past orders via phone number."></i>
+                                            </div>
+                                        </div>
+                                        <div class="container2column">
+                                            <div class="control-group card">
+                                                <label for="orderlookup">Order Lookup by Order Id Pin: </label>
+                                                <div class="checkbox"><input type="checkbox" id="orderlookup" data-bind="checked: orderlookup()"><label for="orderlookup"></label></div>
+                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This enables order look up."></i>
+                                            </div>
+                                            <div class="control-group card">
+                                                <label for="previousordersuserepeatorders">Use Repeat Orders Flow: </label>
+                                                <div class="checkbox"><input type="checkbox" id="previousordersuserepeatorders" data-bind="checked: previousordersuserepeatorders()"><label for="previousordersuserepeatorders"></label></div>
+                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Flash Kiosk only! When enabled, the newer 'repeat order' UI flow will be used. Requires the theme to have the proper media to support this flow."></i>
+                                            </div>
+                                        </div>
+                                        <div class="container2column">
+                                            <div class="control-group card">
+                                                <label for="previousordersuserepeatorders">Always Prompt Remember Me: </label>
+                                                <div class="checkbox"><input type="checkbox" id="previousordersalwayspromptrememberme" data-bind="checked: previousordersalwayspromptrememberme()"><label for="previousordersalwayspromptrememberme"></label></div>
+                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Flash Kiosk only and 'Use Repeat Orders Flow' must be enabled! When enabled,the new 'Repeat Order' logic will always prompt the guest to remember the order if no repeat order lookup was ever attempted at the start of the order"></i>
+                                            </div>
+                                        </div>
+                                        <div class="container2column">
+                                            <div class="control-group card">
+                                                <label for="showremoteorder">Show Remote Order Option: </label>
+                                                <div class="checkbox"><input type="checkbox" id="showremoteorder" data-bind="checked: showremoteorder()"><label for="showremoteorder"></label></div>
+                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="If enabled the remote order option will appear in the repeat orders phase for UX and Flash."></i>
+                                            </div>
+
+                                            <div class="control-group card FoundationOnly">
+                                                <label for="previousnumofprevorders">Order Count: </label>
+                                                <input type="number" min="1" max="5" class="number digit" name="previousnumofprevorders" id="previousnumofprevorders" data-bind="value: previousnumofprevorders()">
+                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="The Number of previous orders displayed. Max of 5."></i>
+                                            </div>
+                                        </div>
+                                        <div class="container2column">
+                                            <div class="control-group card FoundationOnly">
+                                                <label for="previousordersusage">Usage: </label>
+                                                <select id="previousordersusage" data-bind="value: previousordersusage(), options: ViewModelOptionsLocation.previousordersusage, optionsText: 'disp', optionsValue: 'val'"></select>
+                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Option to pick fullscreen previous orders(legacy), header pop out for previous orders, or both. The theme needs to support the my available favorites button in the order header for pop out. This is only for UX."></i>
+                                            </div>
+                                            <div class="control-group card FoundationOnly">
+                                                <label for="previousordersroute">Route: </label>
+                                                <select id="previousordersroute" data-bind="value: previousordersroute(), options: ViewModelOptionsLocation.previousordersroute, optionsText: 'disp', optionsValue: 'val'"></select>
+                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Option to pick where the previous order will take you once you pick an order. This is only for UX."></i>
+                                            </div>
+                                        </div>
+                                        <div class="control-group FoundationOnly">
+                                            <label for="previousordersmenupopout">Pop Out Location: </label>
+                                            <select id="previousordersmenupopout" data-bind="value: previousordersmenupopout(), options: ViewModelOptionsLocation.previousordersmenupopout, optionsText: 'disp', optionsValue: 'val'"></select>
+                                            <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Option to pick where the menu pop out appears. The theme needs to support the my available favorites button in the order header for pop out. This is only for UX."></i>
+                                        </div>
+
+                                    </fieldset>
+                                </div>
+
+
+                                <div class="tab-pane active" id="tenderssplit">
+                                    <fieldset>
+                                        <legend>Split Tender</legend>
+
+                                        <div class="control-group">
+                                            <label for="alwaysprompt">Always Prompt: </label>
+                                            <div class="checkbox"><input type="checkbox" id="alwaysprompt" data-bind="checked: alwaysprompt()"><label for="alwaysprompt"></label></div>
+                                            <i class="fa fa-question fa-lg" data-toggle="tooltip" title="On the kiosk, if a credit card is used to store previous orders and a guest swipes their card to look up past orders, enabling this setting will ask the guest how they would like to complete their order. If this setting is turned OFF, a guest who swipes their card for past order memory will pay with the same card by default."></i>
+                                        </div>
+
+
+
+                                        <fieldset>
+                                            <legend>Counter</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="counterissaved">Save with Order: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="counterissaved" data-bind="checked:counterissaved()"><label for="counterissaved"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Disable this option only when kiosk orders are to be sent to the NEXTEP POS to be tendered"></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="counteropendrawer">Open Drawer: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="counteropendrawer" data-bind="checked: counteropendrawer()"><label for="counteropendrawer"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will open the cash drawer when this tender is used."></i>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+
+                                        <fieldset>
+                                            <legend>Cash</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="cash">Cash is Final Tender: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="cash" data-bind="checked: cash()"><label for="cash"></label></div>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="cashopendrawer">Open Drawer: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="cashopendrawer" data-bind="checked: cashopendrawer()"><label for="cashopendrawer"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will open the cash drawer when this tender is used."></i>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+
+                                        <fieldset>
+                                            <legend>Credit</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="credit">Credit is Final Tender: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="credit" data-bind="checked: credit()"><label for="credit"></label></div>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="creditpreauth">Pre Auth: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="creditpreauth" data-bind="checked: creditpreauth()"><label for="creditpreauth"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="In order for coupons, loyalty, and employee accounts to be utilized for final tender, pre-authorization has to be enabled, which will check the balance of the account before any charges are applied. Only Available on POS"></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="creditopendrawer">Open Drawer: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="creditopendrawer" data-bind="checked: creditopendrawer()"><label for="creditopendrawer"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will open the cash drawer when this tender is used."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="creditenableaccountreload">Allow Credit for Reloading GA: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="creditenableaccountreload" data-bind="checked: creditenableaccountreload()"><label for="creditenableaccountreload"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will allow the credit tender to be used to reload a guest account."></i>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+
+                                        <fieldset>
+                                            <legend>Loyalty</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="loyalty">Loyalty is Final Tender: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty" data-bind="checked: loyalty()"><label for="loyalty"></label></div>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltypreauth">Pre Auth: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltypreauth" data-bind="checked: loyaltypreauth()"><label for="loyaltypreauth"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="In order for coupons, loyalty, and employee accounts to be utilized for final tender, pre-authorization has to be enabled, which will check the balance of the account before any charges are applied."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltypreauthandpay">Pay During Pre Auth: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltypreauthandpay" data-bind="checked: loyaltypreauthandpay()"><label for="loyaltypreauthandpay"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="If enabled, the loyalty tender will also be charged during the preauth process. Leave disabled by default. Not all loyalty systems or setups support this."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltyvalidate">Validate: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltyvalidate" data-bind="checked: loyaltyvalidate()"><label for="loyaltyvalidate"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="If enabled the generic tender will prompt for an account pin for this tender."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltyasset">Validate Asset: </label>
+                                                    <select id="loyaltyasset" data-bind="value: loyaltyasset(), options: ViewModelOptionsLocation.assests"></select>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This is to select the entry point for asset validation when the VALIDATE option is enabled."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltymaxlength">Max Length: </label>
+                                                    <input type="number" min="1" max="9" class="number digit" name="loyaltymaxlength" id="loyaltymaxlength" data-bind="value: loyaltymaxlength()">
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="When VALIDATE is enabled, this sets the maximum length of the PIN required for validation."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltymaxcardlength">Max Card Length: </label>
+                                                    <input type="number" min="0" class="number digit" name="loyaltymaxcardlength" id="loyaltymaxcardlength" data-bind="value: loyaltymaxcardlength()">
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This is used in the case that a card scanned or swiped in does not pass a carriage return to let the system know the whole card number has been received."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltytaxexempt">Tax Exempt: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltytaxexempt" data-bind="checked: loyaltytaxexempt()"><label for="loyaltytaxexempt"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will enable/disable tax exemption for either coupons or loyalty cards."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltyfullamount">Full Amount: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltyfullamount" data-bind="checked: loyaltyfullamount()"><label for="loyaltyfullamount"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This deals with change on the order. Example: If $4.75 on loyalty card;False - Kiosk will let you charge $4. True - You can charge full $4.75."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltyallowsplittender">Split Tender Keypad Restrict: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltyallowsplittender" data-bind="checked: loyaltyallowsplittender()"><label for="loyaltyallowsplittender"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will restrict the amount to be entered on the keypad to remain the entire remaining balance."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltymaskaccount">Mask Account: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltymaskaccount" data-bind="checked: loyaltymaskaccount()"><label for="loyaltymaskaccount"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Stars all but the last 4 digits of the account number when it is printed on the receipt."></i>
+                                                </div>
+
+                                                <div class="control-group card" data-bind="visible: loyaltymaskaccount()">
+                                                    <label for="loyaltymaskaccountreverse">Reverse Mask Account: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltymaskaccountreverse" data-bind="checked: loyaltymaskaccountreverse()"><label for="loyaltymaskaccountreverse"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Stars ONLY the last 4 digits of the account number when it is printed on the receipt. Mask Account must be enabled to enable this setting."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltyopendrawer">Open Drawer: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltyopendrawer" data-bind="checked: loyaltyopendrawer()"><label for="loyaltyopendrawer"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will open the cash drawer when this tender is used."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltyapplycounteronpartial">Apply Counter on Split Tender: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltyapplycounteronpartial" data-bind="checked: loyaltyapplycounteronpartial()"><label for="loyaltyapplycounteronpartial"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="flash Kiosk Only! If enabled, a loyalty payment that would result in a partial would automatically apply the payment as counter instead. Only used for subway gift cards currently. (Kiosk Only)"></i>
+                                                </div>
+
+
+                                                <div class="control-group card">
+                                                    <label for="barcodestartsentinal">Barcode Sentinal Character: </label>
+                                                    <input type="text" id="barcodestartsentinal" data-bind="value: barcodestartsentinal()" maxlength="2" size="2" style="width: 5%; font-weight: bold; font-size: large; width: 5%;font-weight: bold;">
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Prefix for barcode scanner default is '!'"></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="includesentinalinbarcodedata">Include Sentinal in Data: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="includesentinalinbarcodedata" data-bind="checked: includesentinalinbarcodedata()"><label for="includesentinalinbarcodedata"></label></div>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltyallowsamecard">Allow Same Card: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltyallowsamecard" data-bind="checked: loyaltyallowsamecard()"><label for="loyaltyallowsamecard"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Some loyalty programs require the same card to be added to an order multiple times(LevelUP)."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltyremembercard">Remember Card: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltyremembercard" data-bind="checked: loyaltyremembercard()"><label for="loyaltyremembercard"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="When enabled, the UX kiosk will not require the guest to swipe or scan the loyalty card again when the first amount is not enough to tender the order. This can be enabled when a loyalty presents multiple optons to the guest for payment (CBORD). "></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltyallowmultipleloyalty">Allow Multiple Per Order: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltyallowmultipleloyalty" data-bind="checked: loyaltyallowmultipleloyalty()"><label for="loyaltyallowmultipleloyalty"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="When enabled, the loyalty tender can be used more then once on a single order in UX Kiosk"></i>
+                                                </div>
+
+
+                                                <div class="control-group card">
+                                                    <label for="splittenderEnabled">Split Tender: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="splittenderEnabled" data-bind="checked: splittenderEnabled()"><label for="splittenderEnabled"></label></div>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="prompttoapplyloyalty">Prompt to Apply Loyalty: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="prompttoapplyloyalty" data-bind="checked: prompttoapplyloyalty()"><label for="prompttoapplyloyalty"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Enabling this option will show a popup before any loyalty is added, should funds be available."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltyusesswipe">Loyalty accepts swipe action: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltyusesswipe" data-bind="checked: loyaltyusesswipe()"><label for="loyaltyusesswipe"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Loyalty must allow scan or swipe."></i>
+
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltyusesscan">Loyalty accepts scan action: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltyusesscan" data-bind="checked: loyaltyusesscan()"><label for="loyaltyusesscan"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Loyalty must allow scan or swipe."></i>
+
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltymanualcardentry">Manual Card Entry: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltymanualcardentry" data-bind="checked: loyaltymanualcardentry()"><label for="loyaltymanualcardentry"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Prompt For Manual Card Entry"></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltyselectalloffers">Select all Offers: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltyselectalloffers" data-bind="checked: loyaltyselectalloffers()"><label for="loyaltyselectalloffers"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="All offers are seleced on initial load."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltymaxofferselected">Max Offers Selected: </label>
+                                                    <input type="number" min="-1" max="10" class="number digit" name="loyaltymaxofferselected" id="loyaltymaxofferselected" data-bind="value: loyaltymaxofferselected()">
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Maxiumm number of offers selected. (-1 unilimited number of offers)"></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyaltyaccountlookup">Requires Account Lookup: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyaltyaccountlookup" data-bind="checked: loyaltyaccountlookup()"><label for="loyaltyaccountlookup"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Requires Account Lookup."></i>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+
+                                        <fieldset>
+                                            <legend>Loyalty 2</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="loyalty2">Loyalty is Final Tender: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2" data-bind="checked: loyalty2()"><label for="loyalty2"></label></div>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2preauth">Pre Auth: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2preauth" data-bind="checked: loyalty2preauth()"><label for="loyalty2preauth"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="In order for coupons, loyalty, and employee accounts to be utilized for final tender, pre-authorization has to be enabled, which will check the balance of the account before any charges are applied."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2preauthandpay">Pay During Pre Auth: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2preauthandpay" data-bind="checked: loyalty2preauthandpay()"><label for="loyalty2preauthandpay"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="If enabled, the loyalty tender will also be charged during the preauth process. Leave disabled by default. Not all loyalty systems or setups support this."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2validate">Validate: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2validate" data-bind="checked: loyalty2validate()"><label for="loyalty2validate"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="If enabled the generic tender will prompt for an account pin for this tender."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2asset">Validate Asset: </label>
+                                                    <select id="loyalty2asset" data-bind="value: loyalty2asset(), options: ViewModelOptionsLocation.assests"></select>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This is to select the entry point for asset validation when the VALIDATE option is enabled."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2maxlength">Max Length: </label>
+                                                    <input type="number" min="1" max="9" class="number digit" name="loyalty2maxlength" id="loyalty2maxlength" data-bind="value: loyalty2maxlength()">
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="When VALIDATE is enabled, this sets the maximum length of the PIN required for validation."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2maxcardlength">Max Card Length: </label>
+                                                    <input type="number" min="0" class="number digit" name="loyalty2maxcardlength" id="loyalty2maxcardlength" data-bind="value: loyalty2maxcardlength()">
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This is used in the case that a card scanned or swiped in does not pass a carriage return to let the system know the whole card number has been received."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2taxexempt">Tax Exempt: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2taxexempt" data-bind="checked: loyalty2taxexempt()"><label for="loyalty2taxexempt"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will enable/disable tax exemption for either coupons or loyalty cards."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2fullamount">Full Amount: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2fullamount" data-bind="checked: loyalty2fullamount()"><label for="loyalty2fullamount"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This deals with change on the order. Example: If $4.75 on loyalty card;False - Kiosk will let you charge $4. True - You can charge full $4.75."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2allowsplittender">Split Tender: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2allowsplittender" data-bind="checked: loyalty2allowsplittender()"><label for="loyalty2allowsplittender"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will restrict the amount to be entered on the keypad to remain the entire remaining balance."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2maskaccount">Mask Account: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2maskaccount" data-bind="checked: loyalty2maskaccount()"><label for="loyalty2maskaccount"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Stars all but the last 4 digits of the account number when it is printed on the receipt."></i>
+                                                </div>
+
+                                                <div class="control-group card" data-bind="visible: loyalty2maskaccount()">
+                                                    <label for="loyalty2maskaccountreverse">Reverse Mask Account: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2maskaccountreverse" data-bind="checked: loyalty2maskaccountreverse()"><label for="loyalty2maskaccountreverse"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Stars ONLY the last 4 digits of the account number when it is printed on the receipt. Mask Account must be enabled to enable this setting."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2opendrawer">Open Drawer: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2opendrawer" data-bind="checked: loyalty2opendrawer()"><label for="loyalty2opendrawer"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will open the cash drawer when this tender is used."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2applycounteronpartial">Apply Counter on Split Tender: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2applycounteronpartial" data-bind="checked: loyalty2applycounteronpartial()"><label for="loyalty2applycounteronpartial"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="flash Kiosk Only! If enabled, a loyalty payment that would result in a partial would automatically apply the payment as counter instead. Only used for subway gift cards currently. (Kiosk Only)"></i>
+                                                </div>
+
+
+                                                <div class="control-group card">
+                                                    <label for="l2barcodestartsentinal">Barcode Sentinal Character: </label>
+                                                    <input type="text" id="l2barcodestartsentinal" data-bind="value: l2barcodestartsentinal()" maxlength="2" size="2" style="width: 5%; font-weight: bold; font-size: large; width: 5%;font-weight: bold;">
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Prefix for barcode scanner default is '!'"></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="l2includesentinalinbarcodedata">Include Sentinal in Data: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="l2includesentinalinbarcodedata" data-bind="checked: l2includesentinalinbarcodedata()"><label for="l2includesentinalinbarcodedata"></label></div>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2allowsamecard">Allow Same Card: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2allowsamecard" data-bind="checked: loyalty2allowsamecard()"><label for="loyalty2allowsamecard"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Some loyalty programs require the same card to be added to an order multiple times(LevelUP)."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2splittenderEnabled">Split Tender Keypad Restrict: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2splittenderEnabled" data-bind="checked: loyalty2splittenderEnabled()"><label for="loyalty2splittenderEnabled"></label></div>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2prompttoapplyloyalty">Prompt to Apply Loyalty: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2prompttoapplyloyalty" data-bind="checked: loyalty2prompttoapplyloyalty()"><label for="loyalty2prompttoapplyloyalty"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Enabling this option will show a popup before any loyalty is added, should funds be available."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2usesswipe">Loyalty accepts swipe action: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2usesswipe" data-bind="checked: loyalty2usesswipe()"><label for="loyalty2usesswipe"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Loyalty must allow scan or swipe."></i>
+
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2usesscan">Loyalty accepts scan action: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2usesscan" data-bind="checked: loyalty2usesscan()"><label for="loyalty2usesscan"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Loyalty must allow scan or swipe."></i>
+
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2manualcardentry">Manual Card Entry: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2manualcardentry" data-bind="checked: loyalty2manualcardentry()"><label for="loyalty2manualcardentry"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Prompt For Manual Card Entry"></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2selectalloffers">Select all Offers: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2selectalloffers" data-bind="checked: loyalty2selectalloffers()"><label for="loyalty2selectalloffers"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="All offers are seleced on initial load."></i>
+
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2maxofferselected">Max Offers Selected: </label>
+                                                    <input type="number" min="-1" max="10" class="number digit" name="loyalty2maxofferselected" id="loyalty2maxofferselected" data-bind="value: loyalty2maxofferselected()">
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Maxiumm number of offers selected. (-1 unilimited number of offers)"></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="loyalty2accountlookup">Requires Account Lookup: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="loyalty2accountlookup" data-bind="checked: loyalty2accountlookup()"><label for="loyalty2accountlookup"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Requires Account Lookup."></i>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <!-- generic tenders -->
+                                        <fieldset>
+                                            <legend>External Tenders</legend>
+                                            <div data-bind="foreach : systemgenerictenders" class="collapse-container">
+                                                <div class="collapse-group">
+                                                    <div class="collapse-header">
+                                                        <a href="#" class="title" data-toggle="collapse">
+                                                            <span data-bind="text:$data.data.paymenttypedisplay"></span>
+                                                        </a>
+                                                    </div>
+                                                    <div class="collapse-body">
+                                                        <div class="container2column">
+                                                            <div class="control-group card">
+                                                                <label>Button Text:</label>
+                                                                <label style="text-align:left;" data-bind="text:$data.data.name"></label>
+                                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title='If using MSR swipes then enable "Loyalty" swipes on the Tender screen.'></i>
+                                                            </div>
+
+
+                                                            <div class="control-group card">
+                                                                <label>Save with Order:</label>
+                                                                <div class="checkbox">
+                                                                    <input type="checkbox" data-bind="checked:$data.data.issaved, uniqueName: true, checkboxesToSwitches: true" />
+                                                                    <label class="createdswitch"></label>
+                                                                </div>
+                                                                <i class="fa fa-question fa-lg" data-toggle="tooltip"
+                                                                   title="Will cause the external tender to act like a counter tender that is not saved. Disable this option only when kiosk orders are to be sent to the NEXTEP POS to be tendered and no validation is required"></i>
+                                                            </div>
+
+
+                                                            <div class="control-group card">
+                                                                <label>Is final tender:</label>
+                                                                <div class="checkbox">
+                                                                    <input type="checkbox" data-bind="checked:$data.data.final, uniqueName: true, checkboxesToSwitches: true" />
+                                                                    <label class="createdswitch"></label>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="control-group card">
+                                                                <label for="comp">Pre Auth: </label>
+                                                                <div class="checkbox">
+                                                                    <input type="checkbox" data-bind="checked:$data.data.preauth, uniqueName: true, checkboxesToSwitches: true" />
+                                                                    <label class="createdswitch"></label>
+                                                                </div>
+                                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="If enabled the generic tender will require and prompt for an account to associate to the generic tender. (You MUST enable this if the external tender will link to a chargeable account) "></i>
+                                                            </div>
+
+                                                            <div class="control-group card">
+                                                                <label for="comp">POS Validate: </label>
+                                                                <div class="checkbox">
+                                                                    <input type="checkbox" data-bind="checked:$data.data.validate, uniqueName: true, checkboxesToSwitches: true" />
+                                                                    <label class="createdswitch"></label>
+                                                                </div>
+                                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="On a POS, if enabled the generic tender will prompt for an account pin for this tender."></i>
+                                                            </div>
+
+                                                            <div class="control-group card">
+                                                                <label for="kioskvalidate">Kiosk Validate: </label>
+                                                                <div class="checkbox">
+                                                                    <input type="checkbox" data-bind="checked:$data.data.kioskvalidate, uniqueName: true, checkboxesToSwitches: true" />
+                                                                    <label class="createdswitch"></label>
+                                                                </div>
+                                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="On a KIOSK, if enabled the generic tender will prompt for an account pin for this tender."></i>
+                                                            </div>
+
+                                                            <div class="control-group card">
+                                                                <label for="kioskfund">Kiosk Fund: </label>
+                                                                <div class="checkbox">
+                                                                    <input type="checkbox" data-bind="checked:$data.data.kioskfund, uniqueName: true, checkboxesToSwitches: true" />
+                                                                    <label class="createdswitch"></label>
+                                                                </div>
+                                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="On a KIOSK, if enabled the generic tender will be allowed to be reloaded from a kiosk with a credit card."></i>
+                                                            </div>
+
+                                                            <div class="control-group card">
+                                                                <label for="validateasset">Validate Asset: </label>
+                                                                <select id="validateasset" data-bind="value: $data.data.validateasset, options: ViewModelOptionsLocation.assests"></select>
+                                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Controls what popup to show the cashier during validation."></i>
+                                                            </div>
+
+                                                            <div class="control-group card">
+                                                                <label for="fullamount">Full Amount: </label>
+                                                                <div class="checkbox">
+                                                                    <input type="checkbox" data-bind="checked:$data.data.fullamount, uniqueName: true, checkboxesToSwitches: true" />
+                                                                    <label class="createdswitch"></label>
+                                                                </div>
+                                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This deals with change on the order. Example: If $4.75 on generic tender;False - Kiosk will let you charge $4. True - You can charge full $4.75."></i>
+                                                            </div>
+
+                                                            <div class="control-group card">
+                                                                <label for="opendrawer">Open Drawer: </label>
+                                                                <div class="checkbox">
+                                                                    <input type="checkbox" data-bind="checked:$data.data.opendrawer, uniqueName: true, checkboxesToSwitches: true" />
+                                                                    <label class="createdswitch"></label>
+                                                                </div>
+                                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will open the cash drawer when this tender is used."></i>
+                                                            </div>
+
+                                                            <div class="control-group card">
+                                                                <label>Show as 'Not Paid' in Kitchen:</label>
+                                                                <div class="checkbox">
+                                                                    <input type="checkbox" data-bind="checked:$data.data.notpaidinkitchen, uniqueName: true, checkboxesToSwitches: true" />
+                                                                    <label class="createdswitch"></label>
+                                                                </div>
+                                                                <i class="fa fa-question fa-lg"
+                                                                   data-toggle="tooltip"
+                                                                   title="If enabled, this receipt and OMS will show this tender as NOT PAID.  Should only be enabled in certain cases, where a 3rd Party POS is used."></i>
+                                                            </div>
+
+                                                            <div class="control-group card">
+                                                                <label for="istaxexempt">Is Tax Exempt:</label>
+                                                                <div class="checkbox">
+                                                                    <input type="checkbox" data-bind="checked:$data.data.istaxexempt, uniqueName: true, checkboxesToSwitches: true" />
+                                                                    <label class="createdswitch"></label>
+                                                                </div>
+                                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This Tender is tax exempt."></i>
+                                                            </div>
+                                                            <div class="control-group card">
+                                                                <label for="accountlength">Account Length:</label>
+                                                                <input type="text" min="0" max="100" class="number digit required" required name="accountlength" id="accountlength" data-bind="value: $data.data.accountlength">
+                                                                <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Used to parse the card number from scanned card or badge. Set to zero if the account number does not need to be parsed."></i>
+                                                            </div>
+                                                            <!--External tender barcode scanning-->
+                                                            <div class="control-group card">
+                                                                <label for="blankbarcodesentinal">Blank barcode sentinel: </label>
+                                                                <div class="checkbox">
+                                                                    <input type="checkbox" data-bind="checked: $data.data.blankbarcodesentinal, uniqueName: true, checkboxesToSwitches: true">
+                                                                    <label class="createdswitch"></label>
+                                                                </div>
+                                                                <i class="fa fa-question fa-lg"
+                                                                   data-toggle="tooltip"
+                                                                   title="If enabled, the External Tender will read a blank as the starting sentinel. Default is '!'"></i>
+                                                            </div>
+
+                                                            <div data-bind="css : { 'hidden' : !$data.data.preauth() }">
+
+                                                                <div class="control-group card">
+                                                                    <label for="guestaccountlocaltypeid">Chargeable Account Type: </label>
+                                                                    <select id="guestaccountlocaltypeid" data-bind="value: $data.data.guestaccountlocaltypeid, options: MediaLookups.GuestAcountLocalTypes,  optionsText: 'name', optionsValue: 'localtypeid'"></select>
+                                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Enforce the use of a specific type of chargeable account when paying with this external tender. Preauth should be enabled as well when using this feature."></i>
+                                                                </div>
+
+                                                                <div class="control-group card">
+                                                                    <label for="allowoffline">Offline Orders: </label>
+                                                                    <div class="checkbox">
+                                                                        <input type="checkbox" data-bind="checked:$data.data.allowoffline, uniqueName: true, checkboxesToSwitches: true" />
+                                                                        <label class="createdswitch"></label>
+                                                                    </div>
+                                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="If the external tender is tied to a chargeable account type, then validation of balances happens in mynextep. When this setting is enabled the TM will validate to true even if mynextep is not available. The risk here is that accounts can exceed the limit or overdraw available balances."></i>
+                                                                </div>
+
+                                                                <div class="control-group card">
+                                                                    <label for="printbalance">Remaining Balance on Receipt: </label>
+                                                                    <div class="checkbox">
+                                                                        <input type="checkbox" data-bind="checked:$data.data.printbalance, uniqueName: true, checkboxesToSwitches: true" />
+                                                                        <label class="createdswitch"></label>
+                                                                    </div>
+                                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="When enabled, the remaining inclining/declining balance will print on the customer receipt"></i>
+                                                                </div>
+
+                                                                <div class="control-group card">
+                                                                    <label for="printrewardpointbalance">Remaining Pts on Receipt: </label>
+                                                                    <div class="checkbox">
+                                                                        <input type="checkbox" data-bind="checked:$data.data.printrewardpointbalance, uniqueName: true, checkboxesToSwitches: true" />
+                                                                        <label class="createdswitch"></label>
+                                                                    </div>
+                                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="When enabled, the remaining reward program balance will print on the customer receipt. Only works if a reward program is tied to the chargeable account type."></i>
+                                                                </div>
+
+                                                                <div class="control-group card">
+                                                                    <label for="maxorderpercent">Max Order Charge %: </label>
+                                                                    <input type="text" min="0" max="100" class="number digit required" required name="maxorderpercent" id="maxorderpercent" data-bind="value: $data.data.maxorderpercent">
+                                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="The maximum % of the order total the tender can be used to pay with. Only works when the external tender is linked to either an inclining or declining chargeable account. Enter a number between 0 and 100 (0 = 0%, 100 = 100%)"></i>
+                                                                </div>
+
+                                                                <div class="control-group card">
+                                                                    <label>Is Exclusive:</label>
+                                                                    <div class="checkbox">
+                                                                        <input type="checkbox" data-bind="checked:$data.data.exclusive, uniqueName: true, checkboxesToSwitches: true" />
+                                                                        <label class="createdswitch"></label>
+                                                                    </div>
+                                                                    <i class="fa fa-question fa-lg"
+                                                                       data-toggle="tooltip"
+                                                                       title="If enabled the kiosk will only allow this tender to be applied once per order. typically enabled when max order percent is less than 100%"></i>
+                                                                </div>
+
+                                                                <div class="control-group card">
+                                                                    <label>Mobile Badge Entry:</label>
+                                                                    <div class="checkbox">
+                                                                        <input type="checkbox" data-bind="checked:$data.data.mobilemanual, uniqueName: true, checkboxesToSwitches: true" />
+                                                                        <label class="createdswitch"></label>
+                                                                    </div>
+                                                                    <i class="fa fa-question fa-lg"
+                                                                       data-toggle="tooltip"
+                                                                       title="If enabled, the Mobile User will be prompted to enter their badge number to use this Generic Tender"></i>
+                                                                </div>
+
+                                                                <div class="control-group card">
+                                                                    <label>Mask Account: </label>
+                                                                    <div class="checkbox">
+                                                                        <input type="checkbox" data-bind="checked:$data.data.maskaccount, uniqueName: true, checkboxesToSwitches: true">
+                                                                        <label class="createdswitch"></label>
+                                                                    </div>
+                                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Stars all but the last 4 digits of the account number when it is printed on the receipt."></i>
+                                                                </div>
+
+                                                                <div class="control-group card">
+                                                                    <label for="usepricelevelatorder">UX/Mobile - use account type price level during ordering:</label>
+                                                                    <div class="checkbox">
+                                                                        <input type="checkbox" data-bind="checked:$data.data.usepricelevelatorder, uniqueName: true, checkboxesToSwitches: true" />
+                                                                        <label class="createdswitch"></label>
+                                                                    </div>
+                                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="When enabled AND if a chargeable account is already on the order during ordering AND if chargeable account type has a price level pricing defined, THEN that price level will be applied to all items during the ordering process."></i>
+                                                                </div>
+                                                                <div class="control-group card">
+                                                                    <label for="promptforguestqty">Display guest quantity prompt on POS:</label>
+                                                                    <div class="checkbox">
+                                                                        <input type="checkbox" data-bind="checked:$data.data.promptforguestqty, uniqueName: true, checkboxesToSwitches: true" />
+                                                                        <label class="createdswitch"></label>
+                                                                    </div>
+                                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Usually used for a House Account, display a prompt to log the number of guests the order is for. POS only."></i>
+                                                                </div>
+                                                            </div>
+
+
+
+                                                        </div>
+
+                                                    </div>
+                                                    <!--end collapse body-->
+
+                                                </div>
+                                                <!--end collapse group-->
+                                            </div>
+                                        </fieldset>
+
+                                        <fieldset>
+                                            <legend>Debit</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="debit">Debit is Final Tender: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="debit" data-bind="checked: debit()"><label for="debit"></label></div>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="debitopendrawer">Open Drawer: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="debitopendrawer" data-bind="checked: debitopendrawer()"><label for="debitopendrawer"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will open the cash drawer when this tender is used."></i>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <fieldset>
+                                            <legend>Room Charge</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="roomcharge">Room Charge is Final Tender: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="roomcharge" data-bind="checked: roomcharge()"><label for="roomcharge"></label></div>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="roomchargeasset">Validate Asset: </label>
+                                                    <select id="roomchargeasset" data-bind="value: roomchargeasset(), options: ViewModelOptionsLocation.assests"></select>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This is to select the entry point for asset validation when the VALIDATE option is enabled."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="roomchargeopendrawer">Open Drawer: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="roomchargeopendrawer" data-bind="checked: roomchargeopendrawer()"><label for="roomchargeopendrawer"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will open the cash drawer when this tender is used."></i>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <fieldset>
+                                            <legend>Coupon</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="coupon">Coupon is Final Tender: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="coupon" data-bind="checked: coupon()"><label for="coupon"></label></div>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="couponpreauth">Pre Auth: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="couponpreauth" data-bind="checked: couponpreauth()"><label for="couponpreauth"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="In order for coupons, loyalty, and employee accounts to be utilized for final tender, pre-authorization has to be enabled, which will check the balance of the account before any charges are applied."></i>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="couponvalidate">Validate: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="couponvalidate" data-bind="checked: couponvalidate()"><label for="couponvalidate"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="If enabled the generic tender will prompt for an account pin for this tender."></i>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="couponasset">Validate Asset: </label>
+                                                    <select id="couponasset" data-bind="value: couponasset(), options: ViewModelOptionsLocation.assests"></select>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This is to select the entry point for asset validation when the VALIDATE option is enabled."></i>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="couponmaxlength">Max Length: </label>
+                                                    <input type="number" min="1" max="9" class="number digit" name="couponmaxlength" id="couponmaxlength" data-bind="value: couponmaxlength()">
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="When VALIDATE is enabled, this sets the maximum length of the PIN required for validation."></i>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="coupontaxexempt">Tax Exempt: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="coupontaxexempt" data-bind="checked: coupontaxexempt()"><label for="coupontaxexempt"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will enable/disable tax exemption for either coupons or loyalty cards."></i>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="couponopendrawer">Open Drawer: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="couponopendrawer" data-bind="checked: couponopendrawer()"><label for="couponopendrawer"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will open the cash drawer when this tender is used."></i>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="couponiscashlike">Coupon is cash like: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="couponiscashlike" data-bind="checked: couponiscashlike()"><label for="couponiscashlike"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This is a special attribute used by CMP when they are not processing credit cards through our solution, yet want to know a credit card will be used."></i>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="couponlimitedtoone">One Coupon Per Order: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="couponlimitedtoone" data-bind="checked: couponlimitedtoone()"><label for="couponlimitedtoone"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Limit the coupons to one per order."></i>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <fieldset>
+                                            <legend>Employee</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="employee">Employee is Final Tender: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="employee" data-bind="checked: employee()"><label for="employee"></label></div>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="employeepreauth">Pre Auth: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="employeepreauth" data-bind="checked: employeepreauth()"><label for="employeepreauth"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="In order for coupons, loyalty, and employee accounts to be utilized for final tender, pre-authorization has to be enabled, which will check the balance of the account before any charges are applied."></i>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="employeevalidate">Validate: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="employeevalidate" data-bind="checked: employeevalidate()"><label for="employeevalidate"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="If enabled the generic tender will prompt for an account pin for this tender."></i>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="employeeasset">Validate Asset: </label>
+                                                    <select id="employeeasset" data-bind="value: employeeasset(), options: ViewModelOptionsLocation.assests"></select>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="employeemaxlength">Max Length: </label>
+                                                    <input type="number" min="1" max="9" class="number digit" name="employeemaxlength" id="employeemaxlength" data-bind="value: employeemaxlength()">
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="employeemaskaccount">Mask Account: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="employeemaskaccount" data-bind="checked: employeemaskaccount()"><label for="employeemaskaccount"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="If true, the account number will maasked when the receipt is printed."></i>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="employeeopendrawer">Open Drawer: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="employeeopendrawer" data-bind="checked: employeeopendrawer()"><label for="employeeopendrawer"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will open the cash drawer when this tender is used."></i>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="employeeallowmultiple">Allow Multiple: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="employeeallowmultiple" data-bind="checked: employeeallowmultiple()"><label for="employeeallowmultiple"></label></div>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="employeestripnondigits">Numeric Characters Only: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="employeestripnondigits" data-bind="checked: employeestripnondigits()"><label for="employeestripnondigits"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="If enabled, this strips non-numeric characters from the employee number."></i>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <fieldset>
+                                            <legend>Comp</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="comp">Comp is Final Tender: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="comp" data-bind="checked: comp()"><label for="comp"></label></div>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="compasdiscount">Comp creates a discount: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="compasdiscount" data-bind="checked: compasdiscount()"><label for="compasdiscount"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="When enabled, a comp is added to an order as a discount tender not as a comp tender."></i>
+                                                </div>
+                                                <div class="control-group card">
+                                                    <label for="comptaxempt">Tax Exempt: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="comptaxempt" data-bind="checked: comptaxempt()"><label for="comptaxempt"></label></div>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="compopendrawer">Open Drawer: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="compopendrawer" data-bind="checked: compopendrawer()"><label for="compopendrawer"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will open the cash drawer when this tender is used."></i>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <fieldset>
+                                            <legend>Discount</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="discounttaxempt">Tax Exempt: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="discounttaxempt" data-bind="checked: discounttaxempt()"><label for="discounttaxempt"></label></div>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="discountopendrawer">Open Drawer: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="discountopendrawer" data-bind="checked: discountopendrawer()"><label for="discountopendrawer"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will open the cash drawer when this tender is used."></i>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                        <fieldset>
+                                            <legend>Pay Driver</legend>
+                                            <div class="container2column">
+                                                <div class="control-group card">
+                                                    <label for="driver">Driver is Final Tender: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="driver" data-bind="checked: driver()"><label for="driver"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Typically paying the driver is ALWAYS a final tender."></i>
+                                                </div>
+
+                                                <div class="control-group card">
+                                                    <label for="driveropendrawer">Open Drawer: </label>
+                                                    <div class="checkbox"><input type="checkbox" id="driveropendrawer" data-bind="checked: driveropendrawer()"><label for="driveropendrawer"></label></div>
+                                                    <i class="fa fa-question fa-lg" data-toggle="tooltip" title="This will open the cash drawer when this tender is used."></i>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </fieldset>
+                                </div>
+                                <div class="tab-pane" id="tendersdevices">
+                                    <fieldset>
+                                        <legend>Cash Acceptor</legend>
+                                        <div class="control-group">
+                                            <label for="acceptone">$1.00</label>
+                                            <div class="checkbox"><input type="checkbox" id="acceptone" data-bind="checked: acceptone"><label for="acceptone"></label></div>
+                                            <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Enable each type of bill the bill acceptor should accept."></i>
+                                        </div>
+
+                                        <div class="control-group">
+                                            <label for="accepttwo">$2.00</label>
+                                            <div class="checkbox"><input type="checkbox" id="accepttwo" data-bind="checked: accepttwo"><label for="accepttwo"></label></div>
+                                        </div>
+
+                                        <div class="control-group">
+                                            <label for="acceptfive">$5.00</label>
+                                            <div class="checkbox"><input type="checkbox" id="acceptfive" data-bind="checked: acceptfive"><label for="acceptfive"></label></div>
+                                        </div>
+
+                                        <div class="control-group">
+                                            <label for="acceptten">$10.00</label>
+                                            <div class="checkbox"><input type="checkbox" id="acceptten" data-bind="checked: acceptten"><label for="acceptten"></label></div>
+                                        </div>
+
+                                        <div class="control-group">
+                                            <label for="accepttwenty">$20.00</label>
+                                            <div class="checkbox"><input type="checkbox" id="accepttwenty" data-bind="checked: accepttwenty"><label for="accepttwenty"></label></div>
+                                        </div>
+
+                                        <div class="control-group">
+                                            <label for="acceptfifty">$50.00</label>
+                                            <div class="checkbox"><input type="checkbox" id="acceptfifty" data-bind="checked: acceptfifty"><label for="acceptfifty"></label></div>
+                                        </div>
+
+                                        <div class="control-group">
+                                            <label for="accepthundred">$100.00</label>
+                                            <div class="checkbox"><input type="checkbox" id="accepthundred" data-bind="checked: accepthundred"><label for="accepthundred"></label></div>
+                                        </div>
+
+                                        <div class="control-group">
+                                            <label for="acceptcoupon">coupon</label>
+                                            <div class="checkbox"><input type="checkbox" id="acceptcoupon" data-bind="checked: acceptcoupon"><label for="acceptcoupon"></label></div>
+                                        </div>
+
+                                        <div class="control-group">
+                                            <label for="acceptcouponbarcodelength">Barcode Length</label>
+                                            <input type="number" min="1" max="18" class="number digit" name="acceptcouponbarcodelength" id="acceptcouponbarcodelength" data-bind="value: acceptcouponbarcodelength">
+                                            <i class="fa fa-question fa-lg" data-toggle="tooltip" title="JCM Barcode so casinos can accept barcoded slips in addition to bills. This setting sets the number of characters that the system should look for on the barcode."></i>
+                                        </div>
+
+                                    </fieldset>
+
+                                    <fieldset>
+                                        <legend>Cash Dispenser</legend>
+
+                                        <div class="control-group">
+                                            <label for="onemin">$1 Minimum</label>
+                                            <input type="number" min="0" max="99" class="number digit" name="onemin" id="onemin" data-bind="value: onemin">
+                                            <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Have to have at least this many bills in the cassette."></i>
+                                        </div>
+                                        <div class="control-group">
+                                            <label for="onelow">$1 Low</label>
+                                            <input type="number" min="0" max="99" class="number digit" name="onelow" id="onelow" data-bind="value: onelow">
+                                            <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Throws an alert when the cassette reaches this many bills."></i>
+                                        </div>
+                                        <div class="control-group">
+                                            <label for="fivemin">$5 Minimum</label>
+                                            <input type="number" min="0" max="99" class="number digit" name="fivemin" id="fivemin" data-bind="value: fivemin">
+                                            <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Have to have at least this many bills in the cassette."></i>
+                                        </div>
+                                        <div class="control-group">
+                                            <label for="fivelow">$5 Low</label>
+                                            <input type="number" min="0" max="99" class="number" name="fivelow" id="fivelow" data-bind="value: fivelow">
+                                            <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Throws an alert when the cassette reaches this many bills."></i>
+                                        </div>
+                                        <div class="control-group">
+                                            <label for="twentymin">$20 Minimum</label>
+                                            <input type="number" min="0" max="99" class="number digit" name="twentymin" id="twentymin" data-bind="value: twentymin">
+                                            <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Have to have at least this many bills in the cassette."></i>
+                                        </div>
+                                        <div class="control-group">
+                                            <label for="twentylow">$20 Low</label>
+                                            <input type="number" min="0" max="99" class="number digit" name="twentylow" id="twentylow" data-bind="value: twentylow">
+                                            <i class="fa fa-question fa-lg" data-toggle="tooltip" title="Throws an alert when the cassette reaches this many bills."></i>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                                <div class="tab-pane" id="tendersimages">
+                                    <fieldset>
+                                        <legend>Cash</legend>
+                                        <div class="control-group">
+                                            <label for="cashtenderbuttonimage" style="text-align:right">Button Image</label>
+                                            <select id="cashtenderbuttonimage" data-bind="value: cashtenderbuttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="cashtenderpromptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="cashtenderpromptimage" data-bind="value: cashtenderpromptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>Counter</legend>
+                                        <div class="control-group">
+                                            <label for="countertenderbuttonimage" style="text-align:right">Button Image</label>
+                                            <select id="countertenderbuttonimage" data-bind="value: countertenderbuttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="countertenderpromptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="countertenderpromptimage" data-bind="value: countertenderpromptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>Debit</legend>
+                                        <div class="control-group">
+                                            <label for="debittenderbuttonimage" style="text-align:right">Button Image</label>
+                                            <select id="debittenderbuttonimage" data-bind="value: debittenderbuttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="debittenderpromptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="debittenderpromptimage" data-bind="value: debittenderpromptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>Credit</legend>
+                                        <div class="control-group">
+                                            <label for="credittenderbuttonimage" style="text-align:right">Button Image</label>
+                                            <select id="credittenderbuttonimage" data-bind="value: credittenderbuttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="credittenderpromptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="credittenderpromptimage" data-bind="value: credittenderpromptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>Loyalty</legend>
+                                        <div class="control-group">
+                                            <label for="loyaltytenderbuttonimage" style="text-align:right">Button Image</label>
+                                            <select id="loyaltytenderbuttonimage" data-bind="value: loyaltytenderbuttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="loyaltytenderpromptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="loyaltytenderpromptimage" data-bind="value: loyaltytenderpromptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>Loyalty 2</legend>
+                                        <div class="control-group">
+                                            <label for="loyalty2tenderbuttonimage" style="text-align:right">Button Image</label>
+                                            <select id="loyalty2tenderbuttonimage" data-bind="value: loyalty2tenderbuttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="loyalty2tenderpromptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="loyalty2tenderpromptimage" data-bind="value: loyalty2tenderpromptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>Employee</legend>
+                                        <div class="control-group">
+                                            <label for="employeetenderbuttonimage" style="text-align:right">Button Image</label>
+                                            <select id="employeetenderbuttonimage" data-bind="value: employeetenderbuttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="employeetenderpromptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="employeetenderpromptimage" data-bind="value: employeetenderpromptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>Coupon</legend>
+                                        <div class="control-group">
+                                            <label for="coupontenderbuttonimage" style="text-align:right">Button Image</label>
+                                            <select id="coupontenderbuttonimage" data-bind="value: coupontenderbuttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="coupontenderpromptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="coupontenderpromptimage" data-bind="value: coupontenderpromptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>Discount</legend>
+                                        <div class="control-group">
+                                            <label for="discounttenderbuttonimage" style="text-align:right">Button Image</label>
+                                            <select id="discounttenderbuttonimage" data-bind="value: discounttenderbuttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="discounttenderpromptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="discounttenderpromptimage" data-bind="value: discounttenderpromptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>External Tender 1</legend>
+                                        <div class="control-group">
+                                            <label for="generictender1buttonimage" style="text-align:right">Button Image</label>
+                                            <select id="generictender1buttonimage" data-bind="value: generictender1buttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="generictender1promptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="generictender1promptimage" data-bind="value: generictender1promptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>External Tender 2</legend>
+                                        <div class="control-group">
+                                            <label for="generictender2buttonimage" style="text-align:right">Button Image</label>
+                                            <select id="generictender2buttonimage" data-bind="value: generictender2buttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="generictender2promptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="generictender2promptimage" data-bind="value: generictender2promptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>External Tender 3</legend>
+                                        <div class="control-group">
+                                            <label for="generictender3buttonimage" style="text-align:right">Button Image</label>
+                                            <select id="generictender3buttonimage" data-bind="value: generictender3buttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="generictender3promptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="generictender3promptimage" data-bind="value: generictender3promptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>External Tender 4</legend>
+                                        <div class="control-group">
+                                            <label for="generictender4buttonimage" style="text-align:right">Button Image</label>
+                                            <select id="generictender4buttonimage" data-bind="value: generictender4buttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="generictender4promptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="generictender4promptimage" data-bind="value: generictender4promptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>External Tender 5</legend>
+                                        <div class="control-group">
+                                            <label for="generictender5buttonimage" style="text-align:right">Button Image</label>
+                                            <select id="generictender5buttonimage" data-bind="value: generictender5buttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="generictender5promptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="generictender5promptimage" data-bind="value: generictender5promptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>External Tender 6</legend>
+                                        <div class="control-group">
+                                            <label for="generictender6buttonimage" style="text-align:right">Button Image</label>
+                                            <select id="generictender6buttonimage" data-bind="value: generictender6buttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="generictender6promptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="generictender6promptimage" data-bind="value: generictender6promptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>External Tender 7</legend>
+                                        <div class="control-group">
+                                            <label for="generictender7buttonimage" style="text-align:right">Button Image</label>
+                                            <select id="generictender7buttonimage" data-bind="value: generictender7buttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="generictender7promptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="generictender7promptimage" data-bind="value: generictender7promptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>External Tender 8</legend>
+                                        <div class="control-group">
+                                            <label for="generictender8buttonimage" style="text-align:right">Button Image</label>
+                                            <select id="generictender8buttonimage" data-bind="value: generictender8buttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="generictender8promptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="generictender8promptimage" data-bind="value: generictender8promptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>External Tender 9</legend>
+                                        <div class="control-group">
+                                            <label for="generictender9buttonimage" style="text-align:right">Button Image</label>
+                                            <select id="generictender9buttonimage" data-bind="value: generictender9buttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="generictender9promptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="generictender9promptimage" data-bind="value: generictender9promptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                    <fieldset>
+                                        <legend>External Tender 10</legend>
+                                        <div class="control-group">
+                                            <label for="generictender10buttonimage" style="text-align:right">Button Image</label>
+                                            <select id="generictender10buttonimage" data-bind="value: generictender10buttonimage, options: MediaLookups.htmlimagestenders"></select>
+                                            <label for="generictender10promptimage" style="text-align:right">Prompt Image</label>
+                                            <select id="generictender10promptimage" data-bind="value: generictender10promptimage, options: MediaLookups.htmlimagestenders"></select>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="buttonsDiv" class="form-actions">
+            <div>
+                <!--<a id="SaveBtn" class="btn btn-mini">Save</a>-->
+                <a id="CancelBtn" class="btn btn-mini">Back to mySystem</a>
+            </div>
+        </div>
+        <!--Scripts-->
+        <script src="../SystemManagement/NSM/js/Libs/spin.min.js"></script>
+        <script src="../SystemManagement/NSM/js/Libs/jquery-1.10.2.min.js"></script>
+        <script src="../SystemManagement/NSM/js/Libs/jquery.validate.min.js"></script>
+        <script src="../SystemManagement/NSM/js/Libs/toastr.min.js"></script>
+        <script src="../../Scripts/knockout-3.1.0.js"></script>
+        <script src="../../Scripts/knockout.mapping-latest.debug.js"></script>
+        <script src="../../Scripts/common.js"></script>
+        <script src="../../Scripts/knockout.validation.min.js"></script>
+        <script src="../SystemManagement/NSM/js/Libs/anytime.5.0.5.js"></script>
+        <script src="../SystemManagement/NSM/js/Utilities.js"></script>
+        <script src="../SystemManagement/NSM/js/Libs/sammy.js"></script>
+        <script src="../SystemManagement/NSM/js/Libs/cookies.js"></script>
+        <script src="../SystemManagement/NSM/js/Libs/bootstrap-tab.js"></script>
+        <script src="../SystemManagement/NSM/js/Libs/bootstrap-tooltip.js"></script>
+        <script src="../SystemManagement/NSM/js/Libs/jquery-ui-1.10.3.custom.min.js"></script>
+        <script src="../SystemManagement/NSM/js/Libs/jquery.colorpicker.js"></script>
+        <script src="../SystemManagement/NSM/js/Libs/jquery.colorpicker.js"></script>
+        <script src="../SystemManagement/NSM/js/LocationData.js"></script>
+        <script src="app.js"></script>
+        <script src="mySystem_Tenders.js"></script>
+        <!--<script src="../SystemManagement/NSM/js/app.js"></script>
+    <script src="../SystemManagement/NSM/js/Client.js"></script>
+    <script src="../SystemManagement/NSM/js/Server.js"></script>-->
+    </div>
+</body>
+</html>

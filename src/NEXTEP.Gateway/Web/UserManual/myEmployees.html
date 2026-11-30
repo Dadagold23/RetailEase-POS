@@ -1,0 +1,379 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="author" content="Brett Duncan | Marketing | NEXTEP SYSTEMS" />
+    <meta name="viewport" content="width=device-width initial-scale=1.0 maximum-scale=1.0 user-scalable=yes" />
+
+    <title>Employees User Guide</title>
+
+    <link type="text/css" rel="stylesheet" href="css/mynextep-user-manual.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/jquery.mmenu.css" />
+    <link type="text/css" rel="stylesheet" href="src/css/addons/jquery.mmenu.dragopen.css" />
+
+    <script type="text/javascript" src="src/js/hammer.min.js"></script>
+    <script type="text/javascript" src="src/js/jquery.1.11.min.js"></script>
+    <script type="text/javascript" src="src/js/jquery.mmenu.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.dragopen.min.js"></script>
+    <script type="text/javascript" src="src/js/addons/jquery.mmenu.fixedelements.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            var $menu = $('nav#menu'),
+                $html = $('html, body');
+
+            $menu.mmenu({
+                dragOpen: true
+            });
+
+            $menu.find('li > a').on(
+                'click',
+                function (e) {
+                    var href = $(this).attr('href');
+
+                    //	if the clicked link is linked to an anchor, scroll the page to that anchor
+                    if (href.slice(0, 1) == '#') {
+                        $menu.one(
+                            'closed.mm',
+                            function () {
+                                setTimeout(
+                                    function () {
+                                        $html.animate({
+                                            scrollTop: $(href).offset().top
+                                        });
+                                    }, 10
+                                );
+                            }
+                        );
+                    }
+                }
+            );
+        });
+    </script>
+    <!-- This kills copy text features on the web page -->
+    <script type="text/JavaScript">
+        function killCopy(e) {
+            return false
+        }
+        function reEnable() {
+            return true
+        }
+        document.onselectstart = new Function("return false")
+        if (window.sidebar) {
+            document.onmousedown = killCopy
+            document.onclick = reEnable
+        }
+    </script>
+
+    <!-- This disables right-clicking to access select-all and copy features -->
+    <script type="text/JavaScript">
+        var message = "NoRightClicking";
+        function defeatIE() { if (document.all) { (message); return false; } }
+        function defeatNS(e) {
+            if
+                (document.layers || (document.getElementById && !document.all)) {
+                if (e.which == 2 || e.which == 3) { (message); return false; }
+            }
+        }
+        if (document.layers) { document.captureEvents(Event.MOUSEDOWN); document.onmousedown = defeatNS; }
+        else { document.onmouseup = defeatNS; document.oncontextmenu = defeatIE; }
+        document.oncontextmenu = new Function("return false")
+    </script>
+</head>
+    <body>
+        <div id="page">
+            <div class="header FixedTop">
+                <a href="#menu"></a>
+                Employees
+            </div>
+            <div class="subNav_wrapper">
+                <div class="subNav_menu">
+                    <ul>
+                        <li><a href="#section1">Security</a></li>
+                        <li><a href="#section2">Positions</a></li>
+                        <li><a href="#section3">Employees</a></li>
+                        <li><a href="#section4">Scheduling</a></li>
+                        <li><a href="#section5">Time Entry</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mainTextWrapper">
+                <h1>Employees</h1>
+
+                <p>Employees is used primarily for giving employees access to POS functions, and can also be used to store a great deal of HR related data. It is important to note that before you begin entering employees into the system, you must create positions and security roles to assign them to. You cannot save an employee profile without assigning it to a position and security role.</p>
+
+                <!-- Picture myEmployees-image-1.jpg -->
+
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-image-1.jpg" /><span><img class="big" src="images/myEmployees-image-1.jpg"  /></span></li>
+                </ul>
+
+                <!-- Anchor Link -->
+                <h2><a class="anchor" name="section1">Security</a></h2>
+
+                <p>Security roles control which POS tasks can be performed by employees. This is done by first creating a security role, and then choosing a group of tasks (by checking the applicable boxes) that someone in that role should be able to perform. That security role is then assigned to the employee when their profile is created (see Employee section).</p>
+
+                <!-- Picture myEmployees-security-1.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-security-1.jpg" /><span><img class="big" src="images/myEmployees-security-1.jpg"  /></span></li>
+                </ul>
+                <!-- Picture myEmployees-security-2.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-security-2.jpg" /><span><img class="big" src="images/myEmployees-security-2.jpg"  /></span></li>
+                </ul>
+
+                <p>To create a security role, click on edit roles. The following should appear:</p>
+
+                <!-- Picture myEmployees-security-3.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-security-3.jpg" /><span><img class="big" src="images/myEmployees-security-3.jpg"  /></span></li>
+                </ul>
+
+                <p>Type the name for the new role and click on “add role” then click “OK.”</p>
+
+                <p>A new column of check-boxes should appear with a heading matching the role you created. In this example, the new column is called RandomRole.</p>
+
+                <!-- C:\Users\bduncan\Desktop\NEXTEP\Technical Documents\mynextep.net User Manual\Links\myEmployees-security-4.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-security-4.jpg" /><span><img class="big" src="images/myEmployees-security-4.jpg"  /></span></li>
+                </ul>
+
+                <p>Note that when a new role is created, all options are unchecked by default. Once you have selected the desired check-boxes, click on “save.” Once the system finishes saving the data you will be taken back to the main Employees screen. Security options are as follows:</p>
+
+                <p><i>Assign Drawer</i> – Ability to assign a cash drawer to themselves to perform transactions.</p>
+
+                <p><i>Remove Drawer</i> – Ability to remove the cash drawer they are currently assigned to.</p>
+
+                <p><i>Balance Drawer</i> – Ability to balance a cash drawer after counting it down. </p>
+
+                <p><i>Void – Ability</i> to completely void a transaction that was previously tendered. These transactions to not appear in any transaction history, only as a line item on the POS reports.</p>
+
+                <p><i>No Sale – Ability</i> to open the cash drawer at will without conducting a sales transaction.</p>
+
+                <p><i>Clock In Self</i> – Ability to clock themselves in</p>
+
+                <p><i>Clock Out Self</i> – Ability to clock themselves out</p>
+
+                <p><i>Clock In/Out Employee</i> – Ability to clock in/out another employee</p>
+
+                <p><i>Cash Drop</i> – Ability to perform a cash drop, used to keep the amount of cash in the register low to prevent theft.</p>
+
+                <p><i>Discounts & Comps</i> – Ability to ring up an order and apply a discount or a comp.</p>
+
+                <p><i>Refund</i> – Ability to do a partial or full refund on an order. It is recommended to do a void instead of a refund if the full order is being refunded.</p>
+
+                <p><i>Payout</i> – Ability to perform payouts from the register.</p>
+
+                <p><i>POS Summary</i> – Ability to call up the POS Summary screen, a snapshot report of the current day’s sales, refunds, voids and transaction totals.</p>
+
+                <p><i>Tax Exempt</i> – Ability to Tax Exempt an order (requires a tax ID number).</p>
+
+                <!-- Anchor Link -->
+                <h2><a class="anchor" name="section2">Positions</a></h2>
+
+                <p>Positions are different from security roles. Whereas an employee may only be assigned one security role, an employee may be assigned to multiple positions. Many companies have employees that may work their shift(s) performing a variety of job functions. The company may desire to have employees scheduled in each position they are required to work. Employees may be assigned to multiple positions, and then scheduled into those positions as necessary.</p>
+
+                <!-- C:\Users\bduncan\Desktop\NEXTEP\Technical Documents\mynextep.net User Manual\Links\myEmployees-positions-1.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-positions-1.jpg" /><span><img class="big" src="images/myEmployees-positions-1.jpg"  /></span></li>
+                </ul>
+
+                <p>To create a position, click on Add Position. You should see the following:</p>
+
+                <!-- C:\Users\bduncan\Desktop\NEXTEP\Technical Documents\mynextep.net User Manual\Links\myEmployees-positions-2.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-positions-2.jpg" /><span><img class="big" src="images/myEmployees-positions-2.jpg"  /></span></li>
+                </ul>
+
+                <p><i>Name</i> – The name of the position.</p>
+
+                <p><i>Code</i> – The job code for the position, which can be arbitrary. Some companies have specific job codes for specific positions.</p>
+
+                <p><i>Color</i> – This is the color of the bar that will appear on the schedule when an employee is scheduled into that position (see schedule section below).</p>
+
+                <p><i>Enabled</i> – Position is able to be assigned to employees.</p>
+
+                <p><i>Not Available</i> – Position is not able to be assigned to employees.</p>
+
+                <!-- Anchor Link -->
+
+                <h2><a class="anchor" name="section3">Employees</a></h2>
+
+                <p>From the employee master list, you can search for employees by last name only. All ACTIVE existing employees are displayed in the list. To include inactive (or terminated) employees, you much check the box labeled “Include Inactive” and click on search. To create a new employee, click on “Add Employee.” </p>
+
+                <!-- C:\Users\bduncan\Desktop\NEXTEP\Technical Documents\mynextep.net User Manual\Links\myEmployees-employees-1.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-employees-1.jpg" /><span><img class="big" src="images/myEmployees-employees-1.jpg"  /></span></li>
+                </ul>
+
+                <p>You will see the following form:</p>
+
+                <!-- C:\Users\bduncan\Desktop\NEXTEP\Technical Documents\mynextep.net User Manual\Links\myEmployees-employees-2.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-employees-2.jpg" /><span><img class="big" src="images/myEmployees-employees-2.jpg"  /></span></li>
+                </ul>
+
+                <p>The fields on the left side of this form are self-explanatory, as it is all common employee info. The fields on the right side of the form are for POS operation and employee classification:</p>
+
+                <p><i>Active</i> – Employee is active and able to be scheduled or assigned to a POS register.</p>
+
+                <p><i>Role</i> – The security role you’d like to assign for the employee (created before entering the employee’s info).</p>
+
+                <p><i>Employee #</i> - Can be up to 20 characters long. This can be completely arbitrary if your company does not have an existing numbering system for employees.</p>
+
+                <p><i>PIN</i> – A 4 digit personal identification number that the employee will use for clock-in/clock-out functions, as well as to sign into and operate a POS register.</p>
+
+                <p><i>Bio-Metric</i> – Used for systems with thumb scanners to tell the system to store thumb print data for the employee.</p>
+
+                <p><i>Card</i> – Used for systems with user access cards to tell the system to store access card info for the employee.</p>
+
+                <p><i>Hourly Rate</i> – The employee’s rate of pay can be entered here for use in labor reporting, scheduling, and schedule costing.</p>
+
+                <p><i>Positions </i>– All positions entered into the system will be available options. An employee can be assigned to multiple positions so that they can be scheduled into those positions on the scheduling tool to tell the system to store thumb print data for the employee.</p>
+
+
+                <!-- Anchor Link -->
+                <h2><a class="anchor" name="section4">Scheduling</a></h2>
+
+                <p>The Scheduling tool allows you to set a weekly schedule and email it to employees provided their email address has been included in their profile. The scheduling tool incorporates sales and labor data to aid you in scheduling. To begin, click on the “Preferences” link in the top right corner of the screen. This will bring up the preferences menu which will allow you to tailor the schedule to your hours of operation and choose what increment of time you want to schedule (hour, half hour, etc).</p>
+
+                <!-- C:\Users\bduncan\Desktop\NEXTEP\Technical Documents\mynextep.net User Manual\Links\myEmployees-schedule-2.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-schedule-2.jpg" /><span><img class="big" src="images/myEmployees-schedule-2.jpg"  /></span></li>
+                </ul>
+
+                <p>To begin creating a schedule, select the day you wish to work on in the calendar in the upper section of the scheduling tool. Next, choose which employee’s schedule you wish to enter by double-clicking on one of the blue-highlighted boxes in their row. This will bring up the following:</p>
+
+                <!-- C:\Users\bduncan\Desktop\NEXTEP\Technical Documents\mynextep.net User Manual\Links\myEmployees-schedule-3.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-schedule-3.jpg" /><span><img class="big" src="images/myEmployees-schedule-3.jpg"  /></span></li>
+                </ul>
+
+                <p>Select the position they will be filling (if they are assigned to multiple positions), and set their schedule. Enter any pertinent notes into the notes field. Do this for each employee being scheduled on that day.</p>
+
+                <p>Notice that the hours are tallied and compared to last week’s.</p>
+
+                <!-- C:\Users\bduncan\Desktop\NEXTEP\Technical Documents\mynextep.net User Manual\Links\myEmployees-schedule-4.jpg  -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-schedule-4.jpg" /><span><img class="big" src="images/myEmployees-schedule-4.jpg"  /></span></li>
+                </ul>
+
+                <p>Once you have finished creating the schedule for the week, if you would like to email the schedule to employees whose email addresses you have on file, click the “Send” button next to “Email Schedule” in the top half of the scheduling tool. You will see the following prompt:</p>
+
+                <!-- C:\Users\bduncan\Desktop\NEXTEP\Technical Documents\mynextep.net User Manual\Links\schedule-button-1.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/schedule-button-1.jpg" /><span><img class="big" src="images/schedule-button-1.jpg"  /></span></li>
+                </ul>
+            
+
+                <p>Click OK. Another message will pop up, asking if you would like to add a message:</p>
+
+                <!-- C:\Users\bduncan\Desktop\NEXTEP\Technical Documents\mynextep.net User Manual\Links\schedule-button-2.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/schedule-button-2.jpg" /><span><img class="big" src="images/schedule-button-2.jpg"  /></span></li>
+                </ul>
+
+                <p>Click on Cancel if you do not wish to enter a message, otherwise click on OK.</p>
+
+                <p>Enter your message and click OK. Your schedule has been emailed.</p>
+
+                <!-- C:\Users\bduncan\Desktop\NEXTEP\Technical Documents\mynextep.net User Manual\Links\myEmployees-schedule-5.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-schedule-5.jpg" /><span><img class="big" src="images/myEmployees-schedule-5.jpg"  /></span></li>
+                </ul>
+
+                <!-- Anchor Link -->
+                <h2><a class="anchor" name="section5">Time Entry</a></h2>
+
+                <p>The Time Entry tool can be used to modify Clock in/Clock out punches for an employee who may have either forgotten to clock in or clock out, or did so at times not reflective of their actual hours worked. For instance, they forgot to clock in, and did so an hour late, or forgot to clock out, and did so the next day.</p>
+
+                <p>It is important to note that employees cannot be clocked in or clocked out from mynextep.net. The tool can only be used to edit a set of punches that have already been completed, or to manually enter a set of punches that never occurred.</p>
+
+                <p>When you first arrive on the time entry screen, you will see a function to search for punches at the top, and a list of completed punches at the bottom. </p>
+
+                <!-- C:\Users\bduncan\Desktop\NEXTEP\Technical Documents\mynextep.net User Manual\Links\myEmployees-time-1.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-time-1.jpg" /><span><img class="big" src="images/myEmployees-time-1.jpg"  /></span></li>
+                </ul>
+
+                <p>To edit a set of existing punches, search for the punches using the search tool (if needed) and then click the “Edit” button for the set of punches you wish to edit.</p>
+
+                <p>Clicking on “Edit” will give you the following screen:</p>
+
+                <!-- C:\Users\bduncan\Desktop\NEXTEP\Technical Documents\mynextep.net User Manual\Links\myEmployees-time-2.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-time-2.jpg" /><span><img class="big" src="images/myEmployees-time-2.jpg"  /></span></li>
+                </ul>
+
+                <p>Enter the correct dates and times for the set of punches and click “Save”.</p>
+
+                <p>To manually enter a set of punches that never occurred, Click on “+ Add Time Entry” in the lower left corner:</p>
+
+                <p>Select the employee whose time you wish to enter, and enter the dates and times they worked. Click “Save”.</p>
+
+                <!-- C:\Users\bduncan\Desktop\NEXTEP\Technical Documents\mynextep.net User Manual\Links\myEmployees-time-3.jpg -->
+                <ul class="enlarge">
+                    <li><img class="little" src="images/myEmployees-time-3.jpg" /><span><img class="big" src="images/myEmployees-time-3.jpg"  /></span></li>
+                </ul>
+
+                <p>When all Time Entry data is entered correctly, reports can be pulled from the data using Reports.</p>
+
+            </div>
+
+            <div class="footer FixedBottom">
+                Copyright &copy; 2014-2022 <span style="color: #f3a147;">NEXTEP SYSTEMS</span> | Need Support? Call <a href="tel:+1800229933" style="color: #f3a147; text-decoration: none;">866.654.4646</a>
+            </div>
+            <nav id="menu">
+                <ul>
+                    <li><a href="introduction.html">Introduction</a></li>
+                    <li><a href="myDashboard.html">Dashboard</a></li>
+                    <li><a href="myEmployees.html">Employees</a></li>
+                    <li><a href="myInventory.html">Inventory</a></li>
+                    <li><a href="myLocations.html">RevenueCenters</a></li>
+                    <li><a href="myMedia.html">Media</a></li>
+                    <li><a href="myMenus_Items.html">Menus: Items</a></li>
+                    <li><a href="myMenus_POS-Menus.html">Menus: POS Menus</a></li>
+                    <li><a href="myMenus_Kiosks-Online.html">Menus: Kiosk &amp; Online Ordering Menus</a></li>
+                    <li><a href="myMenus_Menu-Boards.html">Menus: Menu Boards</a></li>
+                    <li><a href="myMenus_DMDs.html">Menus: DMDs</a></li>
+                    <li><a href="myMenus_Day-Parts.html">Menus: Day Parts</a></li>
+                    <li><a href="myMenus_Save-Publish.html">Menus: Save &amp; Publish</a></li>
+                    <li><a href="myMenus_Previewing.html">Menus: Previewing</a></li>
+                    <li><a href="myOrderHistory.html">OrderHistory</a></li>
+                    <li><a href="myReports.html">Reports</a></li>                   
+                    <li><a href="mySupplies.html">Supplies</a></li>
+                    <li><a href="myResources.html">Resources</a></li>
+                </ul>
+            </nav>
+        </div>
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

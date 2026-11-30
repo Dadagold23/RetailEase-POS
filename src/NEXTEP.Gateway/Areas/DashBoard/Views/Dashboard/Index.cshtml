@@ -1,0 +1,129 @@
+﻿@using NEXTEP.Gateway.Areas.DashBoard.Enums
+@model NEXTEP.Gateway.Areas.DashBoard.Models.DashboardViewModel
+
+
+<script src="~/Areas/DashBoard/Scripts/bootstrap-toggle.min.js"></script>
+<script src="~/Areas/DashBoard/Scripts/d3.min.js"></script>
+<script src="~/Areas/DashBoard/Scripts/Gauge.js"></script>
+<link href="~/Areas/DashBoard/Content/Dashboard.css" rel="stylesheet" />
+<div id="wrapper"></div>
+
+
+<div id="lobipanel-multiple">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <div id="autoRefresh" class="spaceLeft">
+                   
+                <input id="cbxAutoRefresh" type="checkbox" @if(Model.RefreshEnabled){ <text>checked</text> } />Auto-Refresh</div>
+               
+                <a id="AddPanel" class="normalButton spaceLeft" href="#">Add Panel @if (Model.NewPanelTypes.Any()){<span>&nbsp;</span><span class="button__badge">@Model.NewPanelTypes.Count()</span>}</a> 
+                
+                @if (Model.ShowGetLogs())
+                {
+                    <a id="ctl00_cph_getLogsLink" class="normalButton spaceLeft" href="~/Web/WebDashboard/RetrieveLogs.aspx">Get Logs</a>
+                }
+            </div>
+        </div>
+    </div>
+    <div style="height:1px; width:100%; margin:0; padding:0;" id="loadingProgressBar"></div>
+    <div class="row">
+        <div class="col-md-6" id="dashboard-column-left">
+            @{Html.RenderPartial("_BlankPanel", new Object() { });}
+            @if (Model != null && Model.Panels != null)
+            {
+                // We need to put a place holder panel so lobipanel works if all the panels are moved to one column.
+                foreach (var panel in Model.Panels.Where(n => n.Column == NEXTEP.Gateway.Areas.DashBoard.Enums.PanelColumns.Left).OrderBy(x => x.Position))
+                {
+                    // Catch an exception rendering a single panel so we can render all the panels
+                    try
+                    {
+                        Html.RenderPartial("_Panel", panel);
+                    }
+                    catch (Exception ex)
+                    {
+                        NEXTEP.Log.Logger.Publish(ex);
+                    }
+                }
+            }
+            else
+            {
+                <p>No widgets!</p>
+            }
+        </div>
+        <div class="col-md-6" id="dashboard-column-right">
+            @{Html.RenderPartial("_BlankPanel", new Object() { });}
+            @if (Model != null && Model.Panels != null)
+            {
+                foreach (var panel in Model.Panels.Where(n => n.Column == NEXTEP.Gateway.Areas.DashBoard.Enums.PanelColumns.Right).OrderBy(x => x.Position))
+                {
+                    try
+                    {
+                        Html.RenderPartial("_Panel", panel);
+                    }
+                    catch (Exception ex)
+                    {
+                        NEXTEP.Log.Logger.Publish(ex);
+                    }
+                }
+            }
+        </div>
+    </div>
+</div>
+
+
+<div style="display: none;">
+    <!-- Hide these buttons. -->
+    <button type="button" id="openSettingsModal" class="btn btn-info btn-lg" data-toggle="modal" data-target="#settingsModal">Open Settings Modal</button>
+    <button type="button" id="openAddModal" class="btn btn-info btn-lg" data-toggle="modal" data-target="#addModal">Open Add Modal</button>
+</div>
+
+
+<!-- Modal -->
+    @Html.Partial("_settings", Model)
+
+
+<!-- Modal -->
+<div id="addModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Add a Panel</h4>
+            </div>
+            <div class="modal-body">
+                <div class="add-options">
+                    @foreach (PanelTypes type in Model.SupportedPanelTypes)
+                    {
+                        if (!String.IsNullOrEmpty(@Model.GetPanelName(type)))
+                        {
+                            <input type="checkbox" name="addpanels" value="@type" data-label="@Model.GetPanelName(type)" />@Model.GetPanelName(type) if (Model.NewPanelTypes.Contains(type))
+                            {<span>&nbsp;</span><span class="new__badge">NEW</span>}<br /> 
+                        }
+                    }
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="AddPanelsButton" class="btn btn-default" data-dismiss="modal">Save</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- lobipanel related JavaScript -->
+<script src="~/Areas/DashBoard/Scripts/lobipanel/jquery-ui.min.js"></script>
+<script src="~/Areas/DashBoard/Scripts/lobipanel/jquery.ui.touch-punch.min.js"></script>
+<script src="~/Areas/DashBoard/Scripts/lobipanel/lobipanel.js"></script>
+<script src="~/Areas/DashBoard/Scripts/bootstrap-typeahead.js"></script>
+@*<script src="~/Areas/DashBoard/Scripts/typeahead.bundle.js"></script>*@
+
+<!-- NEXTEP JavaScript files -->
+<script src="~/Areas/DashBoard/Scripts/ApplicationSettings.js"></script>
+<script src="~/Areas/DashBoard/Scripts/ControlPanel.js?@(Model.MyNextepVersionNoDots)"></script>
+<script src="~/Areas/DashBoard/Scripts/DashboardHelper.js"></script>
+<script src="~/Areas/DashBoard/Scripts/DashboardService.js"></script>
+<script src="~/Areas/DashBoard/Scripts/DashboardMain.js?@(Model.MyNextepVersionNoDots)"></script>

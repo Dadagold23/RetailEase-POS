@@ -1,0 +1,22 @@
+﻿<div id="selecttime" class="form container">
+	<form id="selecttime-form" class="form box">
+		<div class="form-header">Select a Pickup Time</div>
+		<select id="preferredDate" name="preferredDate" class="form-control input-sm" data-bind="options: fulfillmentDates, value: selectedDate, optionsCaption :  'Select Pick Up Date...'"></select>
+		<select id="preferredTime" name="preferredTime" class="form-control input-sm" data-bind="options: fulfillmentTimes, optionsText: 'display', optionsValue: 'value', value: fulfillmentTime, optionsCaption :  'Select Pick Up Time...'"></select>
+	</form>
+</div>
+<div id="clip-footer">
+    <div class="footer-top">
+        <div class="footer-right"></div>
+        <div class="footer-left"></div>
+    </div>
+	<div id="controlbuttons" role="navigation">
+		<div class="control-button-left"></div>
+		<div class="control-button-center">
+			<button id="ctrl-cancel" onclick="_iorderfast.nav.loadContent('splash')" type="button" class="control-button control-button-complete">CANCEL</button>
+		</div>
+		<div class="control-button-right">
+			<button id="ctrl-submit" onclick="_iorderfast.futureOrder.submit()" type="button" class="control-button control-button-submit">START</button>
+		</div>
+	</div>
+</div>
