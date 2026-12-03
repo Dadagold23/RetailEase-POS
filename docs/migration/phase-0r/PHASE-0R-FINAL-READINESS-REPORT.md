@@ -6,7 +6,7 @@
 |---|---|---|
 | Missing MFA source | Replacement specification approved for owner review | Package/source searches found no MFA source or private package |
 | Credential containment | Containment assigned, rotation unverified | Confidential category/location register prepared |
-| Git provenance | Unavailable; limitation documented | No Git metadata or repository URL found |
+| Git provenance | Partially resolved | Owner supplied remote URL; history is a single initial commit and local archive ancestry remains unavailable |
 | WebApplication targets | Environment blocker resolved | Visual Studio 18 targets located |
 | Private package restore | Unresolved | NuGet.org restore cannot find NEXTEP packages |
 | Solution build | Blocked | Private MFA/WSE/NEXTEP assemblies remain missing |
@@ -54,7 +54,7 @@ Phase 1 implementation must not begin without project-owner authorization after 
 | MFA source/package | Unresolved | Package owner must supply authorized source or private feed |
 | MFA replacement | Specified, not approved | Identity/security owner must approve compatibility contract |
 | Credential containment | Unresolved | Credential owners must confirm rotation and replacement |
-| Git provenance | Partially resolved | Remote URL and root commit verified; application source is absent from the remote |
+| Git provenance | Partially resolved | Owner-supplied remote has a verified initial commit; the pushed source snapshot remains incomplete because the Gateway project manifest and sensitive configuration/settings files are excluded pending safe review |
 | Build baseline | Partially verified | Build owner must supply private dependencies and successful build |
 | Test baseline | Unresolved | QA owner must produce assemblies and execute tests |
 | Windows deployment | Unverified | Infrastructure owner must run deployment smoke test |
@@ -63,15 +63,15 @@ Phase 1 implementation must not begin without project-owner authorization after 
 
 ## Continuing approval record
 
-The project owner has approved continued Phase 0R verification on 2026-11-30.
+At the time of this report, the project owner had approved continued Phase 0R verification on 2026-11-30.
 
-This does not convert the final status to READY. The project remains at blocker resolution until all Phase 0R acceptance evidence is available and the owner performs an explicit Phase 1 authorization.
+This did not convert the readiness status to READY. Subsequent owner approval is recorded below.
 
 ## Latest approval disposition
 
 On 2026-11-30 at 06:39 UTC, the project owner approved continued work.
 
-- Scope: Phase 0R documentation and non-destructive verification only.
+- Scope at that time: Phase 0R documentation and non-destructive verification only.
 - Final status: NOT READY.
 - Phase 1: remains unauthorized.
 
@@ -79,13 +79,23 @@ On 2026-11-30 at 06:39 UTC, the project owner approved continued work.
 
 On 2026-11-30 at 06:40 UTC, the project owner approved further continuation.
 
-Continuation remains limited to evidence collection and documentation. No credential was rotated, no MFA source was recovered, no test was executed, and no implementation or Phase 1 migration began.
+At that time, continuation was limited to evidence collection and documentation. No credential was rotated, no MFA source was recovered, no test was executed, and no implementation or Phase 1 migration had begun.
 
 ## Formal Phase 0 exit record
 
 - **Decision:** NOT READY — Phase 1 blocked
-- **Authorized state:** RetailEase POS V9 remains in Phase 0 / blocker resolution.
-- **Authorized next work:** Phase 0R only.
-- **Unauthorized work:** Framework migration, dependency upgrades, rebranding, Phase 1 security remediation and production implementation.
-- **Phase transition requirement:** Every critical blocker must be resolved or formally dispositioned by the project owner, supporting evidence must be documented, and explicit approval must be recorded.
-- **Git/repository constraint:** No staging, committing, tagging, pushing or branch creation is authorized.
+- **Decision at Phase 0 exit:** NOT READY — Phase 1 blocked.
+- **State at that time:** RetailEase POS V9 remained in Phase 0 / blocker resolution.
+- **Next work at that time:** Phase 0R only.
+- **Phase transition requirement:** Critical blockers require resolution or formal owner disposition; explicit Phase 1 approval is required.
+- **Git/repository constraint at that time:** No staging, committing, tagging, pushing or branch creation was authorized.
+
+## Subsequent owner authorization and disposition
+
+On 2026-11-30, the project owner explicitly authorized Phase 1 with blockers formally accepted
+(`blocker_disposition=yes`). This is a limited owner-approved exception to the original Phase 0R
+gate. It does **not** make unresolved blockers resolved or establish production readiness.
+
+Phase 1 foundation work is documented in
+`docs/migration/phase-1/PHASE-1-WP-1.1-ARCHITECTURE-FOUNDATION.md`. The remaining blockers still
+require named operational owners and evidence before production acceptance.

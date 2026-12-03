@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="RetailEase.Api/RetailEase.Api.csproj" />
+  <Project Path="RetailEase.Application/RetailEase.Application.csproj" />
+  <Project Path="RetailEase.Domain/RetailEase.Domain.csproj" />
+  <Project Path="RetailEase.Infrastructure/RetailEase.Infrastructure.csproj" />
+</Solution>
