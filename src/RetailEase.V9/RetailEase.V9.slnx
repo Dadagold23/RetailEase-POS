@@ -3,4 +3,5 @@
   <Project Path="RetailEase.Application/RetailEase.Application.csproj" />
   <Project Path="RetailEase.Domain/RetailEase.Domain.csproj" />
   <Project Path="RetailEase.Infrastructure/RetailEase.Infrastructure.csproj" />
+  <Project Path="tests/RetailEase.Api.Tests/RetailEase.Api.Tests.csproj" />
 </Solution>

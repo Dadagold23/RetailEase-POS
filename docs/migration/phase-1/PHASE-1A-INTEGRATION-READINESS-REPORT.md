@@ -46,9 +46,10 @@ The solution contains no project reference or package dependency on legacy NEXTE
 source tree is explanatory documentation identifying the legacy solution.
 
 The API host implements only `GET /health/live`; it has no authentication, persistence, POS
-workflow, payment, licensing, or hardware integration. The solution contains no automated test
-project; the PowerShell smoke script is a runtime check, not a substitute for unit, integration,
-security, or end-to-end testing.
+workflow, payment, licensing, or hardware integration. At baseline commit `5902f20`, the solution
+contained no automated test project; a follow-up added one API liveness integration test. See
+`PHASE-1A-WP-02-V9-AUTOMATED-TESTS.md`. The PowerShell smoke script remains a runtime check, not
+a substitute for broader integration, security, or end-to-end testing.
 
 ### Reproduced checks
 
@@ -68,8 +69,9 @@ dotnet run --no-build --no-launch-profile --project .\src\RetailEase.V9\RetailEa
 - An initial `Start-Process`-based wrapper did not observe a listener within its 30-second
   timeout; launching the documented `dotnet run` command directly started the host and the
   liveness request then passed.
-- `dotnet list ... package --include-transitive` reported no package references in the four
-  projects.
+- At baseline commit `5902f20`, `dotnet list ... package --include-transitive` reported no package
+  references in the four projects. The follow-up test project has its own test-only packages;
+  see `PHASE-1A-WP-02-V9-AUTOMATED-TESTS.md`.
 
 These results apply only to the new V9 foundation. They do not verify a legacy solution build.
 
@@ -168,3 +170,11 @@ implement legacy business behavior or bypass unresolved security/compatibility r
 
 **Legacy integration and wholesale business-logic migration remain unauthorized by this report.
 Production readiness remains NOT READY.**
+
+## Subsequent isolated foundation improvement
+
+After this baseline verification, an automated liveness integration test was added to the V9
+solution and passed on 2026-12-03. The exact test scope and results are recorded in
+`PHASE-1A-WP-02-V9-AUTOMATED-TESTS.md`. This improves the new foundation's verification only; it
+does not change any legacy test, MFA, credential, deployment, hardware, or production-readiness
+status.

@@ -9,12 +9,14 @@ It does not replace or migrate legacy business logic.
 - `RetailEase.Application`: application-layer boundary; no workflows migrated yet.
 - `RetailEase.Domain`: domain boundary; no domain rules migrated yet.
 - `RetailEase.Infrastructure`: infrastructure boundary; no database or provider integration configured.
+- `tests/RetailEase.Api.Tests`: API integration tests; currently verifies liveness only.
 
 ## Build and run
 
 ```powershell
 dotnet restore .\src\RetailEase.V9\RetailEase.V9.slnx
 dotnet build .\src\RetailEase.V9\RetailEase.V9.slnx --no-restore
+dotnet test .\src\RetailEase.V9\RetailEase.V9.slnx --no-restore
 dotnet run --project .\src\RetailEase.V9\RetailEase.Api\RetailEase.Api.csproj --urls http://127.0.0.1:5187
 ```
 
