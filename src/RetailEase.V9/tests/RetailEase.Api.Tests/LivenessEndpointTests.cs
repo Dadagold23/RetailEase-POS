@@ -26,4 +26,15 @@ public sealed class LivenessEndpointTests : IClassFixture<WebApplicationFactory<
         using var document = await JsonDocument.ParseAsync(body);
         Assert.Equal("Healthy", document.RootElement.GetProperty("status").GetString());
     }
+
+    [Fact]
+    public async Task GetHealthLive_ReturnsSecurityHeaders()
+    {
+        using var response = await _client.GetAsync("/health/live");
+
+        Assert.Equal("nosniff", response.Headers.GetValues("X-Content-Type-Options").Single());
+        Assert.Equal("DENY", response.Headers.GetValues("X-Frame-Options").Single());
+        Assert.Equal("no-referrer", response.Headers.GetValues("Referrer-Policy").Single());
+        Assert.Equal("no-store", response.Headers.CacheControl?.ToString());
+    }
 }

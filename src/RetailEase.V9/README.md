@@ -22,7 +22,9 @@ dotnet run --project .\src\RetailEase.V9\RetailEase.Api\RetailEase.Api.csproj --
 
 The host responds to `GET /health/live` with a static health status. It has no authentication,
 business APIs, persistence, licensing, or POS-device integration and must not be treated as a
-production service. With the host running, execute the smoke test using:
+production service. API responses include conservative content-type, framing, referrer, and cache
+headers. HSTS is intentionally not configured until HTTPS termination and proxy behavior are
+verified. With the host running, execute the smoke test using:
 
 ```powershell
 .\src\RetailEase.V9\tests\SmokeTest.ps1
